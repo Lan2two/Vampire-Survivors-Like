@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class EnemyDeath : Interrupt
     {
-        [Export] RigidBody2D characterBody;
+        [Export] CharacterBody2D characterBody;
         [Export] HurtboxComponent _hurtbox;
         [Export] HealthComponent healthComponent;
         [Export] VelocityComponent velocityComponent;

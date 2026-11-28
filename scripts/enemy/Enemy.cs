@@ -3,7 +3,7 @@ namespace SurvivorsGame
     using Godot;
     using System;
 
-    public partial class Enemy : RigidBody2D, IPoolable
+    public partial class Enemy : CharacterBody2D, IPoolable
     {
         [Export] float DespawnRadius { get; set; } = 420f;
         public float XpAmount = 1f;
@@ -90,13 +90,9 @@ namespace SurvivorsGame
 
             Visible = active;
             SetDeferred(Node.PropertyName.ProcessMode, (int)(active ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled));
-            SetDeferred(RigidBody2D.PropertyName.Freeze, !active);
-
             if (active)
             {
                 AddToGroup("enemies");
-                LinearVelocity = Vector2.Zero;
-                AngularVelocity = 0f;
                 if (_defaultLayer != 0) CollisionLayer = _defaultLayer;
                 if (_defaultMask != 0) CollisionMask = _defaultMask;
                 enemyDeath?.Reset();
@@ -108,6 +104,7 @@ namespace SurvivorsGame
                 RemoveFromGroup("enemies");
             }
 
+            velocityComponent?.StopImmediately();
             ToggleColliders(this, active);
         }
 

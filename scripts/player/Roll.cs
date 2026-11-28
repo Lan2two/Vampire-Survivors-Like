@@ -13,6 +13,7 @@ namespace SurvivorsGame
         public override void Enter()
         {
             this.GetPlayer().animationPlayer.AnimationFinished += OnAnimationFinished;
+            if (timer > 0) ChangeState("Idle");
             this.GetPlayer().animationPlayer.Play("roll");
         }
 

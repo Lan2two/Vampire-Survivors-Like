@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ql3avflkmke"]
+
+[ext_resource type="PackedScene" uid="uid://66vb8epimhbl" path="res://scenes/ProjectileEnemy.tscn" id="1_vm7cu"]
+[ext_resource type="Script" uid="uid://di7fvafw6ssl6" path="res://resources/EnemyData.cs" id="2_i87m3"]
+
+[resource]
+script = ExtResource("2_i87m3")
+Health = 5.0
+Speed = 40.0
+CoinAmount = 1.0
+XpAmount = 1.0
+Modulate = Color(1, 0, 0.9333334, 1)
+EnemyScene = ExtResource("1_vm7cu")
+metadata/_custom_type_script = "uid://di7fvafw6ssl6"

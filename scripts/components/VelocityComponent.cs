@@ -6,7 +6,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class VelocityComponent : Node
     {
-        [Export] public RigidBody2D rigidBody;
+        [Export] public CharacterBody2D characterBody;
         [Export] public AnimatedSprite2D animatedSprite2D;
         [Export] public float maxSpeed = 100.0f;
         [Export] public float acceleration = 40.0f;
@@ -21,15 +21,13 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
-            if (rigidBody == null)
+            if (characterBody == null)
             {
-                GD.PrintErr($"{Name}: RigidBody2D is not assigned.");
+                GD.PrintErr($"{Name}: CharacterBody2D is not assigned.");
                 SetPhysicsProcess(false);
                 return;
             }
 
-            rigidBody.GravityScale = 0.0f;
-            rigidBody.LockRotation = true;
             if (SpeedVariation)
             {
                 maxSpeed += (float)GD.RandRange(-0.05f, 0.05f) * maxSpeed;
@@ -98,16 +96,17 @@ namespace SurvivorsGame
         public void StopImmediately()
         {
             Stop();
-            if (rigidBody != null && IsInstanceValid(rigidBody))
+            if (characterBody != null && IsInstanceValid(characterBody))
             {
-                rigidBody.LinearVelocity = Vector2.Zero;
+                characterBody.Velocity = Vector2.Zero;
             }
         }
 
         public void ApplyVelocityChange(Vector2 velocityChange)
         {
-            if (rigidBody == null || !IsInstanceValid(rigidBody)) return;
-            rigidBody.ApplyCentralImpulse(velocityChange * rigidBody.Mass);
+            if (characterBody == null || !IsInstanceValid(characterBody)) return;
+            Velocity += velocityChange;
+            characterBody.Velocity += velocityChange;
         }
 
         public void Move(Vector2 direction)
@@ -126,16 +125,10 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            if (rigidBody == null || !IsInstanceValid(rigidBody)) return;
-
-            if (delta > 0.0)
-            {
-                float maxAcceleration = Mathf.Max(0.0f, CurrentMaxSpeed * CurrentAcceleration);
-                Vector2 velocityError = Velocity - rigidBody.LinearVelocity;
-                Vector2 desiredAcceleration = (velocityError / (float)delta).LimitLength(maxAcceleration);
-                rigidBody.ApplyCentralForce(desiredAcceleration * rigidBody.Mass);
-            }
-
+            if (characterBody == null || !IsInstanceValid(characterBody)) return;
+            characterBody.Velocity = Velocity;
+            characterBody.MoveAndSlide();
+            Velocity = characterBody.Velocity;
             Decelerate();
         }
     }

@@ -5,7 +5,7 @@ namespace SurvivorsGame
     using System.Collections.Generic;
 
     [GlobalClass]
-    public partial class Absorbable : RigidBody2D, IUpgradable, IPoolable
+    public partial class Absorbable : CharacterBody2D, IUpgradable, IPoolable
     {
         [Export] private float MergeRadius = 25f;
         [Export] private float CollectRadius = 12f;
@@ -54,14 +54,12 @@ namespace SurvivorsGame
 
             OnUpgrade();
 
-            BodyEntered += OnBodyEntered;
             EventBus.AbsorbableUpgrade += OnUpgrade;
         }
 
         public override void _ExitTree()
         {
             _activeAbsorbables.Remove(this);
-            BodyEntered -= OnBodyEntered;
             EventBus.AbsorbableUpgrade -= OnUpgrade;
         }
 
@@ -79,16 +77,12 @@ namespace SurvivorsGame
                 _activeAbsorbables.Add(this);
             }
 
-            LinearVelocity = Vector2.Zero;
-            AngularVelocity = 0f;
+            velocityComponent?.StopImmediately();
 
             OnUpgrade();
 
             Show();
             ProcessMode = ProcessModeEnum.Inherit;
-            SetDeferred(RigidBody2D.PropertyName.Freeze, false);
-            SetDeferred(RigidBody2D.PropertyName.ContactMonitor, true);
-
             if (_collisionShape != null)
             {
                 _collisionShape.SetDeferred(CollisionShape2D.PropertyName.Disabled, false);
@@ -103,8 +97,7 @@ namespace SurvivorsGame
 
             Hide();
             SetDeferred(Node.PropertyName.ProcessMode, (int)ProcessModeEnum.Disabled);
-            SetDeferred(RigidBody2D.PropertyName.Freeze, true);
-            SetDeferred(RigidBody2D.PropertyName.ContactMonitor, false);
+            velocityComponent?.StopImmediately();
 
             if (_collisionShape != null)
             {
@@ -164,16 +157,6 @@ namespace SurvivorsGame
             if (distSq <= CollectRadius * CollectRadius)
             {
                 OnPickup(_player);
-                Despawn();
-            }
-        }
-
-        private void OnBodyEntered(Node body)
-        {
-            if (!_isActive) return;
-            if (body is Player player)
-            {
-                OnPickup(player);
                 Despawn();
             }
         }

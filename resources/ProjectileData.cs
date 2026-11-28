@@ -10,7 +10,7 @@ namespace SurvivorsGame
         public float DamageAdditive;
         public float DamagePercent;
 
-        [Export] public float KnockbackBase = 100f;
+        [Export] public float KnockbackBase = 75f;
         public float KnockbackAdditive;
         public float KnockbackPercent;
 
@@ -23,7 +23,7 @@ namespace SurvivorsGame
         public float CritDamagePercent;
 
         [ExportGroup("Projectile Stats")]
-        [Export] public float SpeedBase = 300f;
+        [Export] public float SpeedBase = 220;
         public float SpeedAdditive;
         public float SpeedPercent;
 
@@ -59,7 +59,11 @@ namespace SurvivorsGame
         public int BounceAdditive;
         public float BouncePercent;
         [ExportGroup("Visuals")]
-        [Export] public AtlasTexture projectileTexture;
+        [Export] public AtlasTexture LauncherTexture { get; set; }
+        [Export] public AtlasTexture ProjectileTexture { get; set; }
+        [Export] public Color BulletModulate { get; set; } = default;
+        [ExportGroup("Other")]
+        [Export] public int MaskLayer = -1;
 
 
         public StatModifier GetStat(string statName) => statName switch

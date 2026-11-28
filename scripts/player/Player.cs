@@ -3,7 +3,7 @@ namespace SurvivorsGame
 	using Godot;
 	using System;
 
-	public partial class Player : RigidBody2D, IUpgradable
+	public partial class Player : CharacterBody2D, IUpgradable
 	{
 		[Export] public float playerXP = 0.0f;
 		public AnimatedSprite2D animatedSprite;

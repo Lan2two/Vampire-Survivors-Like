@@ -10,7 +10,8 @@ namespace SurvivorsGame
         Melee,
         Player,
         Absorbable,
-        Shop
+        Shop,
+        None
     }
 
     [GlobalClass]

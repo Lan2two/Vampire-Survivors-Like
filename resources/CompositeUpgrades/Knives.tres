@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_ku635"]
 [ext_resource type="PackedScene" uid="uid://ddryjghlaviy6" path="res://scenes/knives.tscn" id="3_0cbad"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="4_1u0lj"]
-[ext_resource type="Resource" uid="uid://chmpvk2u7ljht" path="res://resources/Projectiles/Knives.tres" id="5_oeji3"]
+[ext_resource type="Resource" uid="uid://chmpvk2u7ljht" path="res://resources/SavedProjectiles/Knives.tres" id="5_oeji3"]
 [ext_resource type="Script" uid="uid://dletf55xvu8sn" path="res://utils/strategy/NodeStrategy.cs" id="6_ds6sj"]
 [ext_resource type="Script" uid="uid://dvgounn1leqxm" path="res://utils/strategy/ProjectileBurstIntervalStrategy.cs" id="7_7cls8"]
 [ext_resource type="Script" uid="uid://bbhbxariivqbp" path="res://utils/strategy/ProjectileBurstStrategy.cs" id="8_4gd0c"]

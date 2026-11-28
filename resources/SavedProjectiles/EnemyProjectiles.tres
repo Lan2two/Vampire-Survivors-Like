@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dq835kitpxak"]
+
+[ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="1_3rq0c"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy8r5"]
+
+[resource]
+script = ExtResource("1_3rq0c")
+DamageBase = 5.0
+KnockbackBase = 20.0
+SpeedBase = 100.0
+DetectionRangeBase = 70.0
+ProjectileCooldownBase = 5.0
+BurstBase = 2
+SpreadBase = 0.1
+LauncherTexture = SubResource("AtlasTexture_hy8r5")
+BulletModulate = Color(0.94, 0.0564, 0.07112644, 1)
+MaskLayer = 3
+metadata/_custom_type_script = "uid://de57a3gqbkhhn"

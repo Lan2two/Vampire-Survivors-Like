@@ -7,9 +7,9 @@ namespace SurvivorsGame
     public partial class ProjectileLauncher : Area2D, IWeapon, IUpgradable, IPoolPrewarmer
     {
         [ExportGroup("Projectile Launcher")]
+        [Export] private UpgradeBinding upgradeBinding;
         [Export] public ProjectileData startingConfig;
         [Export] private PackedScene Scene;
-        [Export] private Texture2D texture2D;
         [Export] private bool LookAtEnemy = true;
         [Export] private bool AlwaysFire = false;
         [Export] private bool FollowParent = false;
@@ -26,7 +26,7 @@ namespace SurvivorsGame
         public UpgradeManager upgradeManager;
         private bool shooting = true;
 
-        private const int InitialPoolCount = 10;
+        private const int InitialPoolCount = 50;
 
         public override void _Ready()
         {
@@ -75,9 +75,14 @@ namespace SurvivorsGame
                 }
             }
 
-            if (texture2D != null)
+            if (startingConfig.MaskLayer != -1)
             {
-                sprite2D.Texture = texture2D;
+                CollisionMask = 0;
+                SetCollisionMaskValue(startingConfig.MaskLayer, true);
+            }
+            if (startingConfig.LauncherTexture != null)
+            {
+                sprite2D.Texture = startingConfig.LauncherTexture;
             }
 
             startingConfig = startingConfig.Clone();
@@ -88,6 +93,11 @@ namespace SurvivorsGame
             {
                 timer.WaitTime = startingConfig.GetStat("ProjectileCooldown").CalculateFinal();
                 timer.Timeout += OnTimeout;
+            }
+            if (upgradeBinding != null)
+            {
+                CallDeferred(MethodName.OnUpgrade);
+                upgradeBinding.Subscribe(OnUpgrade);
             }
 
             CallDeferred(MethodName.Onready);
@@ -108,6 +118,10 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
+            if (upgradeBinding != null)
+            {
+                upgradeBinding.Unsubscribe(OnUpgrade);
+            }
             if (IsInstanceValid(timer))
             {
                 timer.Timeout -= OnTimeout;
@@ -235,6 +249,10 @@ namespace SurvivorsGame
                 detectionRange.Radius = activeConfig.GetStat("DetectionRange").CalculateFinal();
                 timer.WaitTime = Mathf.Max(0.05f, activeConfig.GetStat("ProjectileCooldown").CalculateFinal());
             }
+        }
+        private void OnUpgrade()
+        {
+            ApplyStrategy(upgradeBinding.Type);
         }
 
         System.Collections.Generic.IEnumerable<(PackedScene scene, int count)> IPoolPrewarmer.GetPoolRequirements()

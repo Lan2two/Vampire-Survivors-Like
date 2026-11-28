@@ -40,9 +40,18 @@ namespace SurvivorsGame
                 return;
             }
             trail?.ClearPoints();
-            if (config.projectileTexture != null)
+            if (config.ProjectileTexture != null)
             {
-                sprite2D.Texture = config.projectileTexture;
+                sprite2D.Texture = config.ProjectileTexture;
+            }
+            if (config.BulletModulate != default)
+            {
+                sprite2D.Modulate = config.BulletModulate;
+            }
+            if (config.MaskLayer != -1)
+            {
+                attackComponent.CollisionMask = 0;
+                attackComponent.SetCollisionMaskValue(config.MaskLayer, true);
             }
 
             traveledDistance = 0f;

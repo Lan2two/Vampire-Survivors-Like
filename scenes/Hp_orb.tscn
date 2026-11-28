@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://b2hdv4s8cdj6u"]
 
-[ext_resource type="PhysicsMaterial" path="res://resources/entity_physics_material.tres" id="1_x1kkc"]
 [ext_resource type="Script" uid="uid://cncms052venbx" path="res://scripts/items/HpOrb.cs" id="2_x1kkc"]
 [ext_resource type="Script" uid="uid://bi226kkohh0fe" path="res://scripts/components/VelocityComponent.cs" id="4_homb0"]
 [ext_resource type="Script" uid="uid://bbw06doqvj4pd" path="res://scripts/components/PathfindComponent.cs" id="5_gcww1"]
@@ -32,14 +31,11 @@ height = 8
 fill = 1
 fill_from = Vector2(0.5017361, 0.4982639)
 
-[node name="HpOrb" type="RigidBody2D" unique_id=740080798 node_paths=PackedStringArray("detectionComponent", "pathfindComponent", "velocityComponent")]
+[node name="HpOrb" type="CharacterBody2D" unique_id=740080798 node_paths=PackedStringArray("detectionComponent", "pathfindComponent", "velocityComponent")]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 4
-physics_material_override = ExtResource("1_x1kkc")
-lock_rotation = true
-contact_monitor = true
-max_contacts_reported = 20
+motion_mode = 1
 script = ExtResource("2_x1kkc")
 detectionComponent = NodePath("")
 pathfindComponent = NodePath("PathfindComponent")
@@ -52,9 +48,9 @@ shape = SubResource("CircleShape2D_hluwh")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2011534936]
 texture = SubResource("GradientTexture2D_x08h0")
 
-[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("rigidBody")]
+[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("characterBody")]
 script = ExtResource("4_homb0")
-rigidBody = NodePath("..")
+characterBody = NodePath("..")
 maxSpeed = 300.0
 acceleration = 100.0
 metadata/_custom_type_script = "uid://bi226kkohh0fe"

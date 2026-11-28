@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class WanderComponent : Node
     {
-        [Export] RigidBody2D characterBody;
+        [Export] CharacterBody2D characterBody;
         [Export] PathfindComponent pathfindComponent;
         [Export] float WanderSpeed = 10f;
         [Export] float ReturnSpeed = 20f;
