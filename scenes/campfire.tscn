@@ -107,8 +107,7 @@ height = 28.0
 
 [node name="Campfire" type="StaticBody2D" unique_id=1670016202 groups=["nav_geometry"]]
 y_sort_enabled = true
-collision_layer = 1
-collision_mask = 5
+collision_mask = 0
 script = ExtResource("1_yfrnb")
 
 [node name="InteractableComponent" type="Area2D" parent="." unique_id=33965412]

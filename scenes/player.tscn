@@ -328,7 +328,7 @@ _data = {
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_4dvvg"]
-radius = 38.8691
+radius = 5.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ur7pv"]
 radius = 5.0
@@ -337,7 +337,7 @@ radius = 5.0
 radius = 16.0
 
 [node name="Player" type="CharacterBody2D" unique_id=1724972010 groups=["player"]]
-collision_layer = 5
+collision_layer = 4
 collision_mask = 3
 motion_mode = 1
 script = ExtResource("2_i4ail")
@@ -352,7 +352,6 @@ libraries/ = SubResource("AnimationLibrary_i4ail")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1260947268]
 position = Vector2(0, -0.1)
-scale = Vector2(0.145, 0.145)
 shape = SubResource("CircleShape2D_4dvvg")
 
 [node name="StateMachine" parent="." unique_id=1879212461 node_paths=PackedStringArray("startingState") instance=ExtResource("4_d2wvv")]
