@@ -33,7 +33,6 @@ _subsceneData = {
 PackedScene = ExtResource("3_0cbad")
 "Subscene Configuration/upgradeBinding" = SubResource("Resource_qg6os")
 "Subscene Configuration/startingConfig" = ExtResource("5_oeji3")
-"Subscene Configuration/Scene" = ExtResource("4_1u0lj")
 "Subscene Configuration/LookAtEnemy" = true
 "Subscene Configuration/AlwaysFire" = false
 "Subscene Configuration/FollowParent" = false

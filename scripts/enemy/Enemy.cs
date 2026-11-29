@@ -2,6 +2,7 @@ namespace SurvivorsGame
 {
     using Godot;
     using System;
+    using System.Collections.Generic;
 
     public partial class Enemy : CharacterBody2D, IPoolable
     {
@@ -16,6 +17,7 @@ namespace SurvivorsGame
         public StateMachine stateMachine;
         public KnockbackComponent knockbackComponent;
         public StatusManager statusManager;
+        public HurtboxComponent hurtbox;
         public static int Alive = 0;
 
         public bool IsActive { get; private set; }
@@ -26,6 +28,8 @@ namespace SurvivorsGame
         private float _baseRadius;
 
         private double timer;
+
+        public static readonly List<Enemy> _activeEnemies = new();
 
         public override void _Ready()
         {
@@ -40,6 +44,7 @@ namespace SurvivorsGame
             enemyDeath = GetNodeOrNull<EnemyDeath>("StateMachine/Death");
             knockbackComponent = GetNodeOrNull<KnockbackComponent>("KnockbackComponent");
             statusManager = GetNodeOrNull<StatusManager>("StatusManager");
+            hurtbox = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
 
             if (collisionbox?.Shape is CircleShape2D circle)
             {
@@ -55,6 +60,7 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
+            _activeEnemies.Remove(this);
             if (healthComponent != null) healthComponent.FinalDamageEvent -= TrackDamage;
             if (IsActive) Alive--;
         }
@@ -98,10 +104,15 @@ namespace SurvivorsGame
                 enemyDeath?.Reset();
                 stateMachine?.Reset();
                 knockbackComponent?.Reset();
+                if (!_activeEnemies.Contains(this))
+                {
+                    _activeEnemies.Add(this);
+                }
             }
             else
             {
                 RemoveFromGroup("enemies");
+                _activeEnemies.Remove(this);
             }
 
             velocityComponent?.StopImmediately();

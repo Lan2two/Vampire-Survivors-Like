@@ -39,6 +39,7 @@ metadata/_custom_type_script = "uid://cbifaria4lqs3"
 script = ExtResource("7_c3ste")
 UpgradeSpeed = 15.0
 CalculationMode = 1
+upgradeType = 1
 metadata/_custom_type_script = "uid://dw7ks12r5a3ff"
 
 [resource]

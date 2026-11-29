@@ -21,7 +21,6 @@ namespace SurvivorsGame
             {
                 damageable.CritDamageAdditive += UpgradeCritDamage;
             }
-
         }
     }
 }

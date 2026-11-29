@@ -234,7 +234,7 @@ namespace SurvivorsGame
         {
             if (startingConfig == null) return;
 
-            currentConfig = startingConfig.Clone();
+            //currentConfig = startingConfig.Clone();
 
             if (upgradeManager == null)
             {

@@ -10,6 +10,7 @@ namespace SurvivorsGame
         public InventoryManager inventoryManager;
         private Array<Strategy> ShopStrategies = new();
         private Array<Strategy> Strategies => [.. inventoryManager.UpgradesQueue, .. ShopStrategies];
+
         public override void _Ready()
         {
             Instance = this;
@@ -18,9 +19,14 @@ namespace SurvivorsGame
 
         public void ApplyUpgrades(IUpgradable upgradable, UpgradeType targetType)
         {
-            foreach (Strategy strategy in Strategies)
+            var currentStrategies = Strategies;
+            foreach (Strategy strategy in currentStrategies)
             {
-                ApplyStrategy(strategy, upgradable, targetType, 0);
+                if (ApplyStrategy(strategy, upgradable, targetType, 0) && strategy.OneShot)
+                {
+                    ShopStrategies.Remove(strategy);
+                    inventoryManager.UpgradesQueue.Remove(strategy);
+                }
             }
         }
 
@@ -43,7 +49,7 @@ namespace SurvivorsGame
             }
         }
 
-        private void ApplyStrategy(
+        private bool ApplyStrategy(
             Strategy strategy,
             IUpgradable upgradable,
             UpgradeType targetType,
@@ -51,29 +57,22 @@ namespace SurvivorsGame
         {
             if (strategy == null)
             {
-                return;
+                return false;
             }
             if (strategy is CompositeStrategy composite)
             {
-                ApplyComposite(composite, upgradable, targetType, depth);
-                return;
+                return ApplyComposite(composite, upgradable, targetType, depth);
             }
             if (strategy.upgradeType != targetType)
             {
-                return;
+                return false;
             }
-            else
-            {
-                strategy.ApplyUpgrade(upgradable);
-                if (strategy.OneShot)
-                {
-                    ShopStrategies.Remove(strategy);
-                    inventoryManager.UpgradesQueue.Remove(strategy);
-                }
-            }
+
+            strategy.ApplyUpgrade(upgradable);
+            return true;
         }
 
-        private void ApplyComposite(
+        private bool ApplyComposite(
             CompositeStrategy composite,
             IUpgradable upgradable,
             UpgradeType targetType,
@@ -82,17 +81,24 @@ namespace SurvivorsGame
             if (depth >= CompositeDepth)
             {
                 GD.PrintErr($"{composite.ItemName} is nested too deeply");
-                return;
+                return false;
             }
 
+            bool anyApplied = false;
             foreach (Strategy child in composite.Children)
             {
-                ApplyStrategy(child, upgradable, targetType, depth + 1);
+                if (ApplyStrategy(child, upgradable, targetType, depth + 1))
+                {
+                    anyApplied = true;
+                }
             }
+            return anyApplied;
         }
 
         private void CallUpgrades()
         {
+            System.Collections.Generic.List<Strategy> loadedStrategies = new();
+
             foreach (System.Collections.Generic.KeyValuePair<string, int> pair in SaveSystem.Load<UpgradeSaveData>().PurchasedUpgrades)
             {
                 if (pair.Value == 0) continue;
@@ -105,8 +111,13 @@ namespace SurvivorsGame
                         continue;
                     }
                     ShopStrategies.Add(strategy);
-                    InvokeUpgrades(strategy);
+                    loadedStrategies.Add(strategy);
                 }
+            }
+
+            foreach (Strategy strategy in loadedStrategies)
+            {
+                InvokeUpgrades(strategy);
             }
         }
     }
