@@ -5,7 +5,7 @@ namespace SurvivorsGame
     using System.Collections.Generic;
 
     [GlobalClass]
-    public partial class Absorbable : CharacterBody2D, IUpgradable, IPoolable
+    public partial class Absorbable : Area2D, IUpgradable, IPoolable
     {
         [Export] private float MergeRadius = 25f;
         [Export] private float CollectRadius = 12f;
@@ -77,7 +77,7 @@ namespace SurvivorsGame
                 _activeAbsorbables.Add(this);
             }
 
-            velocityComponent?.StopImmediately();
+            velocityComponent?.Stop();
 
             OnUpgrade();
 
@@ -97,7 +97,7 @@ namespace SurvivorsGame
 
             Hide();
             SetDeferred(Node.PropertyName.ProcessMode, (int)ProcessModeEnum.Disabled);
-            velocityComponent?.StopImmediately();
+            velocityComponent?.Stop();
 
             if (_collisionShape != null)
             {

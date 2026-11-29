@@ -26,14 +26,14 @@ namespace SurvivorsGame
         public override void _Ready()
         {
             Monitorable = false;
-            BodyEntered += OnBodyEntered;
-            BodyExited += OnBodyExited;
+            AreaEntered += OnAreaEntered;
+            AreaExited += OnAreaExited;
         }
 
         public override void _ExitTree()
         {
-            BodyEntered -= OnBodyEntered;
-            BodyExited -= OnBodyExited;
+            AreaEntered -= OnAreaEntered;
+            AreaExited -= OnAreaExited;
         }
 
         public void SetAttackMonitoring(bool enabled)
@@ -117,9 +117,9 @@ namespace SurvivorsGame
             UniqueHurtboxesEntered = 0;
         }
 
-        private void OnBodyEntered(Node2D body)
+        private void OnAreaEntered(Area2D area)
         {
-            if (body is not IHasHurtbox target || target.Hurtbox == null)
+            if (area is not IHasHurtbox target || target.Hurtbox == null)
             {
                 return;
             }
@@ -138,9 +138,9 @@ namespace SurvivorsGame
             }
         }
 
-        private void OnBodyExited(Node2D body)
+        private void OnAreaExited(Area2D area)
         {
-            if (SingleHit || body is not IHasHurtbox target || target.Hurtbox == null)
+            if (SingleHit || area is not IHasHurtbox target || target.Hurtbox == null)
             {
                 return;
             }

@@ -31,13 +31,11 @@ height = 8
 fill = 1
 fill_from = Vector2(0.5017361, 0.4982639)
 
-[node name="HpOrb" type="CharacterBody2D" unique_id=740080798 node_paths=PackedStringArray("detectionComponent", "pathfindComponent", "velocityComponent")]
+[node name="HpOrb" type="Area2D" unique_id=478909745 node_paths=PackedStringArray("pathfindComponent", "velocityComponent")]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 4
-motion_mode = 1
 script = ExtResource("2_x1kkc")
-detectionComponent = NodePath("")
 pathfindComponent = NodePath("PathfindComponent")
 velocityComponent = NodePath("VelocityComponent")
 
@@ -48,9 +46,9 @@ shape = SubResource("CircleShape2D_hluwh")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2011534936]
 texture = SubResource("GradientTexture2D_x08h0")
 
-[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("characterBody")]
+[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("character")]
 script = ExtResource("4_homb0")
-characterBody = NodePath("..")
+character = NodePath("..")
 maxSpeed = 300.0
 acceleration = 100.0
 metadata/_custom_type_script = "uid://bi226kkohh0fe"

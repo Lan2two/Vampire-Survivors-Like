@@ -12,6 +12,10 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
+            if (_root == null)
+            {
+                GD.PrintErr("Root node not assigned in StatusManager");
+            }
             SetProcess(false);
             if (StartingStatuses.Count != 0)
             {

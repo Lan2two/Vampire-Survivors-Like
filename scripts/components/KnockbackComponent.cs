@@ -7,7 +7,7 @@ namespace SurvivorsGame
     {
         [Export] private HealthComponent healthComponent;
         [Export] private VelocityComponent velocityComponent;
-        [Export] private CharacterBody2D characterBody;
+        [Export] private Area2D characterBody;
         [Export] private double resetDuration = 10.0;
 
         private double timer;

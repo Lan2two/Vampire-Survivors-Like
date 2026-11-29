@@ -4,7 +4,7 @@ namespace SurvivorsGame
     using System;
     using System.Collections.Generic;
 
-    public partial class Enemy : CharacterBody2D, IPoolable, IHasHurtbox
+    public partial class Enemy : Area2D, IPoolable, IHasHurtbox
     {
         [Export] float DespawnRadius { get; set; } = 420f;
         public float XpAmount = 1f;
@@ -104,7 +104,7 @@ namespace SurvivorsGame
                 enemyDeath?.Reset();
                 stateMachine?.Reset();
                 knockbackComponent?.Reset();
-                hurtbox?.Reset(); // Clears any leftover i-frames from previous life
+                hurtbox?.Reset();
                 if (!_activeEnemies.Contains(this))
                 {
                     _activeEnemies.Add(this);
@@ -118,9 +118,11 @@ namespace SurvivorsGame
                 CollisionMask = 0;
             }
 
-            velocityComponent?.StopImmediately();
+            velocityComponent?.Stop();
             ToggleColliders(this, active);
         }
+
+
 
         private static void ToggleColliders(Node root, bool active)
         {

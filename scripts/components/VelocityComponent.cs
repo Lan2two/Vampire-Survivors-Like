@@ -6,14 +6,13 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class VelocityComponent : Node
     {
-        [Export] public CharacterBody2D characterBody;
+        [Export] public Area2D character;
         [Export] public AnimatedSprite2D animatedSprite2D;
         [Export] public float maxSpeed = 100.0f;
         [Export] public float acceleration = 40.0f;
         [Export] private bool SpeedVariation = false;
 
         public Vector2 Velocity;
-
         public float CurrentMaxSpeed { get; private set; }
         public float CurrentAcceleration { get; private set; }
 
@@ -21,9 +20,9 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
-            if (characterBody == null)
+            if (character == null)
             {
-                GD.PrintErr($"{Name}: CharacterBody2D is not assigned.");
+                GD.PrintErr($"{Name}: Area2D is not assigned.");
                 SetPhysicsProcess(false);
                 return;
             }
@@ -93,20 +92,10 @@ namespace SurvivorsGame
             Velocity = Vector2.Zero;
         }
 
-        public void StopImmediately()
-        {
-            Stop();
-            if (characterBody != null && IsInstanceValid(characterBody))
-            {
-                characterBody.Velocity = Vector2.Zero;
-            }
-        }
-
         public void ApplyVelocityChange(Vector2 velocityChange)
         {
-            if (characterBody == null || !IsInstanceValid(characterBody)) return;
+            if (character == null || !IsInstanceValid(character)) return;
             Velocity += velocityChange;
-            characterBody.Velocity += velocityChange;
         }
 
         public void Move(Vector2 direction)
@@ -125,10 +114,9 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            if (characterBody == null || !IsInstanceValid(characterBody)) return;
-            characterBody.Velocity = Velocity;
-            characterBody.MoveAndSlide();
-            Velocity = characterBody.Velocity;
+            if (character == null || !IsInstanceValid(character)) return;
+
+            character.GlobalPosition += Velocity * (float)delta;
             Decelerate();
         }
     }

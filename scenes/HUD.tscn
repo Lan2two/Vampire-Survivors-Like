@@ -305,34 +305,87 @@ script = ExtResource("4_pn61u")
 _textureRect = ExtResource("5_fuvlu")
 metadata/_edit_use_anchors_ = true
 
-[node name="GridContainer" type="GridContainer" parent="GameOverNode/UpgradesDisplay" unique_id=616568119]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.04901961
-anchor_top = 0.03368421
-anchor_right = 0.95098037
-anchor_bottom = 0.9663158
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_constants/h_separation = 40
-theme_override_constants/v_separation = 30
-columns = 3
-metadata/_edit_use_anchors_ = true
-
 [node name="Label" type="Label" parent="GameOverNode/UpgradesDisplay" unique_id=277693478]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.21764706
 anchor_top = -0.056842104
 anchor_right = 0.7823529
-anchor_bottom = -0.002105263
+anchor_bottom = -0.0031578948
 grow_horizontal = 2
+grow_vertical = 2
 theme_override_fonts/font = ExtResource("1_5j4t3")
 theme_override_font_sizes/font_size = 32
 text = "Upgrades Picked"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="ScrollContainer" type="ScrollContainer" parent="GameOverNode/UpgradesDisplay" unique_id=2064819156]
+custom_minimum_size = Vector2(230, 443)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = -221.5
+offset_right = 121.0
+offset_bottom = 221.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="Control" type="Control" parent="GameOverNode/UpgradesDisplay/ScrollContainer" unique_id=1528315219]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="GridContainer" type="GridContainer" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control" unique_id=616568119]
+layout_mode = 1
+offset_left = 6.0
+offset_right = 236.0
+offset_bottom = 290.0
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 30
+columns = 3
+
+[node name="TextureRect" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=881345167 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect2" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=755346370 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect3" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=748439902 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect4" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=205647376 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect5" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=301535542 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect6" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=406787954 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect7" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=454445461 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect8" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=2140124858 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect9" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=126183014 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect10" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=2017526360 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect11" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=1560259544 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
+
+[node name="TextureRect12" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=944987677 instance=ExtResource("5_fuvlu")]
+layout_mode = 2
 
 [node name="StatsDisplay" type="Panel" parent="GameOverNode" unique_id=1473942571]
 layout_mode = 1

@@ -60,7 +60,7 @@ namespace SurvivorsGame
                 return;
             }
             player.PlayerDead += PlayerDeath;
-            EventBus.InflictStatusEvent += Moratorium;
+            EventBus.InflictStatusEvent += Status;
         }
 
         public override void _ExitTree()
@@ -69,7 +69,7 @@ namespace SurvivorsGame
             {
                 player.PlayerDead -= PlayerDeath;
             }
-            EventBus.InflictStatusEvent -= Moratorium;
+            EventBus.InflictStatusEvent -= Status;
         }
 
         public override void _PhysicsProcess(double delta)
@@ -114,11 +114,9 @@ namespace SurvivorsGame
             GameOverEvent?.Invoke();
         }
 
-        private void Moratorium(StatusEffect status)
+        private void Status(StatusEffect status)
         {
-
-            Array<Node> GlobalEnemies = GetTree().GetNodesInGroup("enemies");
-            foreach (Enemy enemy in GlobalEnemies)
+            foreach (Enemy enemy in Enemy._activeEnemies)
             {
                 enemy.statusManager.ApplyStatus(status);
             }

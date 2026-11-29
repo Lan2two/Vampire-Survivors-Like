@@ -23,6 +23,11 @@ namespace SurvivorsGame
         {
             if (_player?.healthComponent == null) return;
 
+            if (_player.healthComponent.currentHealth <= 0)
+            {
+                Value = 0;
+            }
+
             MaxValue = _player.healthComponent.maxHealth;
             double targetHealth = _player.healthComponent.currentHealth;
             double difference = Mathf.Abs(targetHealth - Value);

@@ -12,11 +12,10 @@ radius = 5.0
 atlas = ExtResource("3_2du1a")
 region = Rect2(3, 3, 10, 10)
 
-[node name="Coin" type="CharacterBody2D" unique_id=740080798 node_paths=PackedStringArray("pathfindComponent", "velocityComponent")]
+[node name="Coin" type="Area2D" unique_id=147127137 node_paths=PackedStringArray("pathfindComponent", "velocityComponent")]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 4
-motion_mode = 1
 script = ExtResource("2_r2og0")
 pathfindComponent = NodePath("PathfindComponent")
 velocityComponent = NodePath("VelocityComponent")
@@ -28,9 +27,9 @@ shape = SubResource("CircleShape2D_hluwh")
 scale = Vector2(0.8, 0.8)
 texture = SubResource("AtlasTexture_r2og0")
 
-[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("characterBody")]
+[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("character")]
 script = ExtResource("4_7om06")
-characterBody = NodePath("..")
+character = NodePath("..")
 maxSpeed = 300.0
 acceleration = 100.0
 metadata/_custom_type_script = "uid://bi226kkohh0fe"

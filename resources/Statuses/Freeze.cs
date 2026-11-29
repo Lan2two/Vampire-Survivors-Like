@@ -25,7 +25,7 @@ namespace SurvivorsGame
             if (IsInstanceValid(velocity))
             {
                 velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: 0.05f);
-                velocity.StopImmediately();
+                velocity.Stop();
             }
 
             if (IsInstanceValid(health))

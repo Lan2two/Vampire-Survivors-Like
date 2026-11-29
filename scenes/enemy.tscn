@@ -87,10 +87,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1ycm"]
 radius = 5.0
 
-[node name="Enemy" type="CharacterBody2D" unique_id=1010643694 groups=["enemies"]]
+[node name="Enemy" type="Area2D" unique_id=619197824 groups=["enemies"]]
 collision_layer = 2
 collision_mask = 0
-motion_mode = 1
 script = ExtResource("1_nenq2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1532282420]
@@ -113,7 +112,7 @@ metadata/_custom_type_script = "uid://77fm1np7g5nw"
 [node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("characterBody", "_hurtbox", "healthComponent", "velocityComponent", "attackComponent", "Sprite")]
 script = ExtResource("7_ile5s")
 characterBody = NodePath("../..")
-_hurtbox = NodePath("")
+_hurtbox = NodePath("../../HurtboxComponent")
 healthComponent = NodePath("../../HealthComponent")
 velocityComponent = NodePath("../../VelocityComponent")
 attackComponent = NodePath("../../AttackComponent")
@@ -130,9 +129,9 @@ script = ExtResource("8_otmr2")
 statusManager = NodePath("../StatusManager")
 healthComponent = NodePath("../HealthComponent")
 
-[node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("characterBody", "animatedSprite2D")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("character", "animatedSprite2D")]
 script = ExtResource("11_w8i8w")
-characterBody = NodePath("..")
+character = NodePath("..")
 animatedSprite2D = NodePath("../AnimatedSprite2D")
 maxSpeed = 25.0
 acceleration = 5.0

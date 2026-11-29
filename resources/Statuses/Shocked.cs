@@ -21,7 +21,7 @@ namespace SurvivorsGame
         {
             if (IsInstanceValid(velocity))
             {
-                velocity.StopImmediately();
+                velocity.Stop();
             }
             if (IsInstanceValid(health))
             {

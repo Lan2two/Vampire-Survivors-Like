@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class EnemyDeath : Interrupt
     {
-        [Export] CharacterBody2D characterBody;
+        [Export] Area2D characterBody;
         [Export] HurtboxComponent _hurtbox;
         [Export] HealthComponent healthComponent;
         [Export] VelocityComponent velocityComponent;
@@ -131,5 +131,6 @@ namespace SurvivorsGame
                 characterBody?.QueueFree();
             }
         }
+
     }
 }

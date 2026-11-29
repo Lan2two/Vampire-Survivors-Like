@@ -3,7 +3,7 @@ namespace SurvivorsGame
 	using Godot;
 	using System;
 
-	public partial class Player : CharacterBody2D, IUpgradable, IHasHurtbox
+	public partial class Player : Area2D, IUpgradable, IHasHurtbox
 	{
 		[Export] public float playerXP = 0.0f;
 		public AnimatedSprite2D animatedSprite;
@@ -29,6 +29,7 @@ namespace SurvivorsGame
 			healthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
 			velocityComponent = GetNodeOrNull<VelocityComponent>("VelocityComponent");
 			rollState = GetNodeOrNull<Roll>("StateMachine/roll");
+			hurtbox = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
 			if (animatedSprite == null)
 			{
 				GD.PrintErr("AnimatedSprite2D node not found in Player");

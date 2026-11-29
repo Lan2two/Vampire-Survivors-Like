@@ -18,7 +18,7 @@ namespace SurvivorsGame
         public CircleShape2D detectionRange;
         private Marker2D WeaponPivot;
         private Array<Marker2D> shootPoints = new();
-        private Array<Node2D> enemiesInRange;
+        private Array<Area2D> enemiesInRange;
 
         private ObjectPool<Bullet> _bulletPool;
         public Resource currentConfig { get; set; }
@@ -132,7 +132,7 @@ namespace SurvivorsGame
         {
             if (LookAtEnemy)
             {
-                enemiesInRange = GetOverlappingBodies();
+                enemiesInRange = GetOverlappingAreas();
                 Node2D closestEnemy = null;
                 float closestDistSq = float.MaxValue;
 
