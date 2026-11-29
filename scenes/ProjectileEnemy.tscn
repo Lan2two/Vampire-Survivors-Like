@@ -100,7 +100,7 @@ metadata/_custom_type_script = "uid://dleiur78lum64"
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1010643694 groups=["enemies"]]
 collision_layer = 2
-collision_mask = 6
+collision_mask = 4
 motion_mode = 1
 script = ExtResource("2_lpsxh")
 

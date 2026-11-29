@@ -65,7 +65,7 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
-            if (GodotObject.IsInstanceValid(player))
+            if (IsInstanceValid(player))
             {
                 player.PlayerDead -= PlayerDeath;
             }
@@ -77,12 +77,15 @@ namespace SurvivorsGame
             if (Stats.data.EnemiesKilled >= _absorbXpInterval * _currentInterval)
             {
                 _currentInterval++;
+                Callable.From(() =>
+            {
                 Array<Node> GlobalXpOrbs = GetTree().GetNodesInGroup("XpOrbs");
                 foreach (XpOrb orbs in GlobalXpOrbs)
                 {
                     orbs.SawPlayer = true;
                 }
                 //GD.Print("Mass absorb xp");
+            }).CallDeferred();
             }
         }
 

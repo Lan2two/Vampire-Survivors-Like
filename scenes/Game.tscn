@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://cemr5n7iygx3r" path="res://scenes/campfire.tscn" id="13_2rd6h"]
 [ext_resource type="Resource" uid="uid://ql3avflkmke" path="res://resources/Enemies/ProjectileEnemy.tres" id="13_a8wo8"]
 [ext_resource type="Shader" uid="uid://cn13yye1bxaus" path="res://shaders/Game.gdshader" id="15_r7sob"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="16_attvq"]
 [ext_resource type="Script" uid="uid://cf10a2vwxcd52" path="res://scripts/effects/ImpactController.cs" id="16_y5y3l"]
 
 [sub_resource type="NavigationPolygon" id="NavigationPolygon_vjgi4"]
@@ -1424,6 +1425,12 @@ position_smoothing_speed = 10.0
 [node name="Node2D" parent="Player" unique_id=423383647 instance=ExtResource("4_r7sob")]
 EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86")])
 PatternTime = 20.0
+MaxEnemies = 250
+
+[node name="Node2D2" parent="Player" unique_id=1955872911 instance=ExtResource("4_r7sob")]
+EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86")])
+PatternTime = 20.0
+MaxEnemies = 250
 
 [node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1815498478]
 position = Vector2(-1.0000057, 1.9999962)

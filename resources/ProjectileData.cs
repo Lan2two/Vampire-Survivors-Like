@@ -50,7 +50,6 @@ namespace SurvivorsGame
         [ExportGroup("Other")]
         [Export] public int MaskLayer = -1;
 
-
         public override StatModifier GetStat(string statName) => statName switch
         {
             "Speed" => new StatModifier(SpeedBase, SpeedAdditive, SpeedPercent, CombatStatLimits.MinBulletSpeed, CombatStatLimits.MaxBulletSpeed),

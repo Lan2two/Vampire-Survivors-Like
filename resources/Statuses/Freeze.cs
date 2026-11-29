@@ -6,6 +6,7 @@ namespace SurvivorsGame
     public partial class Freeze : StatusEffect
     {
         [Export] private float damage { get; set; } = 5f;
+        [Export] private float speedMultiplier { get; set; } = 0.1f;
         public override string StatusName { get; set; } = "Freeze";
         private Color FreezeColor = Colors.Blue;
 
@@ -23,7 +24,7 @@ namespace SurvivorsGame
 
             if (IsInstanceValid(velocity))
             {
-                velocity.SetModifier(StatusName, speedMult: 0.1f, accelMult: 0.05f);
+                velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: 0.05f);
                 velocity.StopImmediately();
             }
 
@@ -35,7 +36,10 @@ namespace SurvivorsGame
                     HitFlash = Colors.Blue,
                     FlashDuration = (float)Duration
                 };
-                health.TakeDamage(attack);
+                if (damage != 0)
+                {
+                    health.TakeDamage(attack);
+                }
             }
 
             if (node is Node2D node2D)
