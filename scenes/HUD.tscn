@@ -227,7 +227,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="GameOverNode" type="Control" parent="." unique_id=1945052996]
 process_mode = 3
-visible = false
 z_index = 1
 layout_mode = 3
 anchors_preset = 15
@@ -336,6 +335,7 @@ offset_bottom = 221.5
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
+vertical_scroll_mode = 3
 
 [node name="Control" type="Control" parent="GameOverNode/UpgradesDisplay/ScrollContainer" unique_id=1528315219]
 layout_mode = 2
@@ -343,49 +343,14 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 
 [node name="GridContainer" type="GridContainer" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control" unique_id=616568119]
+unique_name_in_owner = true
 layout_mode = 1
 offset_left = 6.0
 offset_right = 236.0
-offset_bottom = 290.0
+offset_bottom = 500.0
 theme_override_constants/h_separation = 40
 theme_override_constants/v_separation = 30
 columns = 3
-
-[node name="TextureRect" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=881345167 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect2" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=755346370 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect3" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=748439902 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect4" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=205647376 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect5" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=301535542 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect6" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=406787954 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect7" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=454445461 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect8" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=2140124858 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect9" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=126183014 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect10" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=2017526360 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect11" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=1560259544 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
-
-[node name="TextureRect12" parent="GameOverNode/UpgradesDisplay/ScrollContainer/Control/GridContainer" unique_id=944987677 instance=ExtResource("5_fuvlu")]
-layout_mode = 2
 
 [node name="StatsDisplay" type="Panel" parent="GameOverNode" unique_id=1473942571]
 layout_mode = 1

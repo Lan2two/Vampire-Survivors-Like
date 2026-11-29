@@ -12,7 +12,7 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
-            _gridContainer = GetNodeOrNull<GridContainer>("GridContainer");
+            _gridContainer = GetNodeOrNull<GridContainer>("%GridContainer");
             _parent = GetParent() as Control;
             _player = this.GetPlayer();
             if (_gridContainer == null)
