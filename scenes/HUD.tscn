@@ -227,6 +227,7 @@ metadata/_edit_use_anchors_ = true
 
 [node name="GameOverNode" type="Control" parent="." unique_id=1945052996]
 process_mode = 3
+visible = false
 z_index = 1
 layout_mode = 3
 anchors_preset = 15
