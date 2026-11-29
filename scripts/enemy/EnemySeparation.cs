@@ -1,0 +1,104 @@
+namespace SurvivorsGame
+{
+    using Godot;
+    using System.Collections.Generic;
+
+    public partial class EnemySeparation : Node
+    {
+        [Export] public float SeparationRadius { get; set; } = 24f;
+        [Export] public float SeparationStrength { get; set; } = 100f;
+        [Export(PropertyHint.Range, "1,6,1")] public int Slices = 3;
+
+        private readonly Dictionary<Vector2I, List<Enemy>> _grid = new();
+        private readonly Stack<List<Enemy>> _listPool = new();
+        private int _currentSlices = 0;
+
+        public override void _PhysicsProcess(double delta)
+        {
+            List<Enemy> enemies = Enemy._activeEnemies;
+            int count = enemies.Count;
+            if (count < 2) return;
+            int slices = Mathf.Max(1, Slices);
+            _currentSlices = (_currentSlices + 1) % slices;
+
+            float invCellSize = 1f / SeparationRadius;
+            float radiusSq = SeparationRadius * SeparationRadius;
+            float slicedDt = (float)delta * slices;
+
+            foreach (List<Enemy> list in _grid.Values)
+            {
+                list.Clear();
+                _listPool.Push(list);
+            }
+            _grid.Clear();
+
+            for (int i = 0; i < count; i++)
+            {
+                Enemy e = enemies[i];
+                if (!e.IsActive) continue;
+
+                Vector2 pos = e.GlobalPosition;
+                Vector2I cell = new(
+                    Mathf.FloorToInt(pos.X * invCellSize),
+                    Mathf.FloorToInt(pos.Y * invCellSize)
+                );
+
+                if (!_grid.TryGetValue(cell, out List<Enemy> bucket))
+                {
+                    bucket = _listPool.Count > 0 ? _listPool.Pop() : new List<Enemy>(8);
+                    _grid[cell] = bucket;
+                }
+                bucket.Add(e);
+            }
+
+            for (int i = _currentSlices; i < count; i += slices)
+            {
+                Enemy a = enemies[i];
+                if (!a.IsActive) continue;
+
+                Vector2 posA = a.GlobalPosition;
+                int cx = Mathf.FloorToInt(posA.X * invCellSize);
+                int cy = Mathf.FloorToInt(posA.Y * invCellSize);
+
+                Vector2 push = Vector2.Zero;
+
+                for (int dx = -1; dx <= 1; dx++)
+                {
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        if (!_grid.TryGetValue(new Vector2I(cx + dx, cy + dy), out List<Enemy> bucket))
+                            continue;
+
+                        for (int j = 0; j < bucket.Count; j++)
+                        {
+                            Enemy b = bucket[j];
+                            if (a == b) continue;
+
+                            Vector2 diff = posA - b.GlobalPosition;
+                            float distSq = diff.LengthSquared();
+
+                            if (distSq < radiusSq)
+                            {
+                                if (distSq > 0.0001f)
+                                {
+                                    float dist = Mathf.Sqrt(distSq);
+                                    float weight = 1f - (dist / SeparationRadius);
+                                    push += (diff / dist) * weight;
+                                }
+                                else
+                                {
+                                    float angle = i * 2.39996f % Mathf.Tau;
+                                    push += Vector2.Right.Rotated(angle);
+                                }
+                            }
+                        }
+                    }
+                }
+                if (push != Vector2.Zero)
+                {
+                    a.GlobalPosition += push * SeparationStrength * slicedDt;
+                }
+            }
+        }
+    }
+}
