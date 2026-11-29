@@ -87,9 +87,6 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_md0e3"]
-radius = 7.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1ycm"]
 radius = 5.0
 
@@ -121,10 +118,9 @@ enemy = NodePath("../..")
 pathfindComponent = NodePath("../../PathfindComponent")
 metadata/_custom_type_script = "uid://77fm1np7g5nw"
 
-[node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("characterBody", "_hurtbox", "healthComponent", "velocityComponent", "attackComponent", "Sprite")]
+[node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("characterBody", "healthComponent", "velocityComponent", "attackComponent", "Sprite")]
 script = ExtResource("6_7ckaq")
 characterBody = NodePath("../..")
-_hurtbox = NodePath("../../HurtboxComponent")
 healthComponent = NodePath("../../HealthComponent")
 velocityComponent = NodePath("../../VelocityComponent")
 attackComponent = NodePath("../../AttackComponent")
@@ -136,17 +132,10 @@ script = ExtResource("7_axngi")
 maxHealth = 15.0
 metadata/_custom_type_script = "uid://b2lcgoxd6ttm2"
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1738169847 node_paths=PackedStringArray("statusManager", "healthComponent")]
-collision_layer = 2
-collision_mask = 0
-monitoring = false
+[node name="HurtboxComponent" type="Node" parent="." unique_id=1889366609 node_paths=PackedStringArray("statusManager", "healthComponent")]
 script = ExtResource("8_k47as")
 statusManager = NodePath("../StatusManager")
 healthComponent = NodePath("../HealthComponent")
-metadata/_custom_type_script = "uid://7otgg0gqbqc5"
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=96188564]
-shape = SubResource("CircleShape2D_md0e3")
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("characterBody", "animatedSprite2D")]
 script = ExtResource("9_1m0h4")

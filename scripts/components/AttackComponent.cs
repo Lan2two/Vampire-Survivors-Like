@@ -1,7 +1,6 @@
 namespace SurvivorsGame
 {
     using Godot;
-    using Godot.Collections;
     using System.Collections.Generic;
     using System;
 
@@ -14,18 +13,27 @@ namespace SurvivorsGame
         [Export] public float flashDuration = 0.1f;
         [Export] public float DamageInterval = .05f;
         [Export] public bool SingleHit = true;
+
         public bool crit;
         public event Action<HurtboxComponent> DamageApplied;
+
         private double damageTimer;
-        private readonly HashSet<Area2D> hurtboxes = new();
-        public readonly HashSet<Area2D> damagedHurtboxes = new();
+        private readonly HashSet<HurtboxComponent> hurtboxes = new();
+        public readonly HashSet<HurtboxComponent> damagedHurtboxes = new();
+        private readonly List<HurtboxComponent> _tickBuffer = new();
         private int UniqueHurtboxesEntered;
 
         public override void _Ready()
         {
             Monitorable = false;
-            AreaEntered += OnAreaEntered;
-            AreaExited += OnAreaExited;
+            BodyEntered += OnBodyEntered;
+            BodyExited += OnBodyExited;
+        }
+
+        public override void _ExitTree()
+        {
+            BodyEntered -= OnBodyEntered;
+            BodyExited -= OnBodyExited;
         }
 
         public void SetAttackMonitoring(bool enabled)
@@ -33,26 +41,10 @@ namespace SurvivorsGame
             Monitoring = enabled;
         }
 
-        public override void _ExitTree()
-        {
-            AreaEntered -= OnAreaEntered;
-            AreaExited -= OnAreaExited;
-        }
-
         public override void _PhysicsProcess(double delta)
         {
-            if (!Monitoring)
+            if (!Monitoring || SingleHit || hurtboxes.Count == 0)
             {
-                return;
-            }
-
-            if (SingleHit)
-            {
-                Array<Area2D> overlappingAreas = GetOverlappingAreas();
-                foreach (Area2D area in overlappingAreas)
-                {
-                    ApplyDamage(area);
-                }
                 return;
             }
 
@@ -62,11 +54,22 @@ namespace SurvivorsGame
                 return;
             }
 
+            damageTimer = DamageInterval;
 
-            foreach (Area2D area in new List<Area2D>(hurtboxes))
+            _tickBuffer.Clear();
+            _tickBuffer.AddRange(hurtboxes);
+
+            for (int i = 0; i < _tickBuffer.Count; i++)
             {
-                ApplyDamage(area);
-                damageTimer = DamageInterval;
+                HurtboxComponent hurtbox = _tickBuffer[i];
+                if (IsInstanceValid(hurtbox))
+                {
+                    ApplyDamage(hurtbox);
+                }
+                else
+                {
+                    hurtboxes.Remove(hurtbox);
+                }
             }
         }
 
@@ -75,14 +78,14 @@ namespace SurvivorsGame
             return damagedHurtboxes.Count;
         }
 
-        private void ApplyDamage(Area2D area)
+        private void ApplyDamage(HurtboxComponent hurtbox)
         {
-            if (area is not HurtboxComponent hurtbox)
+            if (hurtbox == null || hurtbox.IsInvulnerable)
             {
                 return;
             }
 
-            if (SingleHit && damagedHurtboxes.Contains(area))
+            if (SingleHit && damagedHurtboxes.Contains(hurtbox))
             {
                 return;
             }
@@ -99,53 +102,52 @@ namespace SurvivorsGame
 
             if (SingleHit)
             {
-                damagedHurtboxes.Add(area);
+                damagedHurtboxes.Add(hurtbox);
             }
 
             hurtbox.TakeDamage(attack);
-            DamageApplied?.Invoke(area as HurtboxComponent);
+            DamageApplied?.Invoke(hurtbox);
         }
 
         public void ClearHash()
         {
             hurtboxes.Clear();
             damagedHurtboxes.Clear();
-            UniqueHurtboxesEntered = hurtboxes.Count;
+            _tickBuffer.Clear();
+            UniqueHurtboxesEntered = 0;
         }
 
-        private void OnAreaEntered(Area2D area)
+        private void OnBodyEntered(Node2D body)
         {
-            if (area is not HurtboxComponent)
+            if (body is not IHasHurtbox target || target.Hurtbox == null)
             {
                 return;
             }
+
+            HurtboxComponent hurtbox = target.Hurtbox;
 
             if (SingleHit)
             {
-                ApplyDamage(area);
+                ApplyDamage(hurtbox);
                 return;
             }
 
-            bool isNewHurtbox = hurtboxes.Add(area);
-            if (isNewHurtbox)
+            if (hurtboxes.Add(hurtbox))
             {
                 UniqueHurtboxesEntered = hurtboxes.Count;
             }
         }
 
-        private void OnAreaExited(Area2D area)
+        private void OnBodyExited(Node2D body)
         {
-            if (SingleHit)
-            {
-                return;
-            }
-            if (area is not HurtboxComponent)
+            if (SingleHit || body is not IHasHurtbox target || target.Hurtbox == null)
             {
                 return;
             }
 
-            hurtboxes.Remove(area);
-            damagedHurtboxes.Remove(area);
+            HurtboxComponent hurtbox = target.Hurtbox;
+            hurtboxes.Remove(hurtbox);
+            damagedHurtboxes.Remove(hurtbox);
             UniqueHurtboxesEntered = hurtboxes.Count;
         }
     }

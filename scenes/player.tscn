@@ -19,6 +19,7 @@
 [ext_resource type="Script" uid="uid://dgy61lxty6j4q" path="res://scripts/player/Interactions.cs" id="18_fulsm"]
 [ext_resource type="FontFile" uid="uid://k7tamnst2vur" path="res://assets/at01.ttf" id="19_4r5pv"]
 [ext_resource type="PackedScene" uid="uid://cwdcoscao12ve" path="res://scenes/gun.tscn" id="20_60mlk"]
+[ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="20_i4ail"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
 atlas = ExtResource("2_ur7pv")
@@ -330,9 +331,6 @@ _data = {
 [sub_resource type="CircleShape2D" id="CircleShape2D_4dvvg"]
 radius = 5.0
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_ur7pv"]
-radius = 5.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_fulsm"]
 radius = 16.0
 
@@ -373,15 +371,11 @@ metadata/_custom_type_script = "uid://77fm1np7g5nw"
 [node name="HealthComponent" type="Node" parent="." unique_id=1660121276]
 script = ExtResource("8_ur7pv")
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=473269241 node_paths=PackedStringArray("healthComponent")]
-collision_layer = 4
+[node name="HurtboxComponent" type="Node" parent="." unique_id=1513461061 node_paths=PackedStringArray("statusManager", "healthComponent")]
 script = ExtResource("9_y4r1p")
+statusManager = NodePath("../StatusManager")
 healthComponent = NodePath("../HealthComponent")
 iFrames = 0.15
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtboxComponent" unique_id=144013464]
-shape = SubResource("CircleShape2D_ur7pv")
-disabled = true
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=1078024519 node_paths=PackedStringArray("characterBody", "animatedSprite2D")]
 script = ExtResource("10_y4r1p")
@@ -444,3 +438,8 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="Gun" parent="." unique_id=1673118753 instance=ExtResource("20_60mlk")]
+
+[node name="StatusManager" type="Node" parent="." unique_id=865948559 node_paths=PackedStringArray("_root")]
+script = ExtResource("20_i4ail")
+_root = NodePath("..")
+metadata/_custom_type_script = "uid://drfg2ice1evhj"

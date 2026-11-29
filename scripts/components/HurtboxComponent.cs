@@ -2,59 +2,50 @@ namespace SurvivorsGame
 {
     using Godot;
 
+    public interface IHasHurtbox
+    {
+        HurtboxComponent Hurtbox { get; }
+    }
     [GlobalClass]
-    public partial class HurtboxComponent : Area2D
+    public partial class HurtboxComponent : Node
     {
         [Export] public StatusManager statusManager;
         [Export] public HealthComponent healthComponent;
         [Export] public double iFrames = 0.05;
+
         private double _iFramesTimer;
-        private CollisionShape2D _hurtboxShape;
-        private bool invincible;
+        private bool _invincible;
+        public bool IsInvulnerable => _invincible || _iFramesTimer > 0;
+
         public override void _Ready()
         {
-            _hurtboxShape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
-            if (_hurtboxShape == null)
-            {
-                GD.PrintErr("HurtboxShape not found in HurtboxComponent");
-                return;
-            }
-            _iFramesTimer = iFrames;
+            SetPhysicsProcess(false);
         }
 
         public override void _PhysicsProcess(double delta)
         {
             _iFramesTimer -= delta;
-            if (_iFramesTimer > 0 || invincible)
+            if (_iFramesTimer <= 0)
             {
-                return;
+                SetPhysicsProcess(false);
             }
-            SetiFrames(false);
         }
 
         public void TakeDamage(Attack attackData)
         {
-            if (healthComponent != null)
+            if (healthComponent == null || IsInvulnerable) return;
+            healthComponent.TakeDamage(attackData);
+            if (attackData.Damage > 0 && iFrames > 0)
             {
-                healthComponent.TakeDamage(attackData);
-                if (attackData.Damage <= 0 || invincible)
-                {
-                    return;
-                }
-                SetiFrames(true);
                 _iFramesTimer = iFrames;
+                SetPhysicsProcess(true);
             }
-        }
 
-        private void SetiFrames(bool state)
-        {
-            _hurtboxShape.SetDeferred(CollisionShape2D.PropertyName.Disabled, state);
         }
 
         public void SetInvincibility(bool state)
         {
-            invincible = state;
-            _hurtboxShape.SetDeferred(CollisionShape2D.PropertyName.Disabled, state);
+            _invincible = state;
         }
 
         public void SetEffect(StatusEffect effect)
@@ -62,6 +53,13 @@ namespace SurvivorsGame
             if (statusManager == null) return;
             statusManager.ApplyStatus(effect);
         }
+        public void Reset()
+        {
+            _iFramesTimer = 0;
+            _invincible = false;
+            SetPhysicsProcess(false);
+        }
+
     }
 }
 

@@ -4,7 +4,7 @@ namespace SurvivorsGame
     using System;
     using System.Collections.Generic;
 
-    public partial class Enemy : CharacterBody2D, IPoolable
+    public partial class Enemy : CharacterBody2D, IPoolable, IHasHurtbox
     {
         [Export] float DespawnRadius { get; set; } = 420f;
         public float XpAmount = 1f;
@@ -18,6 +18,8 @@ namespace SurvivorsGame
         public KnockbackComponent knockbackComponent;
         public StatusManager statusManager;
         public HurtboxComponent hurtbox;
+        public HurtboxComponent Hurtbox => hurtbox;
+
         public static int Alive = 0;
 
         public bool IsActive { get; private set; }
@@ -80,11 +82,9 @@ namespace SurvivorsGame
             timer = 1;
             if (GlobalPosition.DistanceSquaredTo(this.GetPlayer().GlobalPosition) > DespawnRadius * DespawnRadius)
             {
-                //GD.Print($"Despawned from distance, {GlobalPosition.DistanceSquaredTo(this.GetPlayer().GlobalPosition)}");
                 Despawn();
             }
         }
-
 
         private void SetActive(bool active)
         {
@@ -104,6 +104,7 @@ namespace SurvivorsGame
                 enemyDeath?.Reset();
                 stateMachine?.Reset();
                 knockbackComponent?.Reset();
+                hurtbox?.Reset(); // Clears any leftover i-frames from previous life
                 if (!_activeEnemies.Contains(this))
                 {
                     _activeEnemies.Add(this);
@@ -113,6 +114,8 @@ namespace SurvivorsGame
             {
                 RemoveFromGroup("enemies");
                 _activeEnemies.Remove(this);
+                CollisionLayer = 0;
+                CollisionMask = 0;
             }
 
             velocityComponent?.StopImmediately();
@@ -154,7 +157,6 @@ namespace SurvivorsGame
                 }
             }
         }
-
 
         private void TrackDamage(Attack attack) => Stats.data.DamageDealt += attack.Damage;
     }

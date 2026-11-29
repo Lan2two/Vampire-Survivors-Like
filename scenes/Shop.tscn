@@ -21,7 +21,6 @@ strategy = ExtResource("2_t4md6")
 
 [node name="ShopItem2" parent="." unique_id=1350517065 instance=ExtResource("1_p1p52")]
 layout_mode = 2
-cost = 100
 strategy = ExtResource("3_s53t2")
 
 [node name="ShopItem3" parent="." unique_id=1593920407 instance=ExtResource("1_p1p52")]

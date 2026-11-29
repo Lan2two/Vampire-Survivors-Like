@@ -3,7 +3,7 @@ namespace SurvivorsGame
 	using Godot;
 	using System;
 
-	public partial class Player : CharacterBody2D, IUpgradable
+	public partial class Player : CharacterBody2D, IUpgradable, IHasHurtbox
 	{
 		[Export] public float playerXP = 0.0f;
 		public AnimatedSprite2D animatedSprite;
@@ -12,6 +12,8 @@ namespace SurvivorsGame
 		public UpgradeManager upgradeManager;
 		public HealthComponent healthComponent;
 		public VelocityComponent velocityComponent;
+		public HurtboxComponent hurtbox;
+		public HurtboxComponent Hurtbox => hurtbox;
 		public Roll rollState;
 		public event Action PlayerDead;
 		private bool DeathGuard = false;
