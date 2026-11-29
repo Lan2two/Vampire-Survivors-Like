@@ -1,9 +1,11 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using Godot.Collections;
     [GlobalClass]
     public partial class WeaponBase : ItemData, IDamageDealing
     {
+        [ExportGroup("Weapon Visuals")]
         [Export] public PackedScene WeaponVisualScene;
 
         [ExportGroup("Damage Dealing")]
@@ -22,6 +24,7 @@ namespace SurvivorsGame
         [Export] public float CritDamageBase = 30f;
         public float CritDamageAdditive;
         public float CritDamagePercent;
+        [Export] public Array<StatusEffect> Statuses { get; set; } = new();
 
         public virtual StatModifier GetStat(string statName) => statName switch
         {

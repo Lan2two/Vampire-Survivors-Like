@@ -1,29 +1,10 @@
 namespace SurvivorsGame
 {
     using Godot;
-    using Godot.Collections;
 
     [GlobalClass]
-    public partial class ProjectileData : Resource, IDamageDealing
+    public partial class ProjectileData : WeaponBase, IDamageDealing
     {
-        [ExportGroup("Damage Dealing")]
-        [Export] public float DamageBase = 10f;
-        public float DamageAdditive;
-        public float DamagePercent;
-
-        [Export] public float KnockbackBase = 75f;
-        public float KnockbackAdditive;
-        public float KnockbackPercent;
-
-        [Export] public float CritRateBase = 2f;
-        public float CritRateAdditive;
-        public float CritRatePercent;
-
-        [Export] public float CritDamageBase = 30f;
-        public float CritDamageAdditive;
-        public float CritDamagePercent;
-        [Export] public Array<StatusEffect> Statuses { get; set; } = new();
-
         [ExportGroup("Projectile Stats")]
         [Export] public float SpeedBase = 220;
         public float SpeedAdditive;
@@ -60,20 +41,18 @@ namespace SurvivorsGame
         [Export] public int BounceBase { get; set; } = 0;
         public int BounceAdditive;
         public float BouncePercent;
-        [ExportGroup("Visuals")]
+
+        [ExportGroup("Projectile Visuals")]
         [Export] public AtlasTexture LauncherTexture { get; set; }
         [Export] public AtlasTexture ProjectileTexture { get; set; }
         [Export] public Color BulletModulate { get; set; } = default;
+
         [ExportGroup("Other")]
         [Export] public int MaskLayer = -1;
 
 
-        public StatModifier GetStat(string statName) => statName switch
+        public override StatModifier GetStat(string statName) => statName switch
         {
-            "Damage" => new StatModifier(DamageBase, DamageAdditive, DamagePercent, CombatStatLimits.MinDamage, CombatStatLimits.MaxDamage),
-            "Knockback" => new StatModifier(KnockbackBase, KnockbackAdditive, KnockbackPercent, CombatStatLimits.MinKnockback, CombatStatLimits.MaxKnockback),
-            "CritRate" => new StatModifier(CritRateBase, CritRateAdditive, CritRatePercent),
-            "CritDamage" => new StatModifier(CritDamageBase, CritDamageAdditive, CritDamagePercent),
             "Speed" => new StatModifier(SpeedBase, SpeedAdditive, SpeedPercent, CombatStatLimits.MinBulletSpeed, CombatStatLimits.MaxBulletSpeed),
             "DetectionRange" => new StatModifier(DetectionRangeBase, DetectionRangeAdditive, DetectionRangePercent, CombatStatLimits.MinDetectionRange, CombatStatLimits.MaxDetectionRange),
             "MaxTravelDistance" => new StatModifier(MaxTravelDistanceBase, MaxTravelDistanceAdditive, MaxTravelDistancePercent),
@@ -83,7 +62,7 @@ namespace SurvivorsGame
             "BurstInterval" => new StatModifier(BurstIntervalBase, BurstIntervalAdditive, BurstIntervalPercent, 0, float.MaxValue),
             "Spread" => new StatModifier(SpreadBase, SpreadAdditive, SpreadPercent, CombatStatLimits.MinSpread, float.MaxValue),
             "Bounce" => new StatModifier(BounceBase, BounceAdditive, BouncePercent, 0, float.MaxValue),
-            _ => default
+            _ => base.GetStat(statName)
         };
 
         public ProjectileData Clone()

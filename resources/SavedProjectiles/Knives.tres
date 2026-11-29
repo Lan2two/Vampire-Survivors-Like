@@ -1,13 +1,12 @@
 [gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://chmpvk2u7ljht"]
 
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_8uug5"]
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="1_td8c0"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="2_vrdyl"]
+[ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_xj7sh"]
 
 [resource]
 script = ExtResource("1_td8c0")
-DamageBase = 5.0
-KnockbackBase = 50.0
-CritRateBase = 10.0
-CritDamageBase = 100.0
 SpeedBase = 200.0
 DetectionRangeBase = 85.0
 MaxTravelDistanceBase = 100.0
@@ -16,4 +15,8 @@ ProjectileCooldownBase = 4.0
 BurstBase = 2
 BurstIntervalBase = 0.35
 SpreadBase = 1.0
+WeaponVisualScene = ExtResource("3_xj7sh")
+DamageBase = 5.0
+CritRateBase = 10.0
+CritDamageBase = 100.0
 metadata/_custom_type_script = "uid://de57a3gqbkhhn"

@@ -9,7 +9,6 @@ namespace SurvivorsGame
         [ExportGroup("Projectile Launcher")]
         [Export] private UpgradeBinding upgradeBinding;
         [Export] public ProjectileData startingConfig;
-        [Export] private PackedScene Scene;
         [Export] private bool LookAtEnemy = true;
         [Export] private bool AlwaysFire = false;
         [Export] private bool FollowParent = false;
@@ -46,9 +45,9 @@ namespace SurvivorsGame
                 GD.PrintErr("Launcher requires a ProjectileData resource.");
                 return;
             }
-            if (Scene == null)
+            if (startingConfig.WeaponVisualScene == null)
             {
-                GD.PrintErr("Launcher requires a Projectile Scene.");
+                GD.PrintErr("Launcher requires a Projectile startingConfig.WeaponVisualScene.");
                 return;
             }
             if (sprite2D == null)
@@ -107,11 +106,11 @@ namespace SurvivorsGame
         {
             if (FollowParent)
             {
-                _bulletPool = new ObjectPool<Bullet>(Scene, this, InitialPoolCount);
+                _bulletPool = new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, this, InitialPoolCount);
             }
             else
             {
-                _bulletPool = new ObjectPool<Bullet>(Scene, GetTree().CurrentScene, InitialPoolCount);
+                _bulletPool = new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, GetTree().CurrentScene, InitialPoolCount);
             }
             upgradeManager = this.GetPlayer()?.upgradeManager;
         }
@@ -257,7 +256,7 @@ namespace SurvivorsGame
 
         System.Collections.Generic.IEnumerable<(PackedScene scene, int count)> IPoolPrewarmer.GetPoolRequirements()
         {
-            if (Scene != null) yield return (Scene, InitialPoolCount);
+            if (startingConfig.WeaponVisualScene != null) yield return (startingConfig.WeaponVisualScene, InitialPoolCount);
         }
     }
 

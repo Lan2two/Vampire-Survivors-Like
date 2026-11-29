@@ -14,12 +14,11 @@ namespace SurvivorsGame
         public float SwingCooldownAdditive;
         public float SwingCooldownPercent;
 
-        // Extending the factory method allows us to seamlessly append our unique melee attributes
         public override StatModifier GetStat(string statName) => statName switch
         {
             "SwingSpeed" => new StatModifier(SwingSpeedBase, SwingSpeedAdditive, SwingSpeedPercent, CombatStatLimits.MinMeleeSwingSpeed, CombatStatLimits.MaxMeleeSwingSpeed),
             "SwingCooldown" => new StatModifier(SwingCooldownBase, SwingCooldownAdditive, SwingCooldownPercent, 0.001f, float.MaxValue),
-            _ => base.GetStat(statName) // Gracefully fall back to parent WeaponBase fields (Damage, Knockback, Crit)
+            _ => base.GetStat(statName)
         };
     }
 }
