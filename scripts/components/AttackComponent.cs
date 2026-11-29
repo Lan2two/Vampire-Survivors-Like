@@ -15,7 +15,7 @@ namespace SurvivorsGame
         [Export] public float DamageInterval = .05f;
         [Export] public bool SingleHit = true;
         public bool crit;
-        public event Action DamageApplied;
+        public event Action<HurtboxComponent> DamageApplied;
         private double damageTimer;
         private readonly HashSet<Area2D> hurtboxes = new();
         public readonly HashSet<Area2D> damagedHurtboxes = new();
@@ -103,7 +103,7 @@ namespace SurvivorsGame
             }
 
             hurtbox.TakeDamage(attack);
-            DamageApplied?.Invoke();
+            DamageApplied?.Invoke(area as HurtboxComponent);
         }
 
         public void ClearHash()

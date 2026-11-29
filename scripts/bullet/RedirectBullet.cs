@@ -30,7 +30,7 @@ namespace SurvivorsGame
             }
         }
 
-        private void OnDamageApplied()
+        private void OnDamageApplied(HurtboxComponent hurtbox)
         {
             if (!Redirect)
             {

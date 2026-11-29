@@ -1,6 +1,7 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using Godot.Collections;
 
     [GlobalClass]
     public partial class ProjectileData : Resource, IDamageDealing
@@ -21,6 +22,7 @@ namespace SurvivorsGame
         [Export] public float CritDamageBase = 30f;
         public float CritDamageAdditive;
         public float CritDamagePercent;
+        [Export] public Array<StatusEffect> Statuses { get; set; } = new();
 
         [ExportGroup("Projectile Stats")]
         [Export] public float SpeedBase = 220;

@@ -30,7 +30,14 @@ namespace SurvivorsGame
             {
                 GD.PrintErr("RedirectBullet not found in Bullet");
             }
+            attackComponent.DamageApplied += OnDamageApplied;
         }
+
+        public override void _ExitTree()
+        {
+            attackComponent.DamageApplied -= OnDamageApplied;
+        }
+
 
         public void OnSpawn()
         {
@@ -95,6 +102,14 @@ namespace SurvivorsGame
         {
             if (area == null) return;
             area.SetDeferred(Area2D.PropertyName.Monitoring, active);
+        }
+        private void OnDamageApplied(HurtboxComponent hurtbox)
+        {
+            if (config.Statuses.Count == 0) return;
+            foreach (StatusEffect effect in config.Statuses)
+            {
+                hurtbox.SetEffect(effect);
+            }
         }
     }
 }

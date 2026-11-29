@@ -3,7 +3,9 @@
 [ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/items/ProjectileLauncher.cs" id="1_x77fm"]
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="2_6b133"]
 [ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="2_gp1hk"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_bmp1f"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_haq8l"]
+[ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Freeze.cs" id="4_6oi81"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="4_bmp1f"]
 
 [sub_resource type="Resource" id="Resource_qd4js"]
@@ -11,8 +13,13 @@ script = ExtResource("2_gp1hk")
 Type = 1
 metadata/_custom_type_script = "uid://dleiur78lum64"
 
+[sub_resource type="Resource" id="Resource_5lyo6"]
+script = ExtResource("4_6oi81")
+metadata/_custom_type_script = "uid://dt3is5b3yowgv"
+
 [sub_resource type="Resource" id="Resource_6b133"]
 script = ExtResource("2_6b133")
+Statuses = Array[ExtResource("3_bmp1f")]([SubResource("Resource_5lyo6")])
 MaxTravelDistanceBase = 300.0
 metadata/_custom_type_script = "uid://de57a3gqbkhhn"
 

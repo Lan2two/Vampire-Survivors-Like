@@ -5,6 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class HurtboxComponent : Area2D
     {
+        [Export] public StatusManager statusManager;
         [Export] public HealthComponent healthComponent;
         [Export] public double iFrames = 0.05;
         private double _iFramesTimer;
@@ -54,6 +55,12 @@ namespace SurvivorsGame
         {
             invincible = state;
             _hurtboxShape.SetDeferred(CollisionShape2D.PropertyName.Disabled, state);
+        }
+
+        public void SetEffect(StatusEffect effect)
+        {
+            if (statusManager == null) return;
+            statusManager.ApplyStatus(effect);
         }
     }
 }

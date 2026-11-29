@@ -136,11 +136,12 @@ script = ExtResource("7_axngi")
 maxHealth = 15.0
 metadata/_custom_type_script = "uid://b2lcgoxd6ttm2"
 
-[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1738169847 node_paths=PackedStringArray("healthComponent")]
+[node name="HurtboxComponent" type="Area2D" parent="." unique_id=1738169847 node_paths=PackedStringArray("statusManager", "healthComponent")]
 collision_layer = 2
 collision_mask = 0
 monitoring = false
 script = ExtResource("8_k47as")
+statusManager = NodePath("../StatusManager")
 healthComponent = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://7otgg0gqbqc5"
 
