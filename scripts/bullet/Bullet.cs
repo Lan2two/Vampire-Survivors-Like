@@ -5,14 +5,15 @@ namespace SurvivorsGame
 
     public partial class Bullet : Weapon, IPoolable
     {
+        [Export] float RedirectRadius = 48;
         public ProjectileData config;
         public Line2D trail;
         private Sprite2D sprite2D;
-        private RedirectBullet redirectBullet;
         private float traveledDistance = 0f;
         private int hitCount = 0;
         private bool Crit;
         private float FinalDamage;
+        public bool Redirect;
 
         public Action<Bullet> ReturnToPool { get; set; }
 
@@ -21,14 +22,9 @@ namespace SurvivorsGame
             base._Ready();
             trail = GetNodeOrNull<Line2D>("Sprite2D/Trail");
             sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
-            redirectBullet = GetNodeOrNull<RedirectBullet>("RedirectBullet");
             if (sprite2D == null)
             {
                 GD.PrintErr("Sprite2D not found in Bullet");
-            }
-            if (redirectBullet == null)
-            {
-                GD.PrintErr("RedirectBullet not found in Bullet");
             }
             attackComponent.DamageApplied += OnDamageApplied;
         }
@@ -46,7 +42,7 @@ namespace SurvivorsGame
                 GD.PrintErr($"Cannot Use Bullet: config or attackComponent is null on {Name}!");
                 return;
             }
-            trail?.ClearPoints();
+
             if (config.ProjectileTexture != null)
             {
                 sprite2D.Texture = config.ProjectileTexture;
@@ -61,19 +57,14 @@ namespace SurvivorsGame
                 attackComponent.SetCollisionMaskValue(config.MaskLayer, true);
             }
 
-            traveledDistance = 0f;
-            hitCount = 0;
-            attackComponent.ClearHash();
-
             Show();
             ProcessMode = ProcessModeEnum.Inherit;
             SetAreaActive(attackComponent, true);
-            SetAreaActive(redirectBullet, true);
 
             CallDeferred(Weapon.MethodName.UpdateDamage, config, attackComponent);
             if (config.GetStat("Bounce").CalculateFinal() > 0)
             {
-                redirectBullet.Redirect = true;
+                Redirect = true;
             }
         }
 
@@ -95,7 +86,11 @@ namespace SurvivorsGame
             Hide();
             ProcessMode = ProcessModeEnum.Disabled;
             SetAreaActive(attackComponent, false);
-            SetAreaActive(redirectBullet, false);
+
+            trail?.ClearPoints();
+            traveledDistance = 0f;
+            hitCount = 0;
+            attackComponent.ClearHash();
         }
 
         private static void SetAreaActive(Area2D area, bool active)
@@ -105,10 +100,50 @@ namespace SurvivorsGame
         }
         private void OnDamageApplied(HurtboxComponent hurtbox)
         {
+            Redirection();
             if (config.Statuses.Count == 0) return;
             foreach (StatusEffect effect in config.Statuses)
             {
                 hurtbox.SetEffect(effect);
+            }
+        }
+
+        private void Redirection()
+        {
+            if (!Redirect) return;
+            if (config.GetStat("Bounce").CalculateFinal() < attackComponent.GetHurtBoxEntered())
+            {
+                Redirect = false;
+                return;
+            }
+            Node2D closestEnemy = null;
+            float closestDistSq = float.MaxValue;
+            float RedirectRadiusSqrd = RedirectRadius * RedirectRadius;
+
+            for (int i = Enemy._activeEnemies.Count - 1; i >= 0; i--)
+            {
+                Enemy enemy = Enemy._activeEnemies[i];
+                if (!IsInstanceValid(enemy))
+                {
+                    Enemy._activeEnemies.RemoveAt(i);
+                    continue;
+                }
+                if (enemy.hurtbox != null && attackComponent.damagedHurtboxes.Contains(enemy.hurtbox))
+                {
+                    continue;
+                }
+
+                float distSq = GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
+                if (distSq <= RedirectRadiusSqrd && distSq < closestDistSq)
+                {
+                    closestDistSq = distSq;
+                    closestEnemy = enemy;
+                }
+            }
+
+            if (closestEnemy != null)
+            {
+                LookAt(closestEnemy.GlobalPosition);
             }
         }
     }
