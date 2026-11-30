@@ -1358,9 +1358,6 @@ _data = {
 y_sort_enabled = true
 script = ExtResource("1_2rd6h")
 
-[node name="EnemySeparation" type="Node" parent="." unique_id=1796943464]
-script = ExtResource("2_bneo8")
-
 [node name="Tilemaps" type="Node" parent="." unique_id=1251523660]
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="Tilemaps" unique_id=1691194753 groups=["nav_geometry"]]
@@ -1458,3 +1455,6 @@ script = ExtResource("16_y5y3l")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="CanvasLayer" unique_id=2043921904]
 libraries/ = SubResource("AnimationLibrary_vjgi4")
+
+[node name="EnemySeparation" type="Node" parent="." unique_id=1796943464]
+script = ExtResource("2_bneo8")

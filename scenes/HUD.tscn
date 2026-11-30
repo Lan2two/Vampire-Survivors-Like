@@ -122,6 +122,7 @@ metadata/_custom_type_script = "uid://4rlryks4rd2l"
 script = ExtResource("28_ahuxd")
 damage = 0.0
 speedMultiplier = 0.8
+accelMultiplier = 0.3
 Duration = 2.0
 metadata/_custom_type_script = "uid://dt3is5b3yowgv"
 
@@ -137,6 +138,7 @@ metadata/_custom_type_script = "uid://b6psgaaljecke"
 script = ExtResource("29_mmorv")
 InitialDamage = 2.0
 TickDamage = 1.0
+accelMultiplier = 0.4
 metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
 
 [sub_resource type="Resource" id="Resource_q1xwu"]

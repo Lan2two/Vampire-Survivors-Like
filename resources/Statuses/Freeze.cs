@@ -7,6 +7,7 @@ namespace SurvivorsGame
     {
         [Export] private float damage { get; set; } = 5f;
         [Export] private float speedMultiplier { get; set; } = 0.1f;
+        [Export] private float accelMultiplier { get; set; } = 0.1f;
         public override string StatusName { get; set; } = "Freeze";
         private Color FreezeColor = Colors.Blue;
 
@@ -24,7 +25,7 @@ namespace SurvivorsGame
 
             if (IsInstanceValid(velocity))
             {
-                velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: 0.05f);
+                velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: accelMultiplier);
                 velocity.Stop();
             }
 

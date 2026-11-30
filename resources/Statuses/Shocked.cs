@@ -8,6 +8,8 @@ namespace SurvivorsGame
         [Export] private float InitialDamage { get; set; } = 5f;
         [Export] private float TickDamage { get; set; } = 2f;
         [Export] public override float TickInterval { get; set; } = 2f;
+        [Export] private float speedMultiplier { get; set; } = 1f;
+        [Export] private float accelMultiplier { get; set; } = 0.2f;
         public override string StatusName { get; set; } = "Shocked";
 
         private VelocityComponent velocity;
@@ -37,7 +39,7 @@ namespace SurvivorsGame
 
             if (IsInstanceValid(velocity))
             {
-                velocity.SetModifier(StatusName, speedMult: 1f, accelMult: 0.075f);
+                velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: accelMultiplier);
             }
 
             attack.Damage = InitialDamage;
