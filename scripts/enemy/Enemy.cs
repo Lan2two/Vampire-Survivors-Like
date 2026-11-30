@@ -6,7 +6,9 @@ namespace SurvivorsGame
 
     public partial class Enemy : Area2D, IPoolable, IHasHurtbox
     {
-        [Export] float DespawnRadius { get; set; } = 420f;
+        [Export] private float DespawnRadius { get; set; } = 420f;
+        public float HurtboxRadius = 6;
+        public float CurrentRadius;
         public float XpAmount = 1f;
         public float CoinAmount = 5f;
         public AnimatedSprite2D animatedSprite;
@@ -150,6 +152,8 @@ namespace SurvivorsGame
             Modulate = color == default ? Colors.White : color;
             CoinAmount = coinAmount;
             XpAmount = xpAmount;
+
+            CurrentRadius = HurtboxRadius * safeScale;
 
             foreach (Node child in GetChildren())
             {
