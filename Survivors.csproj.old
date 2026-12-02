@@ -1,0 +1,16 @@
+<Project Sdk="Godot.NET.Sdk/4.6.3">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework Condition=" '$(GodotTargetPlatform)' == 'android' ">net10.0</TargetFramework>
+    <EnableDynamicLoading>false</EnableDynamicLoading>
+    <OutputType>Library</OutputType>
+    <IllinkLinkerDescriptorFile>linker.xml</IllinkLinkerDescriptorFile>
+  </PropertyGroup>
+  
+  <ItemGroup>
+    <TrimmerRootAssembly Include="System.Private.CoreLib" />
+    <TrimmerRootAssembly Include="System.Runtime" />
+    <TrimmerRootAssembly Include="Survivors" />
+    <TrimmerRootAssembly Include="GodotSharp" />
+  </ItemGroup>
+</Project>

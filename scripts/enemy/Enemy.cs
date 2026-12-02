@@ -7,7 +7,7 @@ namespace SurvivorsGame
     public partial class Enemy : Area2D, IPoolable, IHasHurtbox
     {
         [Export] private float DespawnRadius { get; set; } = 420f;
-        public float HurtboxRadius = 6;
+        public float HurtboxRadius = 7;
         public float CurrentRadius;
         public float XpAmount = 1f;
         public float CoinAmount = 5f;
