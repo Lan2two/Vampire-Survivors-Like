@@ -16,7 +16,7 @@ namespace SurvivorsGame
         private HealthComponent health;
         private Attack attack = new Attack()
         {
-            HitFlash = Colors.Yellow,
+            HitFlash = Colors.Yellow
         };
 
         public void Shock()

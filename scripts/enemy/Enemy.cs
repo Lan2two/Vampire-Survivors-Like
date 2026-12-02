@@ -114,6 +114,7 @@ namespace SurvivorsGame
             }
             else
             {
+                statusManager?._activeStatuses.Clear();
                 RemoveFromGroup("enemies");
                 _activeEnemies.Remove(this);
                 CollisionLayer = 0;

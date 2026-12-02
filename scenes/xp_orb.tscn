@@ -46,12 +46,12 @@ shape = SubResource("CircleShape2D_hluwh")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2011534936]
 texture = SubResource("GradientTexture2D_x08h0")
 
-[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("character")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=496550280 node_paths=PackedStringArray("area2D", "collisionShape")]
 script = ExtResource("2_me6n8")
-character = NodePath("..")
+area2D = NodePath("..")
+collisionShape = NodePath("../CollisionShape2D")
 maxSpeed = 300.0
 acceleration = 100.0
-metadata/_custom_type_script = "uid://bi226kkohh0fe"
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=828657392]
 energy = 0.5

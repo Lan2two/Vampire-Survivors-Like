@@ -1358,7 +1358,8 @@ _data = {
 y_sort_enabled = true
 script = ExtResource("1_2rd6h")
 
-[node name="Tilemaps" type="Node" parent="." unique_id=1251523660]
+[node name="Tilemaps" type="Node2D" parent="." unique_id=2076202054]
+y_sort_enabled = true
 
 [node name="TileMapLayer2" type="TileMapLayer" parent="Tilemaps" unique_id=1691194753 groups=["nav_geometry"]]
 z_index = -1
@@ -1406,6 +1407,7 @@ position = Vector2(1699, -375)
 position = Vector2(763, -479)
 
 [node name="Player" parent="." unique_id=1724972010 instance=ExtResource("2_2rd6h")]
+y_sort_enabled = true
 position = Vector2(-86, -17)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1308932069]

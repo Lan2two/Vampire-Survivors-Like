@@ -4,6 +4,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class StatusEffect : Resource
     {
+        [Export] public virtual Texture2D StatusIcon { get; set; }
         [Export] public virtual double Duration { get; set; } = 5f;
         [Export] public virtual float TickInterval { get; set; } = 0f;
         [Export] public virtual bool IsStackable { get; set; } = false;

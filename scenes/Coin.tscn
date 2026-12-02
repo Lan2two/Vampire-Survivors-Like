@@ -27,12 +27,12 @@ shape = SubResource("CircleShape2D_hluwh")
 scale = Vector2(0.8, 0.8)
 texture = SubResource("AtlasTexture_r2og0")
 
-[node name="VelocityComponent" type="Node2D" parent="." unique_id=403826576 node_paths=PackedStringArray("character")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=1376273113 node_paths=PackedStringArray("area2D", "collisionShape")]
 script = ExtResource("4_7om06")
-character = NodePath("..")
+area2D = NodePath("..")
+collisionShape = NodePath("../CollisionShape2D")
 maxSpeed = 300.0
 acceleration = 100.0
-metadata/_custom_type_script = "uid://bi226kkohh0fe"
 
 [node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=799893242 node_paths=PackedStringArray("characterBody", "velocityComponent")]
 script = ExtResource("5_e4cfa")
