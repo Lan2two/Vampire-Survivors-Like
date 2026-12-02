@@ -1,7 +1,7 @@
 namespace SurvivorsGame
 {
     using Godot;
-    using Godot.Collections;
+    using System;
     using System.Collections.Generic;
     using System.Threading.Tasks;
 
@@ -13,7 +13,7 @@ namespace SurvivorsGame
         private AnimationPlayer _loadAnimation;
         private ProgressBar _progressBar;
 
-        private Array _progress = new();
+        private Godot.Collections.Array _progress = new();
         private bool _useSubThreads = false;
         private string _targetScenePath;
         private bool _isLoading = false;
@@ -134,57 +134,72 @@ namespace SurvivorsGame
 
         private async Task FinishLoadingAsync()
         {
-            if (_prewarmPools && PoolManager.Instance != null)
+            Node tempRoot = null;
+            try
             {
-                _isPrewarming = true;
-                _targetProgress = 50.0;
-
-                Node tempRoot = _loadedScene.Instantiate();
-                var requirements = new List<(PackedScene scene, int count)>();
-                CollectPrewarmRequirements(tempRoot, requirements);
-                tempRoot.QueueFree();
-
-                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-
-                double budgetMs = OS.HasFeature("web") ? 3.5 : 6.0;
-                await PoolManager.Instance.PrewarmAsync(requirements, ratio =>
+                if (_prewarmPools && PoolManager.Instance != null)
                 {
-                    _targetProgress = 50.0 + (ratio * 50.0);
-                }, budgetMs);
+                    _isPrewarming = true;
+                    _targetProgress = 50.0;
 
-                _isPrewarming = false;
-            }
-            else if (!_prewarmPools)
-            {
-                PoolManager.Instance?.ClearAllPools();
-            }
+                    tempRoot = _loadedScene.Instantiate();
+                    var requirements = new List<(PackedScene scene, int count)>();
+                    CollectPrewarmRequirements(tempRoot, requirements);
+                    tempRoot.QueueFree();
 
-            _targetProgress = 100.0;
-
-            if (_animationPlayer.IsPlaying())
-            {
-                await ToSignal(_animationPlayer, AnimationMixer.SignalName.AnimationFinished);
-            }
-
-            if (_progressBar != null)
-            {
-                double elapsed = 0.0;
-                while (_progressBar.Value < 99.5 && elapsed < 0.5)
-                {
                     await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    elapsed += GetProcessDeltaTime();
+
+                    double budgetMs = OS.HasFeature("web") ? 3.5 : 6.0;
+                    await PoolManager.Instance.PrewarmAsync(requirements, ratio =>
+                    {
+                        _targetProgress = 50.0 + (ratio * 50.0);
+                    }, budgetMs);
+
+                    _isPrewarming = false;
                 }
-                _progressBar.Value = 100.0;
-            }
+                else if (!_prewarmPools)
+                {
+                    PoolManager.Instance?.ClearAllPools();
+                }
 
-            if (_loadAnimation != null && _loadAnimation.HasAnimation("load"))
+                _targetProgress = 100.0;
+
+                if (_animationPlayer.IsPlaying())
+                {
+                    await ToSignal(_animationPlayer, AnimationMixer.SignalName.AnimationFinished);
+                }
+
+                if (_progressBar != null)
+                {
+                    double elapsed = 0.0;
+                    while (_progressBar.Value < 99.5 && elapsed < 0.5)
+                    {
+                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                        elapsed += GetProcessDeltaTime();
+                    }
+                    _progressBar.Value = 100.0;
+                }
+
+                if (_loadAnimation != null && _loadAnimation.HasAnimation("load"))
+                {
+                    _loadAnimation.PlayBackwards("load");
+                    await ToSignal(_loadAnimation, AnimationMixer.SignalName.AnimationFinished);
+                }
+
+                SetProcess(false);
+                ChangeToLoadedScene();
+            }
+            catch (Exception ex)
             {
-                _loadAnimation.PlayBackwards("load");
-                await ToSignal(_loadAnimation, AnimationMixer.SignalName.AnimationFinished);
-            }
+                _isPrewarming = false;
+                SetProcess(false);
 
-            SetProcess(false);
-            ChangeToLoadedScene();
+                if (tempRoot != null && IsInstanceValid(tempRoot))
+                {
+                    tempRoot.QueueFree();
+                }
+                GD.PrintErr($"SceneLoader.FinishLoadingAsync Failed: {ex.Message}\n{ex.StackTrace}");
+            }
         }
 
         private static void CollectPrewarmRequirements(Node node, List<(PackedScene, int)> results)
