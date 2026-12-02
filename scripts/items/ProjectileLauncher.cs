@@ -182,7 +182,7 @@ namespace SurvivorsGame
 
         public void Use()
         {
-            if (enemiesInRange == null || enemiesInRange.Count == 0) return;
+            if (!LookAtEnemy && (enemiesInRange == null || enemiesInRange.Count == 0)) return;
             if (currentConfig is not ProjectileData activeConfig) return;
 
             int burstCount = Mathf.Max(1, (int)activeConfig.GetStat("Burst").CalculateFinal());
