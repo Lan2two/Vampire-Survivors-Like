@@ -122,6 +122,7 @@ namespace SurvivorsGame
 
         public void OnUpgrade()
         {
+            currentConfig = baseConfig.Duplicate(true);
             if (UpgradeManager.Instance == null || currentConfig == null)
             {
                 return;
