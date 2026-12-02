@@ -1,0 +1,84 @@
+namespace SurvivorsGame
+{
+    using Godot;
+
+    public partial class PauseMenu : Control
+    {
+        private Button _restartButton;
+        private Button _mainMenuButton;
+        private Label _pauseLabel;
+        private bool Paused;
+
+        public override void _Ready()
+        {
+            _restartButton = GetNodeOrNull<Button>("%RestartButton");
+            _mainMenuButton = GetNodeOrNull<Button>("%MainMenuButton");
+            _pauseLabel = GetNodeOrNull<Label>("PauseLabel");
+            if (_restartButton == null)
+            {
+                GD.PrintErr("RestartButton not found in PauseMenu");
+                return;
+            }
+            if (_mainMenuButton == null)
+            {
+                GD.PrintErr("MainMenuButton not found in PauseMenu");
+                return;
+            }
+            if (_pauseLabel == null)
+            {
+                GD.PrintErr("PauseLabel not found in PauseMenu");
+                return;
+            }
+            _restartButton.Pressed += RestartButton;
+            _mainMenuButton.Pressed += MainMenuButton;
+        }
+
+        public override void _ExitTree()
+        {
+            if (_restartButton != null)
+            {
+                _restartButton.Pressed -= RestartButton;
+            }
+            if (_mainMenuButton != null)
+            {
+                _mainMenuButton.Pressed -= MainMenuButton;
+            }
+        }
+
+
+        public override void _Input(InputEvent @event)
+        {
+            if (Input.IsActionJustPressed("pause"))
+            {
+                Paused = !Paused;
+                PauseGame(Paused);
+            }
+        }
+
+        private void RestartButton()
+        {
+            if (!IsInsideTree()) return;
+            SceneLoader.Instance.LoadScene("res://scenes/Game.tscn");
+        }
+
+        private void MainMenuButton()
+        {
+            if (!IsInsideTree()) return;
+            SceneLoader.Instance.LoadScene("res://scenes/start_menu.tscn");
+        }
+
+        private void PauseGame(bool state)
+        {
+            GetTree().Paused = state;
+            Visible = state;
+            if (state)
+            {
+                ProcessMode = ProcessModeEnum.Always;
+            }
+            else
+            {
+                ProcessMode = ProcessModeEnum.Pausable;
+            }
+        }
+    }
+}

@@ -55,7 +55,6 @@ namespace SurvivorsGame
             Node currentScene = GetTree().CurrentScene;
             if (currentScene == null) return;
 
-            // Pre-warm pools for every unique EnemyScene in EnemyTable
             foreach (EnemyRow row in EnemyTable)
             {
                 if (row?.Enemies == null) continue;
