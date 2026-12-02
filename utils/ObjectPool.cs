@@ -32,13 +32,15 @@ namespace SurvivorsGame
         {
             if (!GodotObject.IsInstanceValid(_parent))
             {
-                GD.PrintErr($"ObjectPool<{typeof(T).Name}>: Parent node is no longer valid");
+                GD.PrintErr($"ObjectPool<{typeof(T).Name}>: Parent node is no longer valid.");
                 return null;
             }
+
             T instance = _scene.Instantiate<T>();
-            _parent.CallDeferred(Node.MethodName.AddChild, instance);
+            _parent.AddChild(instance);
             return instance;
         }
+
 
         public T Get()
         {
@@ -49,16 +51,15 @@ namespace SurvivorsGame
 
                 if (GodotObject.IsInstanceValid(item))
                 {
-                    return _pool.Dequeue();
+                    return item;
                 }
             }
-
             for (int i = 1; i < _expandSize; i++)
             {
-                T newInstance = CreateNewInstance();
-                if (newInstance != null)
+                T extra = CreateNewInstance();
+                if (extra != null)
                 {
-                    Return(newInstance);
+                    Return(extra);
                 }
             }
 
@@ -68,7 +69,9 @@ namespace SurvivorsGame
         public void Return(T instance)
         {
             if (!GodotObject.IsInstanceValid(instance)) return;
+
             if (!_pooledSet.Add(instance)) return;
+
             instance.OnDespawn();
             _pool.Enqueue(instance);
         }

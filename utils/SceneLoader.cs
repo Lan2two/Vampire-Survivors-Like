@@ -9,6 +9,7 @@ namespace SurvivorsGame
     {
         public static SceneLoader Instance { get; private set; }
 
+        private ColorRect _colorRect;
         private AnimationPlayer _animationPlayer;
         private AnimationPlayer _loadAnimation;
         private ProgressBar _progressBar;
@@ -24,6 +25,7 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
+            _colorRect = GetNodeOrNull<ColorRect>("ColorRect");
             _animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
             _loadAnimation = GetNodeOrNull<AnimationPlayer>("LoadAnimation");
             _progressBar = GetNodeOrNull<ProgressBar>("ProgressBar");
@@ -84,6 +86,7 @@ namespace SurvivorsGame
                     _progressBar.Value = 0;
                 }
 
+                _colorRect.MouseFilter = Control.MouseFilterEnum.Stop;
                 _animationPlayer.Play("fade");
                 _loadAnimation?.Play("load");
                 SetProcess(true);
@@ -186,12 +189,14 @@ namespace SurvivorsGame
                     await ToSignal(_loadAnimation, AnimationMixer.SignalName.AnimationFinished);
                 }
 
+                _colorRect.MouseFilter = Control.MouseFilterEnum.Ignore;
                 SetProcess(false);
                 ChangeToLoadedScene();
             }
             catch (Exception ex)
             {
                 _isPrewarming = false;
+                _colorRect.MouseFilter = Control.MouseFilterEnum.Ignore;
                 SetProcess(false);
 
                 if (tempRoot != null && IsInstanceValid(tempRoot))

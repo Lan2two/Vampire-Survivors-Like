@@ -612,6 +612,7 @@ script = ExtResource("38_qxvih")
 
 [node name="PauseMenu" type="Control" parent="." unique_id=481810018]
 process_mode = 1
+visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
