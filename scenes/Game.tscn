@@ -1160,12 +1160,13 @@ ItemName = "Coin"
 ItemIcon = SubResource("AtlasTexture_mcffj")
 metadata/_custom_type_script = "uid://dywixrbgtp314"
 
-[sub_resource type="Gradient" id="Gradient_7ua8r"]
-interpolation_mode = 2
-offsets = PackedFloat32Array(0, 0.1904762, 0.35, 0.5, 0.65, 0.8, 1)
-colors = PackedColorArray(0.325156, 0.21844116, 0.24501383, 1, 0.34509805, 0.23921569, 0.2627451, 1, 0.64705884, 0.6, 0.59607846, 1, 1, 1, 1, 1, 0.64705884, 0.6, 0.59607846, 1, 0.34509805, 0.23921569, 0.2627451, 1, 0.3254902, 0.21960784, 0.24313726, 1)
-metadata/_snap_enabled = true
-metadata/_snap_count = 20
+[sub_resource type="Gradient" id="Gradient_6www6"]
+offsets = PackedFloat32Array(0, 0.5255814, 0.74418604, 1)
+colors = PackedColorArray(0.75686276, 0.8235294, 1, 1, 0.99215686, 0.99607843, 1, 1, 0.9411765, 0.81960785, 0.6627451, 1, 0.9254902, 0.6392157, 0.6156863, 1)
+
+[sub_resource type="Gradient" id="Gradient_bneo8"]
+offsets = PackedFloat32Array(0, 0.046511628, 0.13488372, 0.24186046, 0.37209302, 0.75813955, 0.8651163, 1)
+colors = PackedColorArray(0.88235295, 0.6117647, 0.60784316, 1, 0.40784314, 0.36862746, 0.48235294, 1, 0.40784314, 0.36862746, 0.48235294, 1, 0.3254902, 0.3372549, 0.5058824, 1, 0.22352941, 0.23137255, 0.32156864, 1, 0.22352941, 0.23137255, 0.32156864, 1, 0.26666668, 0.28235295, 0.48235294, 1, 0.74509805, 0.8156863, 1, 1)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y5y3l"]
 shader = ExtResource("15_r7sob")
@@ -1436,7 +1437,11 @@ ItemData = SubResource("Resource_choun")
 [node name="Cycle" type="CanvasModulate" parent="." unique_id=835588103]
 color = Color(0.16424277, 0.10368731, 0.11744278, 1)
 script = ExtResource("12_2rd6h")
-TimeGradient = SubResource("Gradient_7ua8r")
+TimeGradient = Dictionary[String, Gradient]({
+"Day": SubResource("Gradient_6www6"),
+"Night": SubResource("Gradient_bneo8")
+})
+ActiveGradientKey = "Night"
 CycleTimeSeconds = 300.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=110302331]

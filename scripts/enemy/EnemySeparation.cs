@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class EnemySeparation : Node
     {
-        [Export] public float BaseRadius = 6f;
+        [Export] public float BaseRadius = 7f;
         [Export] public float SeparationStrength = 120f;
         [Export(PropertyHint.Range, "1,6,1")] public int Slices = 3;
 

@@ -1,6 +1,4 @@
-[gd_resource type="PhysicsMaterial" format=3]
+[gd_resource type="PhysicsMaterial" format=3 uid="uid://2qb5lptpu7ej"]
 
 [resource]
 friction = 0.12
-bounce = 0.0
-rough = false
