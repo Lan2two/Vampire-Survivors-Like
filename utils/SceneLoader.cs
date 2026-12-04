@@ -23,6 +23,8 @@ namespace SurvivorsGame
         private double _targetProgress = 0.0;
         private PackedScene _loadedScene;
 
+        private const int MaxPrewarmPasses = 4;
+
         public override void _Ready()
         {
             _colorRect = GetNodeOrNull<ColorRect>("ColorRect");
@@ -137,74 +139,115 @@ namespace SurvivorsGame
 
         private async Task FinishLoadingAsync()
         {
-            Node tempRoot = null;
             try
             {
-                if (_prewarmPools && PoolManager.Instance != null)
-                {
-                    _isPrewarming = true;
-                    _targetProgress = 50.0;
+                PoolManager.Instance?.ClearAllPools();
 
-                    tempRoot = _loadedScene.Instantiate();
-                    var requirements = new List<(PackedScene scene, int count)>();
-                    CollectPrewarmRequirements(tempRoot, requirements);
-                    tempRoot.QueueFree();
-
-                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-
-                    double budgetMs = OS.HasFeature("web") ? 3.5 : 6.0;
-                    await PoolManager.Instance.PrewarmAsync(requirements, ratio =>
-                    {
-                        _targetProgress = 50.0 + (ratio * 50.0);
-                    }, budgetMs);
-
-                    _isPrewarming = false;
-                }
-                else if (!_prewarmPools)
-                {
-                    PoolManager.Instance?.ClearAllPools();
-                }
-
-                _targetProgress = 100.0;
+                _targetProgress = _prewarmPools ? 50.0 : 100.0;
 
                 if (_animationPlayer.IsPlaying())
                 {
                     await ToSignal(_animationPlayer, AnimationMixer.SignalName.AnimationFinished);
                 }
 
-                if (_progressBar != null)
+                if (!_prewarmPools)
                 {
-                    double elapsed = 0.0;
-                    while (_progressBar.Value < 99.5 && elapsed < 0.5)
-                    {
-                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                        elapsed += GetProcessDeltaTime();
-                    }
-                    _progressBar.Value = 100.0;
+                    await WaitForProgressBarAsync();
+                    await HideLoadingBarAsync();
+                    SetProcess(false);
                 }
 
-                if (_loadAnimation != null && _loadAnimation.HasAnimation("load"))
-                {
-                    _loadAnimation.PlayBackwards("load");
-                    await ToSignal(_loadAnimation, AnimationMixer.SignalName.AnimationFinished);
-                }
-
-                _colorRect.MouseFilter = Control.MouseFilterEnum.Ignore;
-                SetProcess(false);
                 ChangeToLoadedScene();
             }
-            catch (Exception ex)
+            catch (Exception exception)
             {
+                GD.PrintErr($"SceneLoader: loading '{_targetScenePath}' failed. {exception.Message}");
+                CancelLoad();
+            }
+        }
+
+        private async Task WaitForProgressBarAsync()
+        {
+            _targetProgress = 100.0;
+
+            if (_progressBar == null) return;
+
+            double elasped = 0.0;
+            while (_progressBar.Value < 99.5 && elasped < 0.5)
+            {
+                await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+                elasped += GetProcessDeltaTime();
+            }
+            _progressBar.Value = 100;
+        }
+
+        private async Task HideLoadingBarAsync()
+        {
+            if (_loadAnimation == null || !_loadAnimation.HasAnimation("load")) return;
+
+            _colorRect.MouseFilter = Control.MouseFilterEnum.Ignore;
+            _loadAnimation.PlayBackwards("load");
+            await ToSignal(_loadAnimation, AnimationMixer.SignalName.AnimationFinished);
+        }
+
+        private async Task RevealAfterPrewarmAsync()
+        {
+            SceneTree tree = GetTree();
+
+            bool wasPaused = tree.Paused;
+            tree.Paused = true;
+
+            try
+            {
+                await PrewarmLiveSceneAsync();
+                await WaitForProgressBarAsync();
+                await HideLoadingBarAsync();
+            }
+            catch (Exception exception)
+            {
+                GD.PrintErr($"Sceneloader: prewarming failed, continuing without it. {exception.Message}");
+            }
+            finally
+            {
+                tree.Paused = wasPaused;
+                SetProcess(false);
+                _loadedScene = null;
+                _isLoading = false;
                 _isPrewarming = false;
                 _colorRect.MouseFilter = Control.MouseFilterEnum.Ignore;
-                SetProcess(false);
-
-                if (tempRoot != null && IsInstanceValid(tempRoot))
-                {
-                    tempRoot.QueueFree();
-                }
-                GD.PrintErr($"SceneLoader.FinishLoadingAsync Failed: {ex.Message}\n{ex.StackTrace}");
+                _animationPlayer.PlayBackwards("fade");
             }
+        }
+
+        private async Task PrewarmLiveSceneAsync()
+        {
+            PoolManager pools = PoolManager.Instance;
+            Node sceneRoot = GetTree().CurrentScene;
+            if (pools == null || sceneRoot == null) return;
+
+            _isPrewarming = true;
+
+            double budgetMs = 6.0;
+            PrewarmBudget budget = new(GetTree(), budgetMs, ratio =>
+            {
+                _targetProgress = 50.0 + (ratio * 50.0);
+            });
+
+            for (int pass = 0; pass < MaxPrewarmPasses; pass++)
+            {
+                int totalBefore = budget.Total;
+
+                List<(PackedScene scene, int count)> requirements = new();
+                CollectPrewarmRequirements(sceneRoot, requirements);
+                if (requirements.Count == 0) break;
+
+                await pools.PrewarmAsync(requirements, sceneRoot, budget);
+
+                if (budget.Total == totalBefore) break;
+            }
+
+            budget.Report();
+            _isPrewarming = false;
         }
 
         private static void CollectPrewarmRequirements(Node node, List<(PackedScene, int)> results)
@@ -240,6 +283,12 @@ namespace SurvivorsGame
         private void OnSceneChanged()
         {
             GetTree().SceneChanged -= OnSceneChanged;
+
+            if (_prewarmPools)
+            {
+                _ = RevealAfterPrewarmAsync();
+                return;
+            }
             SetProcess(false);
             _loadedScene = null;
             _isLoading = false;

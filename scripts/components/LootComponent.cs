@@ -46,14 +46,6 @@ namespace SurvivorsGame
 
             currentScene = GetTree().CurrentScene;
             deathState.OnDeath += _OnDeath;
-            CallDeferred(MethodName.PrewarmPools);
-        }
-
-        private void PrewarmPools()
-        {
-            if (XpOrbScene != null) GetOrCreatePool(XpOrbScene, InitialXpPool);
-            if (HpOrbScene != null) GetOrCreatePool(HpOrbScene, InitialHpPool);
-            if (CoinScene != null) GetOrCreatePool(CoinScene, InitialCoinPool);
         }
 
         public override void _ExitTree()
@@ -64,29 +56,18 @@ namespace SurvivorsGame
             }
         }
 
-        private ObjectPool<Absorbable> GetOrCreatePool(PackedScene scene, int initialSize = 100)
+        private ObjectPool<Absorbable> GetOrCreatePool(PackedScene scene)
         {
             if (!IsInstanceValid(currentScene))
             {
                 currentScene = GetTree().CurrentScene;
             }
-            if (currentScene == null)
+            if (currentScene == null || PoolManager.Instance == null)
             {
                 return null;
             }
-            if (_cachedPoolScene != currentScene)
-            {
-                _sharedPools.Clear();
-                _cachedPoolScene = currentScene;
-            }
 
-            if (!_sharedPools.TryGetValue(scene, out ObjectPool<Absorbable> pool))
-            {
-                pool = new ObjectPool<Absorbable>(scene, currentScene, initialSize);
-                _sharedPools[scene] = pool;
-            }
-
-            return pool;
+            return PoolManager.Instance.GetPool<Absorbable>(scene, currentScene);
         }
 
         private void _OnDeath()

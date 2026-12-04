@@ -11,7 +11,6 @@ namespace SurvivorsGame
         [Export] public float StartingTime = 0f;
         [Export] private bool LoopGradient;
 
-
         private double _currentSeconds;
         private Array<string> _gradientKeys = new();
         private int _currentKeyIndex = 0;
@@ -22,6 +21,9 @@ namespace SurvivorsGame
             {
                 GD.PrintErr("Gradient not set in Cycle");
             }
+
+            CycleTimeSeconds *= 2;
+            _currentSeconds = StartingTime / 24.0f * CycleTimeSeconds;
 
             _gradientKeys = [.. TimeGradient.Keys];
 

@@ -110,7 +110,10 @@ namespace SurvivorsGame
             }
             else
             {
-                _bulletPool = new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, GetTree().CurrentScene, InitialPoolCount);
+                Node currentScene = GetTree().CurrentScene;
+                _bulletPool = PoolManager.Instance != null
+                ? PoolManager.Instance.GetPool<Bullet>(startingConfig.WeaponVisualScene, currentScene)
+                : new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, currentScene, 0);
             }
             upgradeManager = this.GetPlayer()?.upgradeManager;
         }
@@ -125,7 +128,10 @@ namespace SurvivorsGame
             {
                 timer.Timeout -= OnTimeout;
             }
-            _bulletPool?.Clear();
+            if (FollowParent)
+            {
+                _bulletPool?.Clear();
+            }
         }
 
         public override void _PhysicsProcess(double delta)
@@ -256,7 +262,10 @@ namespace SurvivorsGame
 
         System.Collections.Generic.IEnumerable<(PackedScene scene, int count)> IPoolPrewarmer.GetPoolRequirements()
         {
-            if (startingConfig.WeaponVisualScene != null) yield return (startingConfig.WeaponVisualScene, InitialPoolCount);
+            if (!FollowParent && startingConfig.WeaponVisualScene != null)
+            {
+                yield return (startingConfig.WeaponVisualScene, InitialPoolCount);
+            }
         }
     }
 

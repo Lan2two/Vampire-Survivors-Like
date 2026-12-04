@@ -9,125 +9,89 @@ namespace SurvivorsGame
     {
         public static PoolManager Instance { get; private set; }
 
-        private readonly Dictionary<PackedScene, object> _pools = new();
+        private readonly Dictionary<PackedScene, IPool> _pools = new();
 
         public override void _Ready()
         {
             Instance = this;
         }
 
-        public ObjectPool<T> GetPool<T>(PackedScene scene, int initialSize = 0, int expandSize = 16) where T : Node, IPoolable
+        public override void _ExitTree()
         {
-            if (_pools.TryGetValue(scene, out object existing))
+            if (Instance == this)
             {
-                return (ObjectPool<T>)existing;
+                Instance = null;
+            }
+        }
+
+        public ObjectPool<T> GetPool<T>(PackedScene scene, Node parent, int initialSize = 0, int expandSize = 16) where T : Node, IPoolable
+        {
+            if (scene == null || !IsInstanceValid(parent))
+            {
+                return null;
             }
 
-            var pool = new ObjectPool<T>(scene, this, initialSize, expandSize);
+            if (_pools.TryGetValue(scene, out IPool existing))
+            {
+                if (existing is ObjectPool<T> typed && typed.IsUsableFor(parent))
+                {
+                    return typed;
+                }
+                GD.PushWarning($"PoolManager: '{scene.ResourcePath} was already pooled as a different type; replacing that pool");
+            }
+
+            ObjectPool<T> pool = new ObjectPool<T>(scene, this, initialSize, expandSize);
             _pools[scene] = pool;
             return pool;
         }
 
-        public async Task PrewarmAsync(IReadOnlyList<(PackedScene scene, int count)> requirements, Action<float> onProgress, double maxMsPerFrame = 4.0)
+        public async Task PrewarmAsync(IReadOnlyList<(PackedScene scene, int count)> requirements, Node parent, PrewarmBudget budget)
         {
-            ClearAllPools();
-
-            Dictionary<PackedScene, int> mergedCounts = new();
-            int totalObjects = 0;
-
-            foreach (var (scene, count) in requirements)
+            Dictionary<PackedScene, int> targets = new();
+            foreach ((PackedScene scene, int count) in requirements)
             {
                 if (scene == null || count <= 0) continue;
-                mergedCounts.TryGetValue(scene, out int current);
+                targets.TryGetValue(scene, out int current);
                 if (count > current)
                 {
-                    totalObjects += count - current;
-                    mergedCounts[scene] = count;
+                    targets[scene] = count;
                 }
             }
 
-            if (totalObjects == 0)
+            foreach (KeyValuePair<PackedScene, int> target in targets)
             {
-                onProgress?.Invoke(1f);
-                return;
+                await PrewarmSceneAsync(target.Key, target.Value, parent, budget);
             }
-
-            int createdSoFar = 0;
-            ulong budgetUsec = (ulong)(maxMsPerFrame * 1000.0);
-            ulong frameStartUsec = Time.GetTicksUsec();
-
-            foreach (var kvp in mergedCounts)
-            {
-                PackedScene scene = kvp.Key;
-                int targetCount = kvp.Value;
-
-                Node firstInstance = scene.Instantiate();
-                if (firstInstance is not IPoolable)
-                {
-                    firstInstance.QueueFree();
-                    GD.PrintErr($"PoolManager: Scene '{scene.ResourcePath}' root does not implement IPoolable.");
-                    continue;
-                }
-
-                var pool = GetOrCreateUntypedPool(scene, firstInstance);
-                AddChild(firstInstance);
-                pool.returnAction(firstInstance);
-                createdSoFar++;
-
-                if (Time.GetTicksUsec() - frameStartUsec >= budgetUsec)
-                {
-                    onProgress?.Invoke((float)createdSoFar / totalObjects);
-                    await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                    frameStartUsec = Time.GetTicksUsec();
-                }
-
-                for (int i = 1; i < targetCount; i++)
-                {
-                    Node instance = scene.Instantiate();
-                    AddChild(instance);
-                    pool.returnAction(instance);
-                    createdSoFar++;
-
-                    if (Time.GetTicksUsec() - frameStartUsec >= budgetUsec)
-                    {
-                        onProgress?.Invoke((float)createdSoFar / totalObjects);
-                        await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
-                        frameStartUsec = Time.GetTicksUsec();
-                    }
-                }
-            }
-
-            onProgress?.Invoke(1f);
-            await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         }
 
-        private (object pool, Action<Node> returnAction) GetOrCreateUntypedPool(PackedScene scene, Node sample)
+        private async Task PrewarmSceneAsync(PackedScene scene, int count, Node parent, PrewarmBudget budget)
         {
-            if (sample is Bullet)
+            if (!_pools.TryGetValue(scene, out IPool pool) || !pool.IsUsableFor(parent))
             {
-                var p = GetPool<Bullet>(scene, 0);
-                return (p, n => p.Return((Bullet)n));
-            }
-            if (sample is Enemy)
-            {
-                var p = GetPool<Enemy>(scene, 0);
-                return (p, n => p.Return((Enemy)n));
-            }
-            if (sample is Absorbable)
-            {
-                var p = GetPool<Absorbable>(scene, 0);
-                return (p, n => p.Return((Absorbable)n));
+                Node sample = scene.Instantiate();
+                Type nodeType = sample.GetType();
+                sample.Free();
+
+                if (!typeof(IPoolable).IsAssignableFrom(nodeType))
+                {
+                    GD.PrintErr($"PoolManager: scene '{scene.ResourcePath}' root ({nodeType.Name}) does not implement IPoolable");
+                    return;
+                }
+
+                Type pooltype = typeof(ObjectPool<>).MakeGenericType(nodeType);
+                pool = (IPool)Activator.CreateInstance(pooltype, scene, parent, 0, 16);
+                _pools[scene] = pool;
             }
 
-            throw new InvalidOperationException($"Unsupported IPoolable type: {sample.GetType().Name}");
+            int missing = count - pool.Available;
+            if (missing <= 0f) return;
+
+            budget.AddWork(missing);
+            await pool.PrewarmAsync(count, budget);
         }
 
         public void ClearAllPools()
         {
-            foreach (Node child in GetChildren())
-            {
-                child.QueueFree();
-            }
             _pools.Clear();
         }
     }

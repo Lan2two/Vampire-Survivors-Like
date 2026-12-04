@@ -44,7 +44,7 @@ namespace SurvivorsGame
             {
                 return;
             }
-            SceneLoader.Instance.LoadScene("res://scenes/Game.tscn");
+            SceneLoader.Instance.LoadScene("res://scenes/Game.tscn", true);
         }
 
         private void MainMenuButton()

@@ -1,5 +1,7 @@
 namespace SurvivorsGame
 {
+    using System;
+
     using System.Collections.Generic;
 
     using Godot;
@@ -52,28 +54,40 @@ namespace SurvivorsGame
 
         private void Onready()
         {
-            Node currentScene = GetTree().CurrentScene;
-            if (currentScene == null) return;
+            if (GetTree().CurrentScene == null) return;
 
             foreach (EnemyRow row in EnemyTable)
             {
                 if (row?.Enemies == null) continue;
                 foreach (EnemyData data in row.Enemies)
                 {
-                    if (data?.EnemyScene != null && !_enemyPools.ContainsKey(data.EnemyScene))
+                    if (data?.EnemyScene != null)
                     {
-                        _enemyPools[data.EnemyScene] = new ObjectPool<Enemy>(data.EnemyScene, currentScene, InitialPoolSizePerScene);
+                        GetEnemyPool(data.EnemyScene);
                     }
                 }
             }
         }
 
+        private ObjectPool<Enemy> GetEnemyPool(PackedScene scene)
+        {
+            Node currentScene = GetTree().CurrentScene;
+            if (currentScene == null) return null;
+
+            if (_enemyPools.TryGetValue(scene, out ObjectPool<Enemy> cached) && cached.IsUsableFor(currentScene))
+            {
+                return cached;
+            }
+
+            ObjectPool<Enemy> pool = PoolManager.Instance != null
+            ? PoolManager.Instance.GetPool<Enemy>(scene, currentScene)
+            : new ObjectPool<Enemy>(scene, currentScene, 0);
+            _enemyPools[scene] = pool;
+            return pool;
+        }
+
         public override void _ExitTree()
         {
-            foreach (var pool in _enemyPools.Values)
-            {
-                pool.Clear();
-            }
             _enemyPools.Clear();
         }
 

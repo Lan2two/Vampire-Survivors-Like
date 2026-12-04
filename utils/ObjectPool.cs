@@ -3,14 +3,24 @@ namespace SurvivorsGame
     using Godot;
     using System;
     using System.Collections.Generic;
+    using System.Threading.Tasks;
 
-    public class ObjectPool<T> where T : Node, IPoolable
+    public interface IPool
+    {
+        int Available { get; }
+        bool IsUsableFor(Node parent);
+        Task PrewarmAsync(int targetCount, PrewarmBudget budget);
+    }
+
+    public class ObjectPool<T> : IPool where T : Node, IPoolable
     {
         private readonly Queue<T> _pool = new();
         private readonly HashSet<T> _pooledSet = new();
         private readonly PackedScene _scene;
         private readonly Node _parent;
         private readonly int _expandSize;
+
+        public int Available => _pool.Count;
 
         public ObjectPool(PackedScene scene, Node parent, int initialSize, int expandSize = 16)
         {
@@ -27,6 +37,34 @@ namespace SurvivorsGame
                 }
             }
         }
+
+        public bool IsUsableFor(Node parent)
+        {
+            return GodotObject.IsInstanceValid(_parent) && _parent == parent;
+        }
+
+        public async Task PrewarmAsync(int targetCount, PrewarmBudget budget)
+        {
+            while (_pool.Count < targetCount)
+            {
+                if (!GodotObject.IsInstanceValid(_parent))
+                {
+                    break;
+                }
+
+                T instance = CreateNewInstance();
+                if (instance != null)
+                {
+                    Return(instance);
+                }
+
+                if (budget != null)
+                {
+                    await budget.StepAsync();
+                }
+            }
+        }
+
 
         private T CreateNewInstance()
         {
@@ -54,6 +92,12 @@ namespace SurvivorsGame
                     return item;
                 }
             }
+
+            if (!GodotObject.IsInstanceValid(_parent))
+            {
+                return null;
+            }
+
             for (int i = 1; i < _expandSize; i++)
             {
                 T extra = CreateNewInstance();
@@ -71,7 +115,6 @@ namespace SurvivorsGame
             if (!GodotObject.IsInstanceValid(instance)) return;
 
             if (!_pooledSet.Add(instance)) return;
-
             instance.OnDespawn();
             _pool.Enqueue(instance);
         }
