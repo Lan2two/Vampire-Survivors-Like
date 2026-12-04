@@ -23,8 +23,6 @@ namespace SurvivorsGame
         private const int InitialCoinPool = 30;
 
         private Node currentScene;
-        private static Node _cachedPoolScene;
-        private static readonly System.Collections.Generic.Dictionary<PackedScene, ObjectPool<Absorbable>> _sharedPools = new();
 
         public override void _Ready()
         {

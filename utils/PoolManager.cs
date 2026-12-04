@@ -37,10 +37,10 @@ namespace SurvivorsGame
                 {
                     return typed;
                 }
-                GD.PushWarning($"PoolManager: '{scene.ResourcePath} was already pooled as a different type; replacing that pool");
+                GD.PushWarning($"PoolManager: '{scene.ResourcePath}' already has a pool with an incompatible type or parent; replacing that pool");
             }
 
-            ObjectPool<T> pool = new ObjectPool<T>(scene, this, initialSize, expandSize);
+            ObjectPool<T> pool = new ObjectPool<T>(scene, parent, initialSize, expandSize);
             _pools[scene] = pool;
             return pool;
         }
@@ -70,15 +70,16 @@ namespace SurvivorsGame
             {
                 Node sample = scene.Instantiate();
                 Type nodeType = sample.GetType();
+                Type poolItemType = GetPoolItemType(nodeType);
                 sample.Free();
 
-                if (!typeof(IPoolable).IsAssignableFrom(nodeType))
+                if (poolItemType == null)
                 {
                     GD.PrintErr($"PoolManager: scene '{scene.ResourcePath}' root ({nodeType.Name}) does not implement IPoolable");
                     return;
                 }
 
-                Type pooltype = typeof(ObjectPool<>).MakeGenericType(nodeType);
+                Type pooltype = typeof(ObjectPool<>).MakeGenericType(poolItemType);
                 pool = (IPool)Activator.CreateInstance(pooltype, scene, parent, 0, 16);
                 _pools[scene] = pool;
             }
@@ -88,6 +89,20 @@ namespace SurvivorsGame
 
             budget.AddWork(missing);
             await pool.PrewarmAsync(count, budget);
+        }
+
+        private static Type GetPoolItemType(Type nodeType)
+        {
+            Type poolItemType = null;
+            for (Type candidate = nodeType; candidate != null && typeof(Node).IsAssignableFrom(candidate); candidate = candidate.BaseType)
+            {
+                if (typeof(IPoolable).IsAssignableFrom(candidate))
+                {
+                    poolItemType = candidate;
+                }
+            }
+
+            return poolItemType;
         }
 
         public void ClearAllPools()
