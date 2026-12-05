@@ -23,6 +23,7 @@ namespace SurvivorsGame
         public HurtboxComponent Hurtbox => hurtbox;
 
         public static int Alive = 0;
+        public static int DespawnCounter = 0;
 
         public bool IsActive { get; private set; }
         public Action<Enemy> ReturnToPool { get; set; }
@@ -84,6 +85,7 @@ namespace SurvivorsGame
             timer = 1;
             if (GlobalPosition.DistanceSquaredTo(this.GetPlayer().GlobalPosition) > DespawnRadius * DespawnRadius)
             {
+                DespawnCounter++;
                 Despawn();
             }
         }

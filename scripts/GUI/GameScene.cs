@@ -131,6 +131,7 @@ namespace SurvivorsGame
         {
             Stats.ResetValues();
             Enemy.Alive = 0;
+            Enemy.DespawnCounter = 0;
             GetTree().Paused = false;
         }
 

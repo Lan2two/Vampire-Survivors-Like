@@ -1,9 +1,6 @@
 namespace SurvivorsGame
 {
-    using System;
-
     using System.Collections.Generic;
-
     using Godot;
     using Godot.Collections;
 
@@ -15,11 +12,13 @@ namespace SurvivorsGame
         [Export] private double spawnInterval = 1;
         [Export] private int MaxEnemies = 300;
         [Export] private int InitialPoolSizePerScene = 50;
+        [Export(PropertyHint.Range, "0.0,1.0")] private float velocityBias = 0.7f;
 
         private PathFollow2D pathFollow;
         private double _spawnTimer;
         private int pattern = 0;
         private double _patternTimer;
+        private Player _player;
 
         private readonly System.Collections.Generic.Dictionary<PackedScene, ObjectPool<Enemy>> _enemyPools = new();
 
@@ -55,6 +54,8 @@ namespace SurvivorsGame
         private void Onready()
         {
             if (GetTree().CurrentScene == null) return;
+
+            _player = this.GetPlayer();
 
             foreach (EnemyRow row in EnemyTable)
             {
@@ -107,12 +108,19 @@ namespace SurvivorsGame
                 }
                 _patternTimer = PatternTime;
             }
-            if (_spawnTimer > 0) return;
 
             if (Enemy.Alive >= MaxEnemies)
             {
                 return;
             }
+
+            if (Enemy.DespawnCounter > 0)
+            {
+                Enemy.DespawnCounter--;
+                SpawnEnemy();
+            }
+
+            if (_spawnTimer > 0) return;
 
             _spawnTimer = spawnInterval / ((Stats.data.Seconds + 10) / 10);
             SpawnEnemy();
@@ -125,9 +133,9 @@ namespace SurvivorsGame
                 return;
             }
 
-            float randomRatio = (float)GD.RandRange(0.0, 1.0);
+            pathFollow.ProgressRatio = GetBiasedProgressRatio();
+
             int randEnemy = GD.RandRange(0, EnemyTable[pattern].Enemies.Count - 1);
-            pathFollow.ProgressRatio = randomRatio;
             EnemyData _targetData = EnemyTable[pattern].Enemies[randEnemy];
 
             if (_targetData?.EnemyScene == null) return;
@@ -151,6 +159,44 @@ namespace SurvivorsGame
             enemyInstance.SetStats(_targetData.Health, _targetData.Defense, _targetData.Speed, _targetData.CoinAmount, _targetData.XpAmount, _targetData.Scale, _targetData.Modulate);
             enemyInstance.ReturnToPool = pool.Return;
             enemyInstance.OnSpawn();
+        }
+
+        private float GetBiasedProgressRatio()
+        {
+            if (_player == null) return GD.Randf();
+
+            Vector2 playerVelocity = Vector2.Zero;
+            if (_player.GetComponent<VelocityComponent>() is VelocityComponent velocity)
+            {
+                playerVelocity = velocity.GetMaxVelocity();
+            }
+
+            if (playerVelocity.LengthSquared() < 10f || GD.Randf() > velocityBias)
+            {
+                return GD.Randf();
+            }
+
+            Vector2 moveDir = playerVelocity.Normalized();
+            float bestRatio = GD.Randf();
+            float bestScore = -2.0f;
+
+            int candidates = 4;
+            for (int i = 0; i < candidates; i++)
+            {
+                float candidateRatio = GD.Randf();
+                pathFollow.ProgressRatio = candidateRatio;
+
+                Vector2 dirToSpawn = (pathFollow.GlobalPosition - _player.GlobalPosition).Normalized();
+                float alignment = moveDir.Dot(dirToSpawn);
+
+                if (alignment > bestScore)
+                {
+                    bestScore = alignment;
+                    bestRatio = candidateRatio;
+                }
+            }
+
+            return bestRatio;
         }
 
         public IEnumerable<(PackedScene scene, int count)> GetPoolRequirements()
