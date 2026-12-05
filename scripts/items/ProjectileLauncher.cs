@@ -1,5 +1,7 @@
 namespace SurvivorsGame
 {
+    using System.Linq;
+
     using Godot;
     using Godot.Collections;
 
@@ -9,6 +11,7 @@ namespace SurvivorsGame
         [ExportGroup("Projectile Launcher")]
         [Export] private UpgradeBinding upgradeBinding;
         [Export] public ProjectileData startingConfig;
+        [Export] private Array<float> ExtraShootPoints = new();
         [Export] private bool LookAtEnemy = true;
         [Export] private bool AlwaysFire = false;
         [Export] private bool FollowParent = false;
@@ -33,66 +36,23 @@ namespace SurvivorsGame
             sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
             WeaponPivot = GetNodeOrNull<Marker2D>("WeaponPivot");
 
-            var collisionShape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
-            if (collisionShape?.Shape is CircleShape2D baseShape)
+            if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D") is { Shape: CircleShape2D baseshape } col)
             {
-                detectionRange = baseShape.Duplicate() as CircleShape2D;
-                collisionShape.Shape = detectionRange;
+                detectionRange = (CircleShape2D)baseshape.Duplicate();
+                col.Shape = detectionRange;
             }
 
-            if (startingConfig == null)
-            {
-                GD.PrintErr("Launcher requires a ProjectileData resource.");
-                return;
-            }
-            if (startingConfig.WeaponVisualScene == null)
-            {
-                GD.PrintErr("Launcher requires a Projectile startingConfig.WeaponVisualScene.");
-                return;
-            }
-            if (sprite2D == null)
-            {
-                GD.PrintErr("Sprite2D not found in Projectile Launcher.");
-                return;
-            }
-            if (detectionRange == null)
-            {
-                GD.PrintErr("CircleShape2D not found in Projectile Launcher.");
-                return;
-            }
-            if (WeaponPivot == null)
-            {
-                GD.PrintErr("WeaponPivot not found in Projectile Launcher.");
-                return;
-            }
+            if (!ValidateDependencies()) return;
 
-            foreach (Node node in WeaponPivot.GetChildren())
-            {
-                if (node is Marker2D marker)
-                {
-                    shootPoints.Add(marker);
-                }
-            }
-
-            if (startingConfig.MaskLayer != -1)
-            {
-                CollisionMask = 0;
-                SetCollisionMaskValue(startingConfig.MaskLayer, true);
-            }
-            if (startingConfig.LauncherTexture != null)
-            {
-                sprite2D.Texture = startingConfig.LauncherTexture;
-            }
-
-            startingConfig = startingConfig.Clone();
-            startingConfig.DetectionRangeBase = detectionRange.Radius;
-            currentConfig = startingConfig.Clone();
+            SetupShootPoints();
+            ApplyStartingConfig();
 
             if (timer != null)
             {
                 timer.WaitTime = startingConfig.GetStat("ProjectileCooldown").CalculateFinal();
                 timer.Timeout += OnTimeout;
             }
+
             if (upgradeBinding != null)
             {
                 CallDeferred(MethodName.OnUpgrade);
@@ -116,6 +76,58 @@ namespace SurvivorsGame
                 : new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, currentScene, 0);
             }
             upgradeManager = this.GetPlayer()?.upgradeManager;
+        }
+
+        private bool ValidateDependencies()
+        {
+            if (startingConfig?.WeaponVisualScene == null)
+            {
+                GD.PrintErr($"{Name}: Missing startingConfig or WeaponVisualScene");
+                return false;
+            }
+
+            if (sprite2D == null || detectionRange == null || WeaponPivot == null)
+            {
+                GD.PrintErr($"{Name}: Missing required child node (Sprite2D, CircleShape2D, or WeaponPivot).");
+                return false;
+            }
+
+            return true;
+        }
+
+        private void SetupShootPoints()
+        {
+            shootPoints.AddRange(WeaponPivot.GetChildren().OfType<Marker2D>());
+
+            foreach (float rot in ExtraShootPoints)
+            {
+                Marker2D marker = new Marker2D { Rotation = rot };
+
+                WeaponPivot.AddChild(marker);
+                if (shootPoints.Count > 0)
+                {
+                    marker.GlobalPosition = shootPoints[0].GlobalPosition;
+                }
+                shootPoints.Add(marker);
+            }
+        }
+
+        private void ApplyStartingConfig()
+        {
+            if (startingConfig.MaskLayer != -1)
+            {
+                CollisionMask = 0;
+                SetCollisionMaskValue(startingConfig.MaskLayer, true);
+            }
+
+            if (startingConfig.LauncherTexture != null)
+            {
+                sprite2D.Texture = startingConfig.LauncherTexture;
+            }
+
+            startingConfig = startingConfig.Clone();
+            startingConfig.DetectionRangeBase = detectionRange.Radius;
+            currentConfig = startingConfig.Clone();
         }
 
         public override void _ExitTree()
@@ -268,5 +280,4 @@ namespace SurvivorsGame
             }
         }
     }
-
 }
