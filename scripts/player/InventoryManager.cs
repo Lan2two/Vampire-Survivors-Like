@@ -29,7 +29,10 @@ namespace SurvivorsGame
 
             if (itemData is Strategy strategy)
             {
-                UpgradesQueue.Add(strategy);
+                foreach (Strategy leaf in UpgradeManager.FlattenStrategy(strategy))
+                {
+                    UpgradesQueue.Add(leaf);
+                }
                 Upgrades.Add(strategy);
                 UpgradeManager.InvokeUpgrades(strategy);
                 return true;

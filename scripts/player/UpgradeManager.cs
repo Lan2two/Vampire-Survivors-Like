@@ -1,5 +1,7 @@
 namespace SurvivorsGame
 {
+    using System.Collections;
+    using System.Collections.Generic;
     using Godot;
     using Godot.Collections;
 
@@ -19,10 +21,10 @@ namespace SurvivorsGame
 
         public void ApplyUpgrades(IUpgradable upgradable, UpgradeType targetType)
         {
-            var currentStrategies = Strategies;
+            Array<Strategy> currentStrategies = Strategies;
             foreach (Strategy strategy in currentStrategies)
             {
-                if (ApplyStrategy(strategy, upgradable, targetType, 0) && strategy.OneShot)
+                if (ApplyStrategy(strategy, upgradable, targetType) && strategy.OneShot)
                 {
                     ShopStrategies.Remove(strategy);
                     inventoryManager.UpgradesQueue.Remove(strategy);
@@ -49,21 +51,38 @@ namespace SurvivorsGame
             }
         }
 
+        public static IEnumerable<Strategy> FlattenStrategy(Strategy strategy, int depth = 0)
+        {
+            if (strategy == null) yield break;
+
+            if (strategy is CompositeStrategy composite)
+            {
+                if (depth >= CompositeDepth)
+                {
+                    GD.PrintErr($"{composite.ItemName} is nested too deeply");
+                    yield break;
+                }
+
+                foreach (Strategy child in composite.Children)
+                {
+                    foreach (Strategy leaf in composite.Children)
+                    {
+                        yield return leaf;
+                    }
+                }
+            }
+            else
+            {
+                yield return strategy;
+            }
+        }
+
         private bool ApplyStrategy(
             Strategy strategy,
             IUpgradable upgradable,
-            UpgradeType targetType,
-            int depth)
+            UpgradeType targetType)
         {
-            if (strategy == null)
-            {
-                return false;
-            }
-            if (strategy is CompositeStrategy composite)
-            {
-                return ApplyComposite(composite, upgradable, targetType, depth);
-            }
-            if (strategy.upgradeType != targetType)
+            if (strategy == null || strategy.upgradeType != targetType)
             {
                 return false;
             }
@@ -72,34 +91,11 @@ namespace SurvivorsGame
             return true;
         }
 
-        private bool ApplyComposite(
-            CompositeStrategy composite,
-            IUpgradable upgradable,
-            UpgradeType targetType,
-            int depth)
-        {
-            if (depth >= CompositeDepth)
-            {
-                GD.PrintErr($"{composite.ItemName} is nested too deeply");
-                return false;
-            }
-
-            bool anyApplied = false;
-            foreach (Strategy child in composite.Children)
-            {
-                if (ApplyStrategy(child, upgradable, targetType, depth + 1))
-                {
-                    anyApplied = true;
-                }
-            }
-            return anyApplied;
-        }
-
         private void CallUpgrades()
         {
-            System.Collections.Generic.List<Strategy> loadedStrategies = new();
+            List<Strategy> loadedStrategies = new();
 
-            foreach (System.Collections.Generic.KeyValuePair<string, int> pair in SaveSystem.Load<UpgradeSaveData>().PurchasedUpgrades)
+            foreach (KeyValuePair<string, int> pair in SaveSystem.Load<UpgradeSaveData>().PurchasedUpgrades)
             {
                 if (pair.Value == 0) continue;
                 for (int i = 0; i < pair.Value; i++)
@@ -110,8 +106,12 @@ namespace SurvivorsGame
                         GD.PrintErr($"Failed to load saved upgrade: {pair.Key}");
                         continue;
                     }
-                    ShopStrategies.Add(strategy);
-                    loadedStrategies.Add(strategy);
+
+                    foreach (Strategy leaf in FlattenStrategy(strategy))
+                    {
+                        ShopStrategies.Add(leaf);
+                        loadedStrategies.Add(leaf);
+                    }
                 }
             }
 
