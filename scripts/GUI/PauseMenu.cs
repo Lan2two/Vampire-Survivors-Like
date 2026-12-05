@@ -4,6 +4,7 @@ namespace SurvivorsGame
 
     public partial class PauseMenu : Control
     {
+        private Button _resumeButton;
         private Button _restartButton;
         private Button _mainMenuButton;
         private Label _pauseLabel;
@@ -11,6 +12,7 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
+            _resumeButton = GetNodeOrNull<Button>("%ResumeButton");
             _restartButton = GetNodeOrNull<Button>("%RestartButton");
             _mainMenuButton = GetNodeOrNull<Button>("%MainMenuButton");
             _pauseLabel = GetNodeOrNull<Label>("PauseLabel");
@@ -29,6 +31,7 @@ namespace SurvivorsGame
                 GD.PrintErr("PauseLabel not found in PauseMenu");
                 return;
             }
+            _resumeButton.Pressed += ResumeButton;
             _restartButton.Pressed += RestartButton;
             _mainMenuButton.Pressed += MainMenuButton;
         }
@@ -53,6 +56,11 @@ namespace SurvivorsGame
                 Paused = !Paused;
                 PauseGame(Paused);
             }
+        }
+
+        private void ResumeButton()
+        {
+            PauseGame(false);
         }
 
         private void RestartButton()
