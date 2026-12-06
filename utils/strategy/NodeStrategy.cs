@@ -31,7 +31,7 @@ namespace SurvivorsGame
                 }
             }
         }
-        [Export] public bool UniqueScenePerStack { get; set; }
+        [Export] public bool UniqueScenePerStack { get; private set; }
 
         public NodeStrategy()
         {

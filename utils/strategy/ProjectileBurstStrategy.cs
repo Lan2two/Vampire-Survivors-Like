@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileBurstStrategy : Strategy
     {
-        [Export] int BurstAmount { get; set; } = 3;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private int BurstAmount { get; set; } = 3;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileBurstStrategy()
         {

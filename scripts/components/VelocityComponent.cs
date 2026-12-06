@@ -6,14 +6,13 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class VelocityComponent : Node
     {
-        [Export] public Area2D area2D { get; set; }
-        [Export] public CollisionShape2D collisionShape { get; set; }
-        [Export(PropertyHint.Layers2DPhysics)] public uint WorldCollisionMask { get; set; } = 1;
-        [Export] public bool CollideWithWorld { get; set; } = false;
-
-        [Export] public AnimatedSprite2D animatedSprite2D { get; set; }
+        [Export] public Area2D area2D { get; private set; }
+        [Export] public CollisionShape2D collisionShape { get; private set; }
+        [Export(PropertyHint.Layers2DPhysics)] public uint WorldCollisionMask { get; private set; } = 1;
+        [Export] public bool CollideWithWorld { get; private set; } = false;
+        [Export] public AnimatedSprite2D animatedSprite2D { get; private set; }
         [Export] public float maxSpeed { get; set; } = 100.0f;
-        [Export] public float acceleration { get; set; } = 40.0f;
+        [Export] public float acceleration { get; private set; } = 40.0f;
         [Export] private bool SpeedVariation { get; set; } = false;
 
         public Vector2 Velocity;

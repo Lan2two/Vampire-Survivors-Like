@@ -7,8 +7,8 @@ namespace SurvivorsGame
     {
         [Export] private Dictionary<string, Gradient> TimeGradient { get; set; } = new();
         [Export] private string ActiveGradient { get; set; } = "Default";
-        [Export] public float CycleTimeSeconds { get; set; } = 60f;
-        [Export] public float StartingTime { get; set; } = 0f;
+        [Export] public float CycleTimeSeconds { get; private set; } = 60f;
+        [Export] public float StartingTime { get; private set; } = 0f;
         [Export] private bool LoopGradient { get; set; }
 
         private double _currentSeconds;

@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class MeleeSwingSpeedStrategy : Strategy
     {
-        [Export] float UpgradeSwingSpeed { get; set; } = 1f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeSwingSpeed { get; set; } = 1f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public MeleeSwingSpeedStrategy()
         {

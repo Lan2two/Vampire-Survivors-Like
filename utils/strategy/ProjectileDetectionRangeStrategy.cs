@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileDetectionRangeStrategy : Strategy
     {
-        [Export] float UpgradeDetectionRange { get; set; } = 5f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Percentage;
+        [Export] private float UpgradeDetectionRange { get; set; } = 5f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Percentage;
 
         public ProjectileDetectionRangeStrategy()
         {

@@ -6,9 +6,9 @@ namespace SurvivorsGame
     {
         //highkey a redundant state as it used to overwite player movement, but now just added speed and i frames
         [Export] private VelocityComponent velocityComponent { get; set; }
-        [Export] public double rollCooldown { get; set; } = 3f;
-        [Export] public float rollSpeed { get; set; } = 1.5f;
-        public double timer = 0; //internal timer for roll cooldown
+        [Export] public double rollCooldown { get; private set; } = 3f;
+        [Export] public float rollSpeed { get; private set; } = 1.5f;
+        public double timer = 0;
 
         public override void Enter()
         {

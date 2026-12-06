@@ -4,7 +4,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class SubMenuContainer : Control
     {
-        [Export] public string animName { get; set; }
+        [Export] public string animName { get; protected set; }
         public Button _backButton;
         private AnimationPlayer _menuAnimation;
         private AnimationPlayer _optionAnimations;

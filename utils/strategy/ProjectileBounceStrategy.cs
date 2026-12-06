@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileBounceStrategy : Strategy
     {
-        [Export] int BounceCount { get; set; } = 1;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private int BounceCount { get; set; } = 1;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileBounceStrategy()
         {

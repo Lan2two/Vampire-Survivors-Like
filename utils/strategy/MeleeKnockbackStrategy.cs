@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class MeleeKnockbackStrategy : Strategy
     {
-        [Export] float UpgradeKnockback { get; set; } = 10f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeKnockback { get; set; } = 10f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public MeleeKnockbackStrategy()
         {

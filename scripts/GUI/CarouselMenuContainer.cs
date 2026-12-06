@@ -7,18 +7,17 @@ namespace SurvivorsGame
 #endif
     public partial class CarouselMenuContainer : Node2D
     {
-        // Tracks the currently active carousel across the scene
         public static CarouselMenuContainer CurrentFocused { get; private set; }
 
-        [Export] public bool IsHorizontal { get; set; } = false;
-        [Export] public float Spacing { get; set; } = 50.0f;
-        [Export] public bool WraparoundEnabled { get; set; } = false;
-        [Export] public float Radius { get; set; } = 300.0f;
-        [Export] public float WraparoundWidth { get; set; } = 100.0f;
-        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float OpacityStrength { get; set; } = 1.0f;
-        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float ScaleStrength { get; set; } = 1.0f;
-        [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float ScaleMin { get; set; } = 0.5f;
-        [Export] public float SmoothingSpeed { get; set; } = 10.0f;
+        [Export] public bool IsHorizontal { get; private set; } = false;
+        [Export] public float Spacing { get; private set; } = 50.0f;
+        [Export] public bool WraparoundEnabled { get; private set; } = false;
+        [Export] public float Radius { get; private set; } = 300.0f;
+        [Export] public float WraparoundWidth { get; private set; } = 100.0f;
+        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float OpacityStrength { get; private set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float ScaleStrength { get; private set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float ScaleMin { get; private set; } = 0.5f;
+        [Export] public float SmoothingSpeed { get; private set; } = 10.0f;
 
         [Export]
         public int SelectedIndex
@@ -38,15 +37,15 @@ namespace SurvivorsGame
         }
         private int _selectedIndex = 0;
 
-        [Export] public bool FollowButtonFocus { get; set; } = true;
-        [Export] public bool FollowMouseHover { get; set; } = true;
-        [Export] public bool UseMouseWheel { get; set; } = true;
+        [Export] public bool FollowButtonFocus { get; private set; } = true;
+        [Export] public bool FollowMouseHover { get; private set; } = true;
+        [Export] public bool UseMouseWheel { get; private set; } = true;
 
-        // New Focus Controls
-        [Export] public bool StartFocused { get; set; } = false;
-        [Export] public bool FocusOnHover { get; set; } = true;
+        // Focus Controls
+        [Export] public bool StartFocused { get; private set; } = false;
+        [Export] public bool FocusOnHover { get; private set; } = true;
 
-        [Export] public Control PositionOffsetNode { get; set; }
+        [Export] public Control PositionOffsetNode { get; private set; }
 
         public bool IsFocused => ReferenceEquals(CurrentFocused, this);
 

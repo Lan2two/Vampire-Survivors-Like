@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class PlayerDefenseStrategy : Strategy
     {
-        [Export] float UpgradeDefense { get; set; } = 10f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeDefense { get; set; } = 10f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public PlayerDefenseStrategy()
         {

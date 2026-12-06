@@ -6,7 +6,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class CompositeStrategy : Strategy
     {
-        [Export] public Array<Strategy> Children { get; set; } = new();
+        [Export] public Array<Strategy> Children { get; private set; } = new();
 
         public CompositeStrategy()
         {

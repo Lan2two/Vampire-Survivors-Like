@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class MeleeDamageStrategy : Strategy
     {
-        [Export] float UpgradeDamage { get; set; } = .2f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeDamage { get; set; } = .2f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public MeleeDamageStrategy()
         {

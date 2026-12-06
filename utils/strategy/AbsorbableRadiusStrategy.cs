@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class AbsorbableRadiusStrategy : Strategy
     {
-        [Export] float UpgradeRadius { get; set; } = 100f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeRadius { get; set; } = 100f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public AbsorbableRadiusStrategy()
         {

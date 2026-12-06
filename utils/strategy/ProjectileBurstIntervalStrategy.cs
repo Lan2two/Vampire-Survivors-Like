@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileBurstIntervalStrategy : Strategy
     {
-        [Export] float BurstTime { get; set; } = 0.05f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; set; } = UpgradeCalculationMode.Additive;
+        [Export] private float BurstTime { get; set; } = 0.05f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileBurstIntervalStrategy()
         {

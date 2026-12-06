@@ -4,7 +4,7 @@ namespace SurvivorsGame
 
     public partial class RebindButton : Button
     {
-        [Export] public string ActionName { get; set; } = "ui_accept";
+        [Export] public string ActionName { get; private set; } = "ui_accept";
         private Label _label;
         private bool _listenForInput = false;
 

@@ -3,7 +3,7 @@ namespace SurvivorsGame
     using Godot;
     public partial class Weapon : Node2D
     {
-        [Export] public AttackComponent attackComponent { get; set; }
+        [Export] public AttackComponent attackComponent { get; protected set; }
         public void UpdateDamage(Resource configInstance, AttackComponent attackComponent)
         {
             IDamageDealing config = configInstance as IDamageDealing;

@@ -10,7 +10,7 @@ namespace SurvivorsGame
     {
         [ExportGroup("Projectile Launcher")]
         [Export] private UpgradeBinding upgradeBinding { get; set; }
-        [Export] public ProjectileData startingConfig { get; set; }
+        [Export] public ProjectileData startingConfig { get; private set; }
         [Export] private Array<float> ExtraShootPoints { get; set; } = new();
         [Export] private bool LookAtEnemy { get; set; } = true;
         [Export] private bool AlwaysFire { get; set; } = false;

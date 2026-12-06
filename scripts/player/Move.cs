@@ -4,7 +4,7 @@ namespace SurvivorsGame
 
     public partial class Move : States
     {
-        [Export] public VelocityComponent Velocity { get; set; }
+        [Export] public VelocityComponent Velocity { get; private set; }
         public override void Enter()
         {
             this.GetPlayer().animatedSprite.Play("move");
