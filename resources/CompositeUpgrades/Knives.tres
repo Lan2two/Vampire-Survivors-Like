@@ -23,6 +23,7 @@ resource_local_to_scene = true
 script = ExtResource("6_ds6sj")
 _subsceneData = {
 "AlwaysFire": false,
+"ExtraShootPoints": Array[float]([]),
 "FollowParent": false,
 "LookAtEnemy": true,
 "startingConfig": ExtResource("5_oeji3"),
@@ -31,6 +32,7 @@ _subsceneData = {
 PackedScene = ExtResource("3_0cbad")
 "Subscene Configuration/upgradeBinding" = SubResource("Resource_qg6os")
 "Subscene Configuration/startingConfig" = ExtResource("5_oeji3")
+"Subscene Configuration/ExtraShootPoints" = Array[float]([])
 "Subscene Configuration/LookAtEnemy" = true
 "Subscene Configuration/AlwaysFire" = false
 "Subscene Configuration/FollowParent" = false

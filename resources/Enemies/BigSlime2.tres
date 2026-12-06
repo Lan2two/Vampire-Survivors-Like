@@ -6,7 +6,7 @@
 script = ExtResource("1_busqy")
 Health = 60.0
 Defense = 15.0
-CoinAmount = 3.0
+CoinAmount = 5.0
 XpAmount = 3.0
 Scale = 1.5
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

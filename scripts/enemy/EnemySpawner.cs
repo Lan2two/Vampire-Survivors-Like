@@ -6,12 +6,15 @@ namespace SurvivorsGame
 
     public partial class EnemySpawner : Path2D, IPoolPrewarmer
     {
-        [Export] private Array<EnemyRow> EnemyTable = new();
-        [Export] private double PatternTime = 90;
-        [Export] private bool LoopPattern = false;
-        [Export] private double spawnInterval = 1;
-        [Export] private int MaxEnemies = 300;
-        [Export] private int InitialPoolSizePerScene = 50;
+        [Export] private Array<EnemyRow> EnemyTable { get; set; } = new();
+        [Export] private double PatternTime { get; set; } = 90;
+        [Export] private bool LoopPattern { get; set; } = false;
+        [Export] private double spawnInterval { get; set; } = 1;
+        [Export] private int MaxEnemies { get; set; } = 300;
+        [Export] private int InitialPoolSizePerScene { get; set; } = 50;
+        [Export] private float minSpawnInterval { get; set; } = 0.1f; //The Cap; 10/s
+        [Export] private float rampUpMinutes { get; set; } = 10.0f;
+        [Export] private float curveSteepness { get; set; } = 2.0f;
         [Export(PropertyHint.Range, "0.0,1.0")] private float velocityBias = 0.7f;
 
         private PathFollow2D pathFollow;
@@ -19,6 +22,9 @@ namespace SurvivorsGame
         private int pattern = 0;
         private double _patternTimer;
         private Player _player;
+
+        private float minutesElapsed => Stats.data.Seconds / 60;
+
 
         private readonly System.Collections.Generic.Dictionary<PackedScene, ObjectPool<Enemy>> _enemyPools = new();
 
@@ -96,7 +102,8 @@ namespace SurvivorsGame
         {
             _spawnTimer -= delta;
             _patternTimer -= delta;
-            if (_patternTimer < 0)
+
+            if (_patternTimer <= 0)
             {
                 if (pattern < EnemyTable.Count - 1)
                 {
@@ -106,7 +113,7 @@ namespace SurvivorsGame
                 {
                     pattern = 0;
                 }
-                _patternTimer = PatternTime;
+                _patternTimer += PatternTime;
             }
 
             if (Enemy.Alive >= MaxEnemies)
@@ -118,13 +125,22 @@ namespace SurvivorsGame
             {
                 Enemy.DespawnCounter--;
                 SpawnEnemy();
+
+                if (Enemy.Alive >= MaxEnemies) return;
             }
 
-            if (_spawnTimer > 0) return;
+            if (_spawnTimer > 0)
+            {
+                return;
+            }
 
-            _spawnTimer = spawnInterval / ((Stats.data.Seconds + 10) / 10);
+            float progress = Mathf.Clamp(minutesElapsed / rampUpMinutes, 0f, 1f);
+            float exponent = curveSteepness > 0f ? 1.0f / curveSteepness : 1.0f;
+            _spawnTimer = Mathf.Lerp(spawnInterval, minSpawnInterval, Mathf.Pow(progress, exponent));
+
             SpawnEnemy();
         }
+
 
         private void SpawnEnemy()
         {

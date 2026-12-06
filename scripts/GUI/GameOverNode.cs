@@ -8,7 +8,7 @@ namespace SurvivorsGame
         private Button _mainMenuButton;
         private bool _isTransitioning;
 
-        public override void _Ready()
+        public override void _Ready()       
         {
             _retryButton = GetNodeOrNull<Button>("GameOverContainer/RetryButton");
             _mainMenuButton = GetNodeOrNull<Button>("GameOverContainer/MainMenuButton");
