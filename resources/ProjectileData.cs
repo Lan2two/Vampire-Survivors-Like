@@ -6,35 +6,35 @@ namespace SurvivorsGame
     public partial class ProjectileData : WeaponBase, IDamageDealing
     {
         [ExportGroup("Projectile Stats")]
-        [Export] public float SpeedBase = 220;
+        [Export] public float SpeedBase { get; set; } = 220;
         public float SpeedAdditive;
         public float SpeedPercent;
 
-        [Export] public float DetectionRangeBase;
+        [Export] public float DetectionRangeBase { get; set; }
         public float DetectionRangeAdditive;
         public float DetectionRangePercent;
 
-        [Export] public float MaxTravelDistanceBase = 500f;
+        [Export] public float MaxTravelDistanceBase { get; set; } = 500f;
         public float MaxTravelDistanceAdditive;
         public float MaxTravelDistancePercent;
 
-        [Export] public float PierceCountBase = 0f;
+        [Export] public float PierceCountBase { get; set; } = 0f;
         public float PierceCountAdditive;
         public float PierceCountPercent;
 
-        [Export] public float ProjectileCooldownBase = 1f;
+        [Export] public float ProjectileCooldownBase { get; set; } = 1f;
         public float ProjectileCooldownAdditive;
         public float ProjectileCooldownPercent;
 
-        [Export] public int BurstBase = 1;
+        [Export] public int BurstBase { get; set; } = 1;
         public float BurstAdditive;
         public float BurstPercent;
 
-        [Export] public float BurstIntervalBase = .2f;
+        [Export] public float BurstIntervalBase { get; set; } = .2f;
         public float BurstIntervalAdditive;
         public float BurstIntervalPercent;
 
-        [Export] public float SpreadBase = 0f;
+        [Export] public float SpreadBase { get; set; } = 0f;
         public float SpreadAdditive;
         public float SpreadPercent;
 
@@ -48,7 +48,7 @@ namespace SurvivorsGame
         [Export] public Color BulletModulate { get; set; } = default;
 
         [ExportGroup("Other")]
-        [Export] public int MaskLayer = -1;
+        [Export] public int MaskLayer { get; set; } = -1;
 
         public override StatModifier GetStat(string statName) => statName switch
         {

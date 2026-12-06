@@ -11,26 +11,26 @@ namespace SurvivorsGame
         private const int MaxUpgradeButtons = 5;
 
         [ExportGroup("Loot Table")]
-        [Export] private Array<Strategy> CommonTable = new();
-        [Export] private Array<Strategy> RareTable = new();
-        [Export] private Array<Strategy> EpicTable = new();
-        [Export] private Array<Strategy> LegendaryTable = new();
+        [Export] private Array<Strategy> CommonTable { get; set; } = new();
+        [Export] private Array<Strategy> RareTable { get; set; } = new();
+        [Export] private Array<Strategy> EpicTable { get; set; } = new();
+        [Export] private Array<Strategy> LegendaryTable { get; set; } = new();
 
-        [Export] private float CommonWeight = 60;
-        [Export] private float RareWeight = 25;
-        [Export] private float EpicWeight = 12;
-        [Export] private float LegendaryWeight = 3;
+        [Export] private float CommonWeight { get; set; } = 60;
+        [Export] private float RareWeight { get; set; } = 25;
+        [Export] private float EpicWeight { get; set; } = 12;
+        [Export] private float LegendaryWeight { get; set; } = 3;
 
         [ExportGroup("Settings")]
-        [Export] public int Rerolls = 0;
+        [Export] public int Rerolls { get; set; } = 0;
         [Export(PropertyHint.Range, "0, 5, 1")] private int StartingButtons { get; set; } = 3;
 
         [ExportGroup("Scenes")]
-        [Export] private XpBar xpBar;
-        [Export] private PackedScene button;
+        [Export] private XpBar xpBar { get; set; }
+        [Export] private PackedScene button { get; set; }
 
-        private List<CustomButton> _activeButtons = new();
-        private List<UpgradeChoiceData> _activeUpgrades = new();
+        private List<CustomButton> _activeButtons { get; set; } = new();
+        private List<UpgradeChoiceData> _activeUpgrades { get; set; } = new();
 
         private InventoryManager inventory;
         private HBoxContainer _upgradeButtonsContainer;

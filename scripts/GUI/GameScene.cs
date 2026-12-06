@@ -8,7 +8,7 @@ namespace SurvivorsGame
     using Godot.Collections;
     public partial class GameScene : Node2D
     {
-        [Export] private int _absorbXpInterval = 100;
+        [Export] private int _absorbXpInterval { get; set; } = 100;
         private Control gameOverNode;
         private Label gameOverLabel;
         private CanvasLayer HUD;

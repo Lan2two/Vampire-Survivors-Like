@@ -7,16 +7,16 @@ namespace SurvivorsGame
 
     public partial class LootComponent : Node, IPoolPrewarmer
     {
-        [Export] Array<PackedScene> LootTable = new();
-        [Export] float XpDropRate = 100;
-        [Export] float HealthDropRate = .1f;
-        [Export] float CoinDroprate = 1f;
-        [Export] float LootDropRate = .05f;
-        [Export] Enemy enemy;
-        [Export] EnemyDeath deathState;
-        [Export] PackedScene XpOrbScene;
-        [Export] PackedScene HpOrbScene;
-        [Export] PackedScene CoinScene;
+        [Export] private Array<PackedScene> LootTable { get; set; } = new();
+        [Export] private float XpDropRate { get; set; } = 100;
+        [Export] private float HealthDropRate { get; set; } = .1f;
+        [Export] private float CoinDroprate { get; set; } = 1f;
+        [Export] private float LootDropRate { get; set; } = .05f;
+        [Export] private Enemy enemy { get; set; }
+        [Export] private EnemyDeath deathState { get; set; }
+        [Export] private PackedScene XpOrbScene { get; set; }
+        [Export] private PackedScene HpOrbScene { get; set; }
+        [Export] private PackedScene CoinScene { get; set; }
 
         private const int InitialXpPool = 300;
         private const int InitialHpPool = 30;

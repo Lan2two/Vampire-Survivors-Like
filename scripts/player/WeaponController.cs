@@ -4,9 +4,9 @@ namespace SurvivorsGame
 
     public partial class WeaponController : Node2D
     {
-        [Export] StateMachine stateMachine;
-        [Export] UpgradeManager upgradeManager;
-        [Export] InventoryManager inventoryManager;
+        [Export] StateMachine stateMachine { get; set; }
+        [Export] UpgradeManager upgradeManager { get; set; }
+        [Export] InventoryManager inventoryManager { get; set; }
         public Marker2D handposition;
         public IWeapon weapon;
 

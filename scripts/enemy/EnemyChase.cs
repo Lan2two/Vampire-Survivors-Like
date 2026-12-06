@@ -4,8 +4,8 @@ namespace SurvivorsGame
 
     public partial class EnemyChase : States
     {
-        [Export] Enemy enemy;
-        [Export] PathfindComponent pathfindComponent;
+        [Export] Enemy enemy { get; set; }
+        [Export] PathfindComponent pathfindComponent { get; set; }
 
         public override void Enter()
         {

@@ -7,9 +7,9 @@ namespace SurvivorsGame
 
     public partial class Trail : Line2D
     {
-        [Export] bool Fade = true;
-        [Export] float TrailDuration = .5f;
-        [Export] int TrailPoints = 20;
+        [Export] bool Fade { get; set; } = true;
+        [Export] float TrailDuration { get; set; } = .5f;
+        [Export] int TrailPoints { get; set; } = 20;
         private float _StartingModulateA;
         private Node2D parent;
         private SceneTree tree;

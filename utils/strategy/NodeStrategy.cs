@@ -11,7 +11,7 @@ namespace SurvivorsGame
         private PackedScene _packedScene;
         private readonly System.Collections.Generic.Dictionary<ulong, List<Node2D>> _sceneInstancesByNode = new();
 
-        [Export] private Dictionary _subsceneData = new();
+        [Export] private Dictionary _subsceneData { get; set; } = new();
 
         [Export]
         public PackedScene PackedScene

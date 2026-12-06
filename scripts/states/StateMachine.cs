@@ -9,7 +9,7 @@ namespace SurvivorsGame
         Dictionary<string, States> _states = new(StringComparer.OrdinalIgnoreCase);
         Dictionary<string, Interrupt> _interrupts = new(StringComparer.OrdinalIgnoreCase);
         States currentState;
-        [Export] States startingState;
+        [Export] States startingState { get; set; }
         public AnimatedSprite2D animatedSprite;
 
         public override void _Ready()

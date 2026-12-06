@@ -5,11 +5,11 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class HitFlashComponent : Node
     {
-        [Export] AnimatedSprite2D Sprite;
-        [Export] HealthComponent healthComponent;
-        [Export] Color flashColor = new Color(1, 0, 0); // Red flash color
-        [Export] float hitFlashDuration = 0.1f;
-        [Export] float healFlashDuartion = 0.3f;
+        [Export] AnimatedSprite2D Sprite { get; set; }
+        [Export] HealthComponent healthComponent { get; set; }
+        [Export] Color flashColor { get; set; } = new Color(1, 0, 0); // Red flash color
+        [Export] float hitFlashDuration { get; set; } = 0.1f;
+        [Export] float healFlashDuartion { get; set; } = 0.3f;
         private Tween _flashTween;
         public override void _Ready()
         {
@@ -44,10 +44,10 @@ namespace SurvivorsGame
                 return;
             }
             if (_flashTween != null)
-                {
-                    _flashTween.Dispose();
-                    _flashTween = null;
-                }
+            {
+                _flashTween.Dispose();
+                _flashTween = null;
+            }
             if (attackData.HitFlash == default)
             {
                 _targetColor = flashColor;

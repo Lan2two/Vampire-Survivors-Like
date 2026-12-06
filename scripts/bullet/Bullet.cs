@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class Bullet : Weapon, IPoolable
     {
-        [Export] float RedirectRadius = 48;
+        [Export] float RedirectRadius { get; set; } = 48;
         public ProjectileData config;
         public Line2D trail;
         private Sprite2D sprite2D;

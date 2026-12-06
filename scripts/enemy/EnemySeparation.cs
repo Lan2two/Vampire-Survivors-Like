@@ -5,9 +5,9 @@ namespace SurvivorsGame
 
     public partial class EnemySeparation : Node
     {
-        [Export] public float BaseRadius = 6f;
-        [Export] public float SeparationStrength = 120f;
-        [Export(PropertyHint.Range, "1,6,1")] public int Slices = 3;
+        [Export] public float BaseRadius { get; set; } = 6f;
+        [Export] public float SeparationStrength { get; set; } = 120f;
+        [Export(PropertyHint.Range, "1,6,1")] public int Slices { get; set; } = 3;
 
         private readonly Dictionary<Vector2I, List<Enemy>> _grid = new();
         private readonly Stack<List<Enemy>> _listPool = new();

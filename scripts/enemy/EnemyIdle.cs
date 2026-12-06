@@ -4,9 +4,9 @@ namespace SurvivorsGame
 
     public partial class EnemyIdle : States
     {
-        [Export] Enemy enemy;
-        [Export] DetectionComponent detectionComponent;
-        [Export] WanderComponent wanderComponent;
+        [Export] Enemy enemy { get; set; }
+        [Export] DetectionComponent detectionComponent { get; set; }
+        [Export] WanderComponent wanderComponent { get; set; }
         public override void Enter()
         {
             enemy.animatedSprite.Play("idle");

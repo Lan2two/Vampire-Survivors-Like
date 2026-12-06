@@ -3,8 +3,8 @@ namespace SurvivorsGame
     using Godot;
     public partial class Campfire : StaticBody2D
     {
-        [Export] private float Duration = 60;
-        [Export] private float Cooldown = 10;
+        [Export] private float Duration { get; set; } = 60;
+        [Export] private float Cooldown { get; set; } = 10;
         private InteractableComponent interactableComponent;
         private AttackComponent attackComponent;
         private PointLight2D pointLight2D;

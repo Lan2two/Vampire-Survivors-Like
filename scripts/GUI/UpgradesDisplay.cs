@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class UpgradesDisplay : Panel
     {
-        [Export] private PackedScene _textureRect;
+        [Export] private PackedScene _textureRect { get; set; }
         private GridContainer _gridContainer;
         private Control _parent;
         private Player _player;

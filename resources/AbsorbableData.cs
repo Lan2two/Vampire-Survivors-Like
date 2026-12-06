@@ -14,11 +14,11 @@ namespace SurvivorsGame
     public partial class AbsorbableData : Resource
     {
         [ExportGroup("Absorbable Attributes")]
-        [Export] public float RadiusBase = 42f;
+        [Export] public float RadiusBase { get; set; } = 42f;
         public float RadiusAdditive;
         public float RadiusPercent;
 
-        [Export] public float MoveSpeedBase = 100f;
+        [Export] public float MoveSpeedBase { get; set; } = 100f;
         public float MoveSpeedAdditive;
         public float MoveSpeedPercent;
 

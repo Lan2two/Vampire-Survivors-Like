@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class WorldItem : Node2D
     {
-        [Export] public ItemData ItemData;
+        [Export] public ItemData ItemData { get; set; }
         InteractableComponent interactableComponent;
         Sprite2D sprite2D;
         private bool _pickedUp;

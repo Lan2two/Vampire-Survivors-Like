@@ -15,19 +15,18 @@ namespace SurvivorsGame
     public partial class PlayerStatsData : Resource
     {
         [ExportGroup("Player Attributes")]
-        [Export] public float MaxHealthBase = 100f;
+        [Export] public float MaxHealthBase { get; set; } = 100f;
         public float MaxHealthAdditive;
         public float MaxHealthPercent;
 
-        [Export] public float DefenseBase = 0;
+        [Export] public float DefenseBase { get; set; } = 0;
         public float DefenseAdditive;
         public float DefensePercent;
 
-        [Export] public float MoveSpeedBase = 100f;
+        [Export] public float MoveSpeedBase { get; set; } = 100f;
         public float MoveSpeedAdditive;
         public float MoveSpeedPercent;
 
-        // Custom factory method specifically for handling player stat blocks
         public StatModifier GetStat(string statName) => statName switch
         {
             "MaxHealth" => new StatModifier(MaxHealthBase, MaxHealthAdditive, MaxHealthPercent, PlayerStatsRange.MinMaxHealth, PlayerStatsRange.MaxMaxHealth),

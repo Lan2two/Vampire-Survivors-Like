@@ -5,11 +5,11 @@ namespace SurvivorsGame
 
     public partial class Cycle : CanvasModulate
     {
-        [Export] private Dictionary<string, Gradient> TimeGradient = new();
-        [Export] private string ActiveGradient = "Default";
-        [Export] public float CycleTimeSeconds = 60f;
-        [Export] public float StartingTime = 0f;
-        [Export] private bool LoopGradient;
+        [Export] private Dictionary<string, Gradient> TimeGradient { get; set; } = new();
+        [Export] private string ActiveGradient { get; set; } = "Default";
+        [Export] public float CycleTimeSeconds { get; set; } = 60f;
+        [Export] public float StartingTime { get; set; } = 0f;
+        [Export] private bool LoopGradient { get; set; }
 
         private double _currentSeconds;
         private Array<string> _gradientKeys = new();

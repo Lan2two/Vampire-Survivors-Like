@@ -5,10 +5,10 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class KnockbackComponent : Node
     {
-        [Export] private HealthComponent healthComponent;
-        [Export] private VelocityComponent velocityComponent;
-        [Export] private Area2D characterBody;
-        [Export] private double resetDuration = 10.0;
+        [Export] private HealthComponent healthComponent { get; set; }
+        [Export] private VelocityComponent velocityComponent { get; set; }
+        [Export] private Area2D characterBody { get; set; }
+        [Export] private double resetDuration { get; set; } = 10.0;
 
         private double timer;
         private int knockbackCount;

@@ -4,7 +4,7 @@ namespace SurvivorsGame
 
     public partial class EnemySpawn : States
     {
-        [Export] Enemy enemy;
+        [Export] Enemy enemy { get; set; }
         public override void Enter()
         {
             enemy.animatedSprite.Play("spawn");

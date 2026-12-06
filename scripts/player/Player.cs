@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
 	public partial class Player : Area2D, IUpgradable, IHasHurtbox
 	{
-		[Export] public float playerXP = 0.0f;
+		[Export] public float playerXP { get; set; } = 0.0f;
 		public AnimatedSprite2D animatedSprite;
 		public AnimationPlayer animationPlayer;
 		public InventoryManager inventoryManager;

@@ -5,12 +5,12 @@ namespace SurvivorsGame
 
     public partial class EnemyDeath : Interrupt
     {
-        [Export] Area2D characterBody;
-        [Export] HurtboxComponent _hurtbox;
-        [Export] HealthComponent healthComponent;
-        [Export] VelocityComponent velocityComponent;
-        [Export] AttackComponent attackComponent;
-        [Export] AnimatedSprite2D Sprite;
+        [Export] Area2D characterBody { get; set; }
+        [Export] HurtboxComponent _hurtbox { get; set; }
+        [Export] HealthComponent healthComponent { get; set; }
+        [Export] VelocityComponent velocityComponent { get; set; }
+        [Export] AttackComponent attackComponent { get; set; }
+        [Export] AnimatedSprite2D Sprite { get; set; }
 
         public event Action OnDeath;
         private bool _isDead;

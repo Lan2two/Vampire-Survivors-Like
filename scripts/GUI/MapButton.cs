@@ -4,7 +4,7 @@ namespace SurvivorsGame
 
     public partial class MapButton : TextureButton
     {
-        [Export] public PackedScene packedScene;
+        [Export] public PackedScene packedScene { get; set; }
         private AnimationPlayer _optionAnimations;
         private Panel Border;
 

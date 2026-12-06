@@ -6,8 +6,8 @@ namespace SurvivorsGame
 
     public partial class XpBar : ProgressBar
     {
-        [Export] private Array<double> LevelIncrement = new() { 3, 5 };
-        [Export] private int IncrementIncrease = 10;
+        [Export] private Array<double> LevelIncrement { get; set; } = new() { 3, 5 };
+        [Export] private int IncrementIncrease { get; set; } = 10;
         public Label XpLabel;
         private int _currentLevel = 0;
         private Player _player;

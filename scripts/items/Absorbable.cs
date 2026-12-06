@@ -7,11 +7,11 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class Absorbable : Area2D, IUpgradable, IPoolable
     {
-        [Export] private float MergeRadius = 25f;
-        [Export] private float CollectRadius = 12f;
-        [Export] private float BasePickupRadius = 10f;
-        [Export] private PathfindComponent pathfindComponent;
-        [Export] private VelocityComponent velocityComponent;
+        [Export] private float MergeRadius { get; set; } = 25f;
+        [Export] private float CollectRadius { get; set; } = 12f;
+        [Export] private float BasePickupRadius { get; set; } = 10f;
+        [Export] private PathfindComponent pathfindComponent { get; set; }
+        [Export] private VelocityComponent velocityComponent { get; set; }
 
         private AbsorbableData baseConfig;
         public Resource currentConfig { get; set; }

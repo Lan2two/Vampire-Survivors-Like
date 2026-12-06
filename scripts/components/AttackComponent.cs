@@ -7,12 +7,12 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class AttackComponent : Area2D
     {
-        [Export] public float damage = 10f;
-        [Export] public float knockback = 10f;
-        [Export] public Color hitFlash = default;
-        [Export] public float flashDuration = 0.1f;
-        [Export] public float DamageInterval = .05f;
-        [Export] public bool SingleHit = true;
+        [Export] public float damage { get; set; } = 10f;
+        [Export] public float knockback { get; set; } = 10f;
+        [Export] public Color hitFlash { get; set; } = default;
+        [Export] public float flashDuration { get; set; } = 0.1f;
+        [Export] public float DamageInterval { get; set; } = .05f;
+        [Export] public bool SingleHit { get; set; } = true;
 
         public bool crit;
         public event Action<HurtboxComponent> DamageApplied;

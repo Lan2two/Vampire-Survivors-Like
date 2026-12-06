@@ -9,9 +9,9 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class HurtboxComponent : Node
     {
-        [Export] public StatusManager statusManager;
-        [Export] public HealthComponent healthComponent;
-        [Export] public double iFrames = 0.05;
+        [Export] public StatusManager statusManager { get; set; }
+        [Export] public HealthComponent healthComponent { get; set; }
+        [Export] public double iFrames { get; set; } = 0.05;
 
         private double _iFramesTimer;
         private bool _invincible;

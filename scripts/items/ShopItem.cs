@@ -8,7 +8,7 @@ namespace SurvivorsGame
     public partial class ShopItem : Control
     {
         [Export] public int cost { get; set; } = 10;
-        [Export] public Strategy strategy;
+        [Export] public Strategy strategy { get; set; }
         public event Action<ShopItem> ShowDetail;
         private bool hovering = false;
         public TextureRect textureRect;

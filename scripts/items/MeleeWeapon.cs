@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class MeleeWeapon : Weapon, IWeapon, IWeaponConfigurable, IUpgradable
     {
-        [Export] private bool SwingVariant;
+        [Export] private bool SwingVariant { get; set; }
         public MeleeWeaponBase Baseconfig;
         private AnimationPlayer animationPlayer;
         private UpgradeManager upgradeManager;

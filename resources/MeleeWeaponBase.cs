@@ -6,11 +6,11 @@ namespace SurvivorsGame
     public partial class MeleeWeaponBase : WeaponBase
     {
         [ExportGroup("Melee Settings")]
-        [Export] public float SwingSpeedBase = 1.0f;
+        [Export] public float SwingSpeedBase { get; set; } = 1.0f;
         public float SwingSpeedAdditive;
         public float SwingSpeedPercent;
 
-        [Export] public float SwingCooldownBase = 1.0f;
+        [Export] public float SwingCooldownBase { get; set; } = 1.0f;
         public float SwingCooldownAdditive;
         public float SwingCooldownPercent;
 

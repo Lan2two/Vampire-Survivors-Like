@@ -5,12 +5,14 @@ namespace SurvivorsGame
 
     public partial class InventoryManager : Node
     {
-        [Export] public Array<Strategy> UpgradesQueue = new();
+        [Export] public Array<Strategy> UpgradesQueue { get; set; } = new();
+        [Export] public WeaponController weaponController { get; set; }
+        [Export] public PackedScene WorldItemScene { get; set; }
+        [Export] public Array<ItemData> Slots { get; set; } = new();
+        [Export] public int MaxSlots { get; set; } = 8;
+
         public Array<Strategy> Upgrades = new();
-        [Export] public WeaponController weaponController;
-        [Export] public PackedScene WorldItemScene;
-        [Export] public Array<ItemData> Slots = new();
-        [Export] public int MaxSlots = 8;
+
         public Node weaponInstance;
         public WeaponBase currentWeapon;
 

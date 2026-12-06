@@ -5,11 +5,11 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class FctComponent : Node2D
     {
-        [Export] private HealthComponent healthComponent;
-        private PackedScene damageLabelScene;
-        [Export] private double targetDuration = 0.7;
-        [Export] private double fadeDuration = 0.6;
+        [Export] private HealthComponent healthComponent { get; set; }
+        [Export] private double targetDuration { get; set; } = 0.7;
+        [Export] private double fadeDuration { get; set; } = 0.6;
 
+        private PackedScene damageLabelScene;
         public override void _Ready()
         {
             if (healthComponent == null)

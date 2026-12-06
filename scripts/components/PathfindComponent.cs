@@ -5,11 +5,11 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class PathfindComponent : NavigationAgent2D
     {
-        [Export] private Area2D characterBody;
-        [Export] private VelocityComponent velocityComponent;
-        [Export] private float threshold = 3.0f;
-        [Export] private float pathUpdateInterval = 0.2f;
-        [Export] private bool useNavigation = true;
+        [Export] private Area2D characterBody { get; set; }
+        [Export] private VelocityComponent velocityComponent { get; set; }
+        [Export] private float threshold { get; set; } = 3.0f;
+        [Export] private float pathUpdateInterval { get; set; } = 0.2f;
+        [Export] private bool useNavigation { get; set; } = true;
 
         private float distanceToTarget;
         private bool targetReached = false;

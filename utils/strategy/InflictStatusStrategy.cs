@@ -4,7 +4,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class InflictStatusStrategy : Strategy, IEventUpgrade
     {
-        [Export] StatusEffect status;
+        [Export] StatusEffect status { get; set; }
         public InflictStatusStrategy()
         {
             ItemName = "Global Infliction";

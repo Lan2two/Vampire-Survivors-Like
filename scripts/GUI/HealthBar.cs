@@ -4,7 +4,7 @@ namespace SurvivorsGame
 
     public partial class HealthBar : ProgressBar
     {
-        [Export] private float _baseSpeed = 5.0f;
+        [Export] private float _baseSpeed { get; set; } = 5.0f;
         [Export] private float _differenceMultiplier = 0.25f;
 
         private Player _player;

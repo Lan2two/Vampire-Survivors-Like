@@ -6,8 +6,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class StatusManager : Node
     {
-        [Export] private Node _root;
-        [Export] private Array<StatusEffect> StartingStatuses = new();
+        [Export] private Node _root { get; set; }
+        [Export] private Array<StatusEffect> StartingStatuses { get; set; } = new();
         public readonly Array<StatusEffect> _activeStatuses = new();
 
         public override void _Ready()

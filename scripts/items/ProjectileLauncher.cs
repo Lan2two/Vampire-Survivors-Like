@@ -9,12 +9,12 @@ namespace SurvivorsGame
     public partial class ProjectileLauncher : Area2D, IWeapon, IUpgradable, IPoolPrewarmer
     {
         [ExportGroup("Projectile Launcher")]
-        [Export] private UpgradeBinding upgradeBinding;
-        [Export] public ProjectileData startingConfig;
-        [Export] private Array<float> ExtraShootPoints = new();
-        [Export] private bool LookAtEnemy = true;
-        [Export] private bool AlwaysFire = false;
-        [Export] private bool FollowParent = false;
+        [Export] private UpgradeBinding upgradeBinding { get; set; }
+        [Export] public ProjectileData startingConfig { get; set; }
+        [Export] private Array<float> ExtraShootPoints { get; set; } = new();
+        [Export] private bool LookAtEnemy { get; set; } = true;
+        [Export] private bool AlwaysFire { get; set; } = false;
+        [Export] private bool FollowParent { get; set; } = false;
 
         public Timer timer;
         private Sprite2D sprite2D;
