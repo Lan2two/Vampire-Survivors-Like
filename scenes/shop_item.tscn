@@ -5,6 +5,9 @@
 [ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="2_xcw7k"]
 [ext_resource type="FontFile" uid="uid://k7tamnst2vur" path="res://assets/at01.ttf" id="3_1d7d6"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hntex"]
+bg_color = Color(1, 1, 1, 1)
+
 [sub_resource type="AtlasTexture" id="AtlasTexture_goysm"]
 atlas = ExtResource("2_xcw7k")
 region = Rect2(3, 3, 10, 10)
@@ -18,10 +21,12 @@ offset_bottom = 100.0
 script = ExtResource("1_xcw7k")
 
 [node name="Panel" type="Panel" parent="." unique_id=129349704]
+self_modulate = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
 layout_mode = 1
 offset_right = 100.0
 offset_bottom = 100.0
 mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_hntex")
 
 [node name="Panel" type="Panel" parent="Panel" unique_id=1931962879]
 layout_mode = 1

@@ -42,7 +42,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("MainMenuContainer/Offset/StartButton:rotation")
+tracks/1/path = NodePath("CarouselMenu/Offset/StartButton:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -54,7 +54,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("MainMenuContainer/Offset/OptionsButton:rotation")
+tracks/2/path = NodePath("CarouselMenu/Offset/OptionsButton:rotation")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -66,7 +66,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("MainMenuContainer/Offset/ExitButton:rotation")
+tracks/3/path = NodePath("CarouselMenu/Offset/ExitButton:rotation")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -78,7 +78,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("MainMenuContainer/Offset/StatsButton:rotation")
+tracks/4/path = NodePath("CarouselMenu/Offset/StatsButton:rotation")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -152,7 +152,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../StatsMotion:position")
+tracks/2/path = NodePath("../StatsContainer:position")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -164,7 +164,7 @@ tracks/2/keys = {
 tracks/3/type = "value"
 tracks/3/imported = false
 tracks/3/enabled = true
-tracks/3/path = NodePath("../StatsMotion:modulate")
+tracks/3/path = NodePath("../StatsContainer:modulate")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
@@ -176,7 +176,7 @@ tracks/3/keys = {
 tracks/4/type = "value"
 tracks/4/imported = false
 tracks/4/enabled = true
-tracks/4/path = NodePath("../ShopMotion:position")
+tracks/4/path = NodePath("../ShopContainer:position")
 tracks/4/interp = 1
 tracks/4/loop_wrap = true
 tracks/4/keys = {
@@ -188,7 +188,7 @@ tracks/4/keys = {
 tracks/5/type = "value"
 tracks/5/imported = false
 tracks/5/enabled = true
-tracks/5/path = NodePath("../ShopMotion:modulate")
+tracks/5/path = NodePath("../ShopContainer:modulate")
 tracks/5/interp = 1
 tracks/5/loop_wrap = true
 tracks/5/keys = {
@@ -200,7 +200,7 @@ tracks/5/keys = {
 tracks/6/type = "value"
 tracks/6/imported = false
 tracks/6/enabled = true
-tracks/6/path = NodePath("../ShopMotion/ShopContainer/Panel/ItemDisplay:visible")
+tracks/6/path = NodePath("../ShopContainer/Panel/ItemDisplay:visible")
 tracks/6/interp = 1
 tracks/6/loop_wrap = true
 tracks/6/keys = {
@@ -212,7 +212,7 @@ tracks/6/keys = {
 tracks/7/type = "value"
 tracks/7/imported = false
 tracks/7/enabled = true
-tracks/7/path = NodePath("../GameMotion:position")
+tracks/7/path = NodePath("../GameContainer:position")
 tracks/7/interp = 1
 tracks/7/loop_wrap = true
 tracks/7/keys = {
@@ -224,7 +224,7 @@ tracks/7/keys = {
 tracks/8/type = "value"
 tracks/8/imported = false
 tracks/8/enabled = true
-tracks/8/path = NodePath("../GameMotion:modulate")
+tracks/8/path = NodePath("../GameContainer:modulate")
 tracks/8/interp = 1
 tracks/8/loop_wrap = true
 tracks/8/keys = {
@@ -240,7 +240,7 @@ length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../GameMotion:position")
+tracks/0/path = NodePath("../GameContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -252,7 +252,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../GameMotion:modulate")
+tracks/1/path = NodePath("../GameContainer:modulate")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -268,7 +268,7 @@ length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:position")
+tracks/0/path = NodePath("../OptionsContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -280,7 +280,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath(".:modulate")
+tracks/1/path = NodePath("../OptionsContainer:modulate")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -296,7 +296,7 @@ length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../ShopMotion:position")
+tracks/0/path = NodePath("../ShopContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -308,7 +308,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../ShopMotion:modulate")
+tracks/1/path = NodePath("../ShopContainer:modulate")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -320,7 +320,7 @@ tracks/1/keys = {
 tracks/2/type = "value"
 tracks/2/imported = false
 tracks/2/enabled = true
-tracks/2/path = NodePath("../ShopMotion/ShopContainer/Panel/ItemDisplay:visible")
+tracks/2/path = NodePath("../ShopContainer/Panel/ItemDisplay:visible")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
@@ -336,7 +336,7 @@ length = 0.75
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("../StatsMotion:position")
+tracks/0/path = NodePath("../StatsContainer:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -348,7 +348,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("../StatsMotion:modulate")
+tracks/1/path = NodePath("../StatsContainer:modulate")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -557,12 +557,12 @@ script = ExtResource("1_nxjfj")
 
 [node name="MainMenu" type="AnimationPlayer" parent="." unique_id=569346262]
 unique_name_in_owner = true
-root_node = NodePath("../MainMenuMotion")
+root_node = NodePath("../MainMenuContainer")
 libraries/ = SubResource("AnimationLibrary_nxjfj")
 
 [node name="Menus" type="AnimationPlayer" parent="." unique_id=753410683]
 unique_name_in_owner = true
-root_node = NodePath("../OptionsMotion")
+root_node = NodePath("../MainMenuContainer")
 libraries/ = SubResource("AnimationLibrary_e58y3")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=1972515449]
@@ -637,18 +637,18 @@ color = Color(0, 0, 0, 0.23529412)
 libraries/ = SubResource("AnimationLibrary_5byqq")
 autoplay = &"new_animation"
 
-[node name="MainMenuMotion" type="Control" parent="." unique_id=1789880917]
+[node name="MainMenuContainer" type="Control" parent="." unique_id=1789880917]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -2000.0
-offset_right = -2000.0
+offset_left = 2000.0
+offset_right = 1999.9995
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="MainMenuMotion" unique_id=1957911604]
+[node name="Label" type="Label" parent="MainMenuContainer" unique_id=1957911604]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.038551997
@@ -675,7 +675,7 @@ text = "VAMPIRE SURVIVORS"
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="MainMenuContainer" type="Node2D" parent="MainMenuMotion" unique_id=421222010 node_paths=PackedStringArray("PositionOffsetNode")]
+[node name="CarouselMenu" type="Node2D" parent="MainMenuContainer" unique_id=421222010 node_paths=PackedStringArray("PositionOffsetNode")]
 unique_name_in_owner = true
 position = Vector2(943, 375)
 script = ExtResource("3_egh8s")
@@ -684,7 +684,7 @@ SmoothingSpeed = 8.0
 SelectedIndex = 2
 PositionOffsetNode = NodePath("Offset")
 
-[node name="Offset" type="Control" parent="MainMenuMotion/MainMenuContainer" unique_id=1074360344]
+[node name="Offset" type="Control" parent="MainMenuContainer/CarouselMenu" unique_id=1074360344]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -697,7 +697,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 1
 
-[node name="StatsButton" type="Button" parent="MainMenuMotion/MainMenuContainer/Offset" unique_id=1070812510]
+[node name="StatsButton" type="Button" parent="MainMenuContainer/CarouselMenu/Offset" unique_id=1070812510]
 modulate = Color(1, 1, 1, 0.39999998)
 z_index = -2
 custom_minimum_size = Vector2(600, 112.5)
@@ -727,7 +727,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionsButton" type="Button" parent="MainMenuMotion/MainMenuContainer/Offset" unique_id=1329301000]
+[node name="OptionsButton" type="Button" parent="MainMenuContainer/CarouselMenu/Offset" unique_id=1329301000]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -1
 custom_minimum_size = Vector2(600, 112.5)
@@ -759,7 +759,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="StartButton" type="Button" parent="MainMenuMotion/MainMenuContainer/Offset" unique_id=846835719]
+[node name="StartButton" type="Button" parent="MainMenuContainer/CarouselMenu/Offset" unique_id=846835719]
 z_index = 1
 custom_minimum_size = Vector2(600, 112.5)
 layout_mode = 1
@@ -790,7 +790,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="ShopButton" type="Button" parent="MainMenuMotion/MainMenuContainer/Offset" unique_id=645824201]
+[node name="ShopButton" type="Button" parent="MainMenuContainer/CarouselMenu/Offset" unique_id=645824201]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -1
 custom_minimum_size = Vector2(600, 112.5)
@@ -821,7 +821,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="ExitButton" type="Button" parent="MainMenuMotion/MainMenuContainer/Offset" unique_id=1415925070]
+[node name="ExitButton" type="Button" parent="MainMenuContainer/CarouselMenu/Offset" unique_id=1415925070]
 modulate = Color(1, 1, 1, 0.39999998)
 z_index = -2
 custom_minimum_size = Vector2(600, 112.5)
@@ -857,7 +857,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="OptionsMotion" type="Control" parent="." unique_id=1789880918]
+[node name="OptionsContainer" type="Control" parent="." unique_id=811449237 groups=["OptionsMenu"]]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
@@ -868,18 +868,9 @@ offset_right = 1999.9998
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-
-[node name="OptionsContainer" type="Control" parent="OptionsMotion" unique_id=811449237 groups=["OptionsMenu"]]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 script = ExtResource("5_s0oe1")
 
-[node name="BackButton" type="Button" parent="OptionsMotion/OptionsContainer" unique_id=1330685163]
+[node name="BackButton" type="Button" parent="OptionsContainer" unique_id=1330685163]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 1
 anchors_preset = -1
@@ -908,7 +899,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="OptionsMotion/OptionsContainer" unique_id=1810529658]
+[node name="Panel" type="Panel" parent="OptionsContainer" unique_id=1810529658]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05234372
@@ -921,7 +912,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="TabContainer" type="TabContainer" parent="OptionsMotion/OptionsContainer/Panel" unique_id=1717931102]
+[node name="TabContainer" type="TabContainer" parent="OptionsContainer/Panel" unique_id=1717931102]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -935,11 +926,11 @@ grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_trkcg")
 current_tab = 0
 
-[node name="Rebind" type="Control" parent="OptionsMotion/OptionsContainer/Panel/TabContainer" unique_id=651551875]
+[node name="Rebind" type="Control" parent="OptionsContainer/Panel/TabContainer" unique_id=651551875]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="ScrollContainer" type="ScrollContainer" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind" unique_id=96245124]
+[node name="ScrollContainer" type="ScrollContainer" parent="OptionsContainer/Panel/TabContainer/Rebind" unique_id=96245124]
 clip_contents = false
 layout_mode = 1
 anchors_preset = 15
@@ -952,53 +943,53 @@ grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 0
 
-[node name="RebindContainer" type="VBoxContainer" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer" unique_id=1883577219]
+[node name="RebindContainer" type="VBoxContainer" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer" unique_id=1883577219]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_constants/separation = 12
 alignment = 2
 
-[node name="RebindKey" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1700098773 instance=ExtResource("6_trkcg")]
+[node name="RebindKey" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1700098773 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 ActionName = "up"
 
-[node name="RebindKey2" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=2019685753 instance=ExtResource("6_trkcg")]
+[node name="RebindKey2" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=2019685753 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 ActionName = "down"
 
-[node name="RebindKey3" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=2140435966 instance=ExtResource("6_trkcg")]
+[node name="RebindKey3" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=2140435966 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 ActionName = "left"
 
-[node name="RebindKey4" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1468785925 instance=ExtResource("6_trkcg")]
+[node name="RebindKey4" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1468785925 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 ActionName = "right"
 
-[node name="RebindKey5" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1959432720 instance=ExtResource("6_trkcg")]
+[node name="RebindKey5" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1959432720 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 ActionName = "interact"
 
-[node name="RebindKey6" parent="OptionsMotion/OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1163863864 instance=ExtResource("6_trkcg")]
+[node name="RebindKey6" parent="OptionsContainer/Panel/TabContainer/Rebind/ScrollContainer/RebindContainer" unique_id=1163863864 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 ActionName = "drop_weapon"
 
-[node name="Control" type="Control" parent="OptionsMotion/OptionsContainer/Panel/TabContainer" unique_id=1678962265]
+[node name="Control" type="Control" parent="OptionsContainer/Panel/TabContainer" unique_id=1678962265]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
-[node name="Label" type="Label" parent="OptionsMotion/OptionsContainer/Panel" unique_id=1219577441]
+[node name="Label" type="Label" parent="OptionsContainer/Panel" unique_id=1219577441]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.39103323
@@ -1014,7 +1005,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="SaveButton" type="Button" parent="OptionsMotion/OptionsContainer/Panel" unique_id=1709088820]
+[node name="SaveButton" type="Button" parent="OptionsContainer/Panel" unique_id=1709088820]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 1
@@ -1036,7 +1027,7 @@ theme_override_styles/pressed = ExtResource("9_e58y3")
 theme_override_styles/hover = ExtResource("8_fbjtm")
 text = "Save"
 
-[node name="DefaultButton" type="Button" parent="OptionsMotion/OptionsContainer/Panel" unique_id=1162780906]
+[node name="DefaultButton" type="Button" parent="OptionsContainer/Panel" unique_id=1162780906]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(150, 50)
 layout_mode = 1
@@ -1058,27 +1049,19 @@ theme_override_styles/pressed = ExtResource("9_e58y3")
 theme_override_styles/hover = ExtResource("8_fbjtm")
 text = "Default"
 
-[node name="StatsMotion" type="Control" parent="." unique_id=486094606]
+[node name="StatsContainer" type="Control" parent="." unique_id=1550386823]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2000.0
-offset_right = 2000.0017
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="StatsContainer" type="Control" parent="StatsMotion" unique_id=1550386823]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 2000.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("7_nxjfj")
 
-[node name="BackButton" type="Button" parent="StatsMotion/StatsContainer" unique_id=496644077]
+[node name="BackButton" type="Button" parent="StatsContainer" unique_id=496644077]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 1
 anchors_preset = -1
@@ -1107,7 +1090,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="StatsMotion/StatsContainer" unique_id=2099854996]
+[node name="Panel" type="Panel" parent="StatsContainer" unique_id=2099854996]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05234372
@@ -1119,7 +1102,7 @@ grow_horizontal = 2
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="StatsMotion/StatsContainer/Panel" unique_id=229856279]
+[node name="Label" type="Label" parent="StatsContainer/Panel" unique_id=229856279]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.39103323
@@ -1135,7 +1118,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="TotalStatsLabel" type="RichTextLabel" parent="StatsMotion/StatsContainer/Panel" unique_id=765758829]
+[node name="TotalStatsLabel" type="RichTextLabel" parent="StatsContainer/Panel" unique_id=765758829]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1158,28 +1141,20 @@ theme_override_font_sizes/normal_font_size = 40
 fit_content = true
 horizontal_alignment = 1
 
-[node name="ShopMotion" type="Control" parent="." unique_id=1222192045]
+[node name="ShopContainer" type="Control" parent="." unique_id=1991458209]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2000.0
-offset_right = 1999.9978
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ShopContainer" type="Control" parent="ShopMotion" unique_id=1991458209]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 2000.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("8_apowk")
 
-[node name="BackButton" type="Button" parent="ShopMotion/ShopContainer" unique_id=1192280665]
+[node name="BackButton" type="Button" parent="ShopContainer" unique_id=1192280665]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 1
 anchors_preset = -1
@@ -1208,7 +1183,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="ShopMotion/ShopContainer" unique_id=5978258]
+[node name="Panel" type="Panel" parent="ShopContainer" unique_id=5978258]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.05234372
@@ -1223,7 +1198,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="ShopMotion/ShopContainer/Panel" unique_id=1605231151]
+[node name="Label" type="Label" parent="ShopContainer/Panel" unique_id=1605231151]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.39103323
@@ -1239,7 +1214,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="ShopMotion/ShopContainer/Panel" unique_id=1583893267]
+[node name="ScrollContainer" type="ScrollContainer" parent="ShopContainer/Panel" unique_id=1583893267]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -1252,11 +1227,11 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_u4qax")
 horizontal_scroll_mode = 0
 vertical_scroll_mode = 2
 
-[node name="GridContainer" parent="ShopMotion/ShopContainer/Panel/ScrollContainer" unique_id=1099827021 instance=ExtResource("9_egh8s")]
+[node name="GridContainer" parent="ShopContainer/Panel/ScrollContainer" unique_id=1099827021 instance=ExtResource("9_egh8s")]
 unique_name_in_owner = true
 layout_mode = 2
 
-[node name="Panel" type="Panel" parent="ShopMotion/ShopContainer/Panel" unique_id=241790417]
+[node name="Panel" type="Panel" parent="ShopContainer/Panel" unique_id=241790417]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1270,7 +1245,7 @@ offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ItemDisplay" type="Panel" parent="ShopMotion/ShopContainer/Panel" unique_id=965957961]
+[node name="ItemDisplay" type="Panel" parent="ShopContainer/Panel" unique_id=965957961]
 unique_name_in_owner = true
 visible = false
 layout_mode = 1
@@ -1287,7 +1262,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_e58y3")
 
-[node name="ChecksContainer" type="HBoxContainer" parent="ShopMotion/ShopContainer/Panel/ItemDisplay" unique_id=1097410378]
+[node name="ChecksContainer" type="HBoxContainer" parent="ShopContainer/Panel/ItemDisplay" unique_id=1097410378]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -1307,7 +1282,7 @@ theme_override_constants/separation = -5
 alignment = 1
 script = ExtResource("11_egh8s")
 
-[node name="ItemDescriptionLabel" type="RichTextLabel" parent="ShopMotion/ShopContainer/Panel/ItemDisplay" unique_id=273694200]
+[node name="ItemDescriptionLabel" type="RichTextLabel" parent="ShopContainer/Panel/ItemDisplay" unique_id=273694200]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -1334,7 +1309,7 @@ theme_override_font_sizes/mono_font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_b1kog")
 horizontal_alignment = 1
 
-[node name="ItemPanel" type="Panel" parent="ShopMotion/ShopContainer/Panel/ItemDisplay" unique_id=137272171]
+[node name="ItemPanel" type="Panel" parent="ShopContainer/Panel/ItemDisplay" unique_id=137272171]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1352,7 +1327,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 1
 theme_override_styles/panel = ExtResource("9_e58y3")
 
-[node name="TextureRect" type="TextureRect" parent="ShopMotion/ShopContainer/Panel/ItemDisplay/ItemPanel" unique_id=360490523]
+[node name="TextureRect" type="TextureRect" parent="ShopContainer/Panel/ItemDisplay/ItemPanel" unique_id=360490523]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(40, 40)
 layout_mode = 1
@@ -1372,7 +1347,7 @@ pivot_offset_ratio = Vector2(0.5, 0.5)
 expand_mode = 1
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="ShopMotion/ShopContainer/Panel/ItemDisplay/ItemPanel/TextureRect" unique_id=776551303]
+[node name="Label" type="Label" parent="ShopContainer/Panel/ItemDisplay/ItemPanel/TextureRect" unique_id=776551303]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -1391,7 +1366,7 @@ theme_override_fonts/font = ExtResource("2_m7x51")
 theme_override_font_sizes/font_size = 24
 text = "0"
 
-[node name="TextureRect" type="TextureRect" parent="ShopMotion/ShopContainer/Panel/ItemDisplay/ItemPanel/TextureRect/Label" unique_id=666540555]
+[node name="TextureRect" type="TextureRect" parent="ShopContainer/Panel/ItemDisplay/ItemPanel/TextureRect/Label" unique_id=666540555]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -1408,7 +1383,7 @@ scale = Vector2(0.3, 0.3)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_vnuwp")
 
-[node name="ItemName" type="Label" parent="ShopMotion/ShopContainer/Panel/ItemDisplay/ItemPanel" unique_id=872661100]
+[node name="ItemName" type="Label" parent="ShopContainer/Panel/ItemDisplay/ItemPanel" unique_id=872661100]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
@@ -1424,7 +1399,7 @@ text = "Uggrade"
 horizontal_alignment = 1
 vertical_alignment = 2
 
-[node name="UpgradeButton" type="Button" parent="ShopMotion/ShopContainer/Panel/ItemDisplay" unique_id=1104028568]
+[node name="UpgradeButton" type="Button" parent="ShopContainer/Panel/ItemDisplay" unique_id=1104028568]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 1
@@ -1452,7 +1427,7 @@ text = "Upgrade"
 script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 
-[node name="RefundButton" type="Button" parent="ShopMotion/ShopContainer/Panel/ItemDisplay" unique_id=810030628]
+[node name="RefundButton" type="Button" parent="ShopContainer/Panel/ItemDisplay" unique_id=810030628]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(300, 75)
 layout_mode = 1
@@ -1481,7 +1456,7 @@ text = "Refund
 script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 
-[node name="ShopCoins" type="Label" parent="ShopMotion/ShopContainer/Panel" unique_id=1018735532]
+[node name="ShopCoins" type="Label" parent="ShopContainer/Panel" unique_id=1018735532]
 layout_mode = 1
 offset_left = 57.00007
 offset_top = 0.9999981
@@ -1494,7 +1469,7 @@ theme_override_font_sizes/font_size = 24
 text = "000"
 script = ExtResource("14_b1kog")
 
-[node name="TextureRect" type="TextureRect" parent="ShopMotion/ShopContainer/Panel/ShopCoins" unique_id=2144483600]
+[node name="TextureRect" type="TextureRect" parent="ShopContainer/Panel/ShopCoins" unique_id=2144483600]
 layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
@@ -1508,23 +1483,14 @@ scale = Vector2(0.3, 0.3)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 texture = SubResource("AtlasTexture_egh8s")
 
-[node name="GameMotion" type="Control" parent="." unique_id=1079595491]
+[node name="GameContainer" type="Control" parent="." unique_id=394148380]
 modulate = Color(1, 1, 1, 0)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2000.0
-offset_right = 1999.9988
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
-[node name="GameContainer" type="Control" parent="GameMotion" unique_id=394148380]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+offset_right = 2000.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -1532,7 +1498,7 @@ script = ExtResource("6_nxjfj")
 animName = "game"
 metadata/_custom_type_script = "uid://dg5bxmg21hgxp"
 
-[node name="BackButton" type="Button" parent="GameMotion/GameContainer" unique_id=1664015418]
+[node name="BackButton" type="Button" parent="GameContainer" unique_id=1664015418]
 custom_minimum_size = Vector2(400, 75)
 layout_mode = 1
 anchors_preset = -1
@@ -1561,7 +1527,7 @@ script = ExtResource("4_h61rw")
 metadata/_custom_type_script = "uid://c2qtgcffduvb"
 metadata/_edit_use_anchors_ = true
 
-[node name="Panel" type="Panel" parent="GameMotion/GameContainer" unique_id=983955975]
+[node name="Panel" type="Panel" parent="GameContainer" unique_id=983955975]
 clip_contents = true
 layout_mode = 1
 anchors_preset = -1
@@ -1577,7 +1543,7 @@ grow_vertical = 2
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="GameMotion/GameContainer/Panel" unique_id=1058300904]
+[node name="Label" type="Label" parent="GameContainer/Panel" unique_id=1058300904]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.39103323
@@ -1593,7 +1559,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="CarouselMenuContainer" type="Node2D" parent="GameMotion/GameContainer/Panel" unique_id=1138245899 node_paths=PackedStringArray("PositionOffsetNode")]
+[node name="CarouselMenuContainer" type="Node2D" parent="GameContainer/Panel" unique_id=1138245899 node_paths=PackedStringArray("PositionOffsetNode")]
 position = Vector2(576, 312)
 scale = Vector2(0.5, 0.5)
 script = ExtResource("3_egh8s")
@@ -1602,7 +1568,7 @@ FollowButtonFocus = false
 StartFocused = true
 PositionOffsetNode = NodePath("Offset")
 
-[node name="Offset" type="Control" parent="GameMotion/GameContainer/Panel/CarouselMenuContainer" unique_id=1467778380]
+[node name="Offset" type="Control" parent="GameContainer/Panel/CarouselMenuContainer" unique_id=1467778380]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1615,7 +1581,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 4
 mouse_filter = 2
 
-[node name="TextureButton2" type="TextureButton" parent="GameMotion/GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=728905572]
+[node name="TextureButton2" type="TextureButton" parent="GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=728905572]
 z_index = 1
 layout_mode = 1
 anchors_preset = 5
@@ -1630,7 +1596,7 @@ texture_normal = ExtResource("14_ruo1u")
 script = ExtResource("15_ruo1u")
 packedScene = ExtResource("16_gqu1h")
 
-[node name="TextureButton" type="TextureButton" parent="GameMotion/GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=283327516]
+[node name="TextureButton" type="TextureButton" parent="GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=283327516]
 modulate = Color(1, 1, 1, 0.7)
 z_index = -1
 layout_mode = 1
@@ -1650,7 +1616,7 @@ texture_normal = ExtResource("17_s0oe1")
 stretch_mode = 0
 script = ExtResource("15_ruo1u")
 
-[node name="TextureButton3" type="TextureButton" parent="GameMotion/GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=1178493481]
+[node name="TextureButton3" type="TextureButton" parent="GameContainer/Panel/CarouselMenuContainer/Offset" unique_id=1178493481]
 modulate = Color(1, 1, 1, 0.39999998)
 z_index = -2
 layout_mode = 1

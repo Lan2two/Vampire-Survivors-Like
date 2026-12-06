@@ -2,6 +2,8 @@ namespace SurvivorsGame
 {
     using Godot;
     using System;
+    using System.Threading.Tasks;
+
 
     public partial class ShopItem : Control
     {
@@ -12,6 +14,9 @@ namespace SurvivorsGame
         public TextureRect textureRect;
         private Label _priceLabel;
         private Panel _panel;
+        private Color defaultColor = new Color(0x1a1a1a99);
+        private Color hoverColor = new Color(0x00000099);
+        private Color clickColor = new Color(0xa1a1a199);
 
         public override void _Ready()
         {
@@ -41,20 +46,30 @@ namespace SurvivorsGame
             {
                 if (mouseEvent.ButtonIndex == MouseButton.Left && mouseEvent.Pressed)
                 {
-                    //GD.Print("Clicked");
+                    OnClick();
                     ShowDetail?.Invoke(this);
                 }
             }
         }
 
+        private async void OnClick()
+        {
+            _panel.SelfModulate = clickColor;
+            await Task.Delay(50);
+            if (_panel.SelfModulate == clickColor)
+            {
+                _panel.SelfModulate = hoverColor;
+            }
+        }
+
         private void OnMouseEntered()
         {
-            _panel.SelfModulate = Colors.Black;
+            _panel.SelfModulate = hoverColor;
         }
 
         private void OnMouseExited()
         {
-            _panel.SelfModulate = Colors.White;
+            _panel.SelfModulate = defaultColor;
         }
 
     }

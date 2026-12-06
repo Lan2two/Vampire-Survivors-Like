@@ -14,7 +14,7 @@ namespace SurvivorsGame
             _backButton = GetNodeOrNull<Button>("BackButton");
             _menuAnimation = GetNodeOrNull<AnimationPlayer>("%MainMenu");
             _optionAnimations = GetNodeOrNull<AnimationPlayer>("%Menus");
-            _mainMenuContainer = GetNode<CarouselMenuContainer>("%MainMenuContainer");
+            _mainMenuContainer = GetNode<CarouselMenuContainer>("%CarouselMenu");
             _backButton.Pressed += BackButton;
         }
 

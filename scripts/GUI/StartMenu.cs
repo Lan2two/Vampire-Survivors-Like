@@ -15,11 +15,11 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
-            _startButton = GetNodeOrNull<Button>("MainMenuMotion/MainMenuContainer/Offset/StartButton");
-            _optionsButton = GetNodeOrNull<Button>("MainMenuMotion/MainMenuContainer/Offset/OptionsButton");
-            _statsButton = GetNodeOrNull<Button>("MainMenuMotion/MainMenuContainer/Offset/StatsButton");
-            _exitButton = GetNodeOrNull<Button>("MainMenuMotion/MainMenuContainer/Offset/ExitButton");
-            _shopButton = GetNodeOrNull<Button>("MainMenuMotion/MainMenuContainer/Offset/ShopButton");
+            _startButton = GetNodeOrNull<Button>("MainMenuContainer/CarouselMenu/Offset/StartButton");
+            _optionsButton = GetNodeOrNull<Button>("MainMenuContainer/CarouselMenu/Offset/OptionsButton");
+            _statsButton = GetNodeOrNull<Button>("MainMenuContainer/CarouselMenu/Offset/StatsButton");
+            _exitButton = GetNodeOrNull<Button>("MainMenuContainer/CarouselMenu/Offset/ExitButton");
+            _shopButton = GetNodeOrNull<Button>("MainMenuContainer/CarouselMenu/Offset/ShopButton");
             _menuAnimation = GetNodeOrNull<AnimationPlayer>("%MainMenu");
             _optionAnimations = GetNodeOrNull<AnimationPlayer>("%Menus");
 
