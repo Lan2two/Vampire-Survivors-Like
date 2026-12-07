@@ -1,6 +1,6 @@
 # Vampire-Survivors-Like
 
-A top-down survivors-like built in Godot 4.6 with C#(.NET 9). Fight off waves of enemies with automatic firing weapons and less automatic ones. Kill loot and stack upgrades so you can kill even more.<br>
+A top-down survivors-like built in Godot 4.8 with C#(.NET 10). Fight off waves of enemies with automatic firing weapons and less automatic ones. Kill loot and stack upgrades so you can kill even more.<br>
 Some weapons you can pickup and drop others you can't. <br>
 
 <img width="1296" height="818" alt="Screenshot 2026-11-01 154640" src="https://github.com/user-attachments/assets/03e1617f-b495-4226-9554-74518f50fc62" />
@@ -23,15 +23,15 @@ The demo is playable on my itch io page at https://lan2two.itch.io/vampire-survi
 There's also a prebuilt Windows demo in the builds folder or in https://github.com/Lan2two/Vampire-Survivors-Like/releases <br>
 ### Requirements
 Itch io: Idk, have a cpu it's a web game <br>
-Executable: Windows, 64-bit (x86_64). This is the only platform included in the executable demo <br>
+Executable: Windows, 64-bit (x86_64). Linux, 64-bit (x86_64)
 ### To Run
 Unzip the files inside the same folder and run the executable <br>
 Yea that's about it, the project is in compatibility mode so you can run it with a potato (only reason it's not in web is because godot 4 hates me and doesn't have web exports for C#)
 
 # Run The Source
-If you wanna run this from source for some reason, you need Godot 4.6 (.NET/ Mono Build) and the .NET SDK 8.0
+If you wanna run this from source for some reason, you need Godot 4.8 (.NET/ Mono Build) and the .NET SDK 10.0
 - Clone the repo
-- Open folder in Godot 4.6 .NET via Import
+- Open folder in Godot 4.8 .NET via Import
 - Build the C# solution
 - F5 or the start button
 
