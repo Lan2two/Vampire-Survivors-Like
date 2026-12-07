@@ -24,14 +24,23 @@ namespace SurvivorsGame
         }
         public int Count { get; set; }
         private string _resourceFile = "";
+
         [Export]
         public string ResourceFile
         {
             get => string.IsNullOrEmpty(ResourcePath) ? _resourceFile : ResourcePath;
             set => _resourceFile = value;
         }
-        [Export] public bool OneShot { get; set; } = true;
+
+        [Export] public bool OneShot { get; set; } = false;
         [Export] public virtual UpgradeType upgradeType { get; set; }
+
+        public Strategy CreateInstance()
+        {
+            Strategy copy = (Strategy)Duplicate();
+            copy._resourceFile = ResourceFile;
+            return copy;
+        }
 
         protected static float CalculateStatUpgrade(
             float currentValue,

@@ -52,6 +52,7 @@ namespace SurvivorsGame
 
         private void OnUpgrade()
         {
+            currentConfig = (MeleeWeaponBase)Baseconfig.Duplicate();
             if (upgradeManager == null)
             {
                 upgradeManager = this.GetPlayer()?.upgradeManager;

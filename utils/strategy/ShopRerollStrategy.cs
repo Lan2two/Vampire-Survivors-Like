@@ -9,6 +9,7 @@ namespace SurvivorsGame
             upgradeType = UpgradeType.Shop;
             ItemName = "Rerolls";
             ItemDescription = "Adds +1 reroll";
+            OneShot = true;
         }
         public override void ApplyUpgrade(IUpgradable upgradable)
         {

@@ -33,7 +33,9 @@ namespace SurvivorsGame
             {
                 foreach (Strategy leaf in UpgradeManager.FlattenStrategy(strategy))
                 {
-                    UpgradesQueue.Add(leaf);
+                    Strategy instance = (Strategy)leaf.Duplicate();
+                    UpgradesQueue.Add(instance);
+                    UpgradeManager.Instance.RegisterUpgrade(instance);
                 }
                 Upgrades.Add(strategy);
                 UpgradeManager.InvokeUpgrades(strategy);

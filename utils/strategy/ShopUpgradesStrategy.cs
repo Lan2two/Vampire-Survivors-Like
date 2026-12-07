@@ -10,6 +10,7 @@ namespace SurvivorsGame
             ItemName = "More Buttons";
             ItemDescription = "Adds another choice upon upgrading";
             MaxStackSize = 2;
+            OneShot = true;
         }
         public override void ApplyUpgrade(IUpgradable upgradable)
         {

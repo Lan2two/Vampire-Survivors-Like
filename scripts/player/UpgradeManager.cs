@@ -1,33 +1,60 @@
 namespace SurvivorsGame
 {
-    using System.Collections;
     using System.Collections.Generic;
     using Godot;
-    using Godot.Collections;
 
     public partial class UpgradeManager : Node
     {
         private const int CompositeDepth = 10;
         public static UpgradeManager Instance { get; private set; }
         public InventoryManager inventoryManager;
-        private Array<Strategy> ShopStrategies = new();
-        private Array<Strategy> Strategies => [.. inventoryManager.UpgradesQueue, .. ShopStrategies];
 
+        private readonly Dictionary<UpgradeType, List<Strategy>> _strategiesByType = new();
         public override void _Ready()
         {
             Instance = this;
             CallDeferred(MethodName.CallUpgrades);
         }
 
+        public void RegisterUpgrade(Strategy strategy)
+        {
+            if (strategy == null) return;
+
+            foreach (Strategy leaf in FlattenStrategy(strategy))
+            {
+                if (!_strategiesByType.TryGetValue(leaf.upgradeType, out List<Strategy> list))
+                {
+                    list = new List<Strategy>();
+                    _strategiesByType[leaf.upgradeType] = list;
+                }
+                list.Add(leaf);
+            }
+        }
+
+        public void UnregisterUpgrade(Strategy strategy)
+        {
+            if (strategy == null) return;
+
+            foreach (Strategy leaf in FlattenStrategy(strategy))
+            {
+                if (_strategiesByType.TryGetValue(leaf.upgradeType, out List<Strategy> list))
+                {
+                    list.Remove(leaf);
+                }
+            }
+        }
+
         public void ApplyUpgrades(IUpgradable upgradable, UpgradeType targetType)
         {
-            Array<Strategy> currentStrategies = Strategies;
-            foreach (Strategy strategy in currentStrategies)
+            if (!_strategiesByType.TryGetValue(targetType, out List<Strategy> strategies)) return;
+
+            for (int i = strategies.Count - 1; i >= 0; i--)
             {
+                Strategy strategy = strategies[i];
                 if (ApplyStrategy(strategy, upgradable, targetType) && strategy.OneShot)
                 {
-                    ShopStrategies.Remove(strategy);
-                    inventoryManager.UpgradesQueue.Remove(strategy);
+                    strategies.RemoveAt(i);
+                    inventoryManager?.UpgradesQueue?.Remove(strategy);
                 }
             }
         }
@@ -110,20 +137,18 @@ namespace SurvivorsGame
 
             foreach (KeyValuePair<string, int> pair in SaveSystem.Load<UpgradeSaveData>().PurchasedUpgrades)
             {
-                if (pair.Value == 0) continue;
+                if (pair.Value <= 0) continue;
+
+                Strategy strategy = ResourceLoader.Load<Strategy>(pair.Key);
+                if (strategy == null)
+                {
+                    GD.PrintErr($"Failed to load saved upgrade: {pair.Key}");
+                    continue;
+                }
+
                 for (int i = 0; i < pair.Value; i++)
                 {
-                    Strategy strategy = ResourceLoader.Load<Strategy>(pair.Key);
-                    if (strategy == null)
-                    {
-                        GD.PrintErr($"Failed to load saved upgrade: {pair.Key}");
-                        continue;
-                    }
-
-                    foreach (Strategy leaf in FlattenStrategy(strategy))
-                    {
-                        ShopStrategies.Add(leaf);
-                    }
+                    RegisterUpgrade(strategy);
                     loadedStrategies.Add(strategy);
                 }
             }

@@ -315,7 +315,7 @@ position_smoothing_speed = 10.0
 
 [node name="Node2D" parent="Player" unique_id=423383647 instance=ExtResource("4_r7sob")]
 EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86")])
-PatternTime = 20.0
+PatternTime = 60.0
 spawnInterval = 0.8
 MaxEnemies = 500
 

@@ -136,9 +136,9 @@ metadata/_custom_type_script = "uid://b6psgaaljecke"
 
 [sub_resource type="Resource" id="Resource_2jdyx"]
 script = ExtResource("29_mmorv")
-InitialDamage = 2.0
+InitialDamage = 1.0
 TickDamage = 1.0
-accelMultiplier = 0.4
+accelMultiplier = 0.9
 metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
 
 [sub_resource type="Resource" id="Resource_q1xwu"]
