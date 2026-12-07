@@ -7,14 +7,16 @@
 
 [sub_resource type="Resource" id="Resource_1b0wd"]
 script = ExtResource("3_3wqkb")
-UpgradeCooldown = 4.0
+UpgradeCooldown = 2.0
 CalculationMode = 1
+upgradeType = 1
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [sub_resource type="Resource" id="Resource_kra76"]
 script = ExtResource("3_3wqkb")
-UpgradeCooldown = 4.0
+UpgradeCooldown = 2.0
 CalculationMode = 1
+upgradeType = 2
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [resource]
@@ -22,5 +24,5 @@ script = ExtResource("4_4jxeu")
 Children = Array[ExtResource("1_kra76")]([SubResource("Resource_1b0wd"), SubResource("Resource_kra76")])
 MaxStackSize = 4
 ItemName = "Firing Rate"
-ItemDescription = "Ranged weapons fire 4% faster"
+ItemDescription = "Ranged weapons fire 2% faster"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"
