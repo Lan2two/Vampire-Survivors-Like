@@ -34,21 +34,34 @@ namespace SurvivorsGame
 
         public static void InvokeUpgrades(Strategy strategy)
         {
-            if (strategy is IEventUpgrade eventUpgrade)
+            if (strategy == null)
             {
-                eventUpgrade.ApplyUpgrade();
+                return;
             }
+
             if (strategy is CompositeStrategy composite)
             {
-                foreach (Strategy child in composite.Children)
+                HashSet<UpgradeType> invokedTypes = new();
+                foreach (Strategy leaf in FlattenStrategy(composite))
                 {
-                    EventBus.InvokeUpgrades(child);
+                    if (leaf is IEventUpgrade eventUpgrade)
+                    {
+                        eventUpgrade.ApplyUpgrade();
+                    }
+
+                    if (invokedTypes.Add(leaf.upgradeType))
+                    {
+                        EventBus.InvokeUpgrades(leaf);
+                    }
                 }
+                return;
             }
-            else
+
+            if (strategy is IEventUpgrade strategyEventUpgrade)
             {
-                EventBus.InvokeUpgrades(strategy);
+                strategyEventUpgrade.ApplyUpgrade();
             }
+            EventBus.InvokeUpgrades(strategy);
         }
 
         public static IEnumerable<Strategy> FlattenStrategy(Strategy strategy, int depth = 0)
@@ -65,7 +78,7 @@ namespace SurvivorsGame
 
                 foreach (Strategy child in composite.Children)
                 {
-                    foreach (Strategy leaf in composite.Children)
+                    foreach (Strategy leaf in FlattenStrategy(child, depth + 1))
                     {
                         yield return leaf;
                     }
@@ -110,8 +123,8 @@ namespace SurvivorsGame
                     foreach (Strategy leaf in FlattenStrategy(strategy))
                     {
                         ShopStrategies.Add(leaf);
-                        loadedStrategies.Add(leaf);
                     }
+                    loadedStrategies.Add(strategy);
                 }
             }
 
