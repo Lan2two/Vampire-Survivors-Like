@@ -21,8 +21,12 @@ namespace SurvivorsGame
             {
                 if (_packedScene != value)
                 {
+                    bool replacingScene = _packedScene != null;
                     _packedScene = value;
-                    _subsceneData.Clear();
+                    if (replacingScene)
+                    {
+                        _subsceneData.Clear();
+                    }
 
                     // Only notify the inspector if we are running inside the editor toolset
 #if TOOLS

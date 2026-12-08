@@ -14,6 +14,8 @@ namespace SurvivorsGame
         public static event Action AbsorbableUpgrade;
         public static event Action ShopUpgrade;
 
+        private static bool printInvocation = false;
+
         public static void InvokeInflictStatus(StatusEffect status)
         {
             InflictStatusEvent?.Invoke(status);
@@ -32,36 +34,39 @@ namespace SurvivorsGame
             {
                 return;
             }
+            string print = "";
             UpgradeType type = strategy.upgradeType;
             switch (type)
             {
                 case UpgradeType.Player:
                     PlayerUpgrade?.Invoke();
-                    GD.Print("Player upgrades invoked");
+                    print = "Player upgrades invoked";
                     break;
                 case UpgradeType.Melee:
                     MeleeUpgrade?.Invoke();
-                    GD.Print("Melee upgrades invoked");
+                    print = "Melee upgrades invoked";
                     break;
                 case UpgradeType.Gun:
                     GunUpgrade?.Invoke();
-                    GD.Print("Gun upgrades invoked");
+                    print = "Gun upgrades invoked";
                     break;
                 case UpgradeType.Knives:
                     KnivesUpgrade?.Invoke();
-                    GD.Print("Knives upgrades invoked");
+                    print = "Knives upgrades invoked";
                     break;
                 case UpgradeType.Absorbable:
                     AbsorbableUpgrade?.Invoke();
-                    GD.Print("Absorbable upgrades invoked");
+                    print = "Absorbable upgrades invoked";
                     break;
                 case UpgradeType.Shop:
                     ShopUpgrade?.Invoke();
-                    GD.Print("Shop upgrades invoked");
+                    print = "Shop upgrades invoked";
                     break;
                 default:
                     break;
             }
+            if (printInvocation)
+                GD.Print(print);
         }
     }
 }

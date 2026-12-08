@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://5e3ppus31h8n"]
 
 [ext_resource type="Texture2D" uid="uid://bjey0sa5hmtam" path="res://assets/sprites/grass.png" id="1_1mmf2"]
+[ext_resource type="PackedScene" uid="uid://cemr5n7iygx3r" path="res://scenes/campfire.tscn" id="2_3qme6"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bneo8"]
 texture = ExtResource("1_1mmf2")
@@ -452,3 +453,33 @@ z_as_relative = false
 y_sort_enabled = true
 tile_map_data = PackedByteArray("AADR/wMAAAAAAAgAAADT/w0AAAAAAAgAAADa//P/AAAAAAgAAADc/xIAAAAAAAgAAADc/xkAAAAAAAgAAADl//z/AAAAAAgAAADo/+z/AAAAAAgAAADr/wkAAAAAAAgAAADw/wYAAAAAAAgAAADz//z/AAAAAAgAAAD0/xIAAAAAAAgAAAD1//D/AAAAAAgAAAAMAPH/AAAAAAgAAAARAAUAAAAAAAgAAAARABIAAAAAAAgAAAAcABsAAAAAAAgAAAAfAPf/AAAAAAgAAAApAPH/AAAAAAgAAAAtABQAAAAAAAgAAAAwAP7/AAAAAAgAAADG/+z/AAAAAAgAAADH/yEAAAAAAAgAAAD4/yQAAAAAAAgAAAAXACUAAAAAAAgAAABDACQAAAAAAAgAAABBABYAAAAAAAgAAABDAP7/AAAAAAgAAAA8AOn/AAAAAAgAAAAYAOb/AAAAAAgAAAA=")
 tile_set = SubResource("TileSet_mcffj")
+
+[node name="Objects" type="Node2D" parent="." unique_id=1319409428]
+y_sort_enabled = true
+
+[node name="Campfire" parent="Objects" unique_id=1670016202 instance=ExtResource("2_3qme6")]
+position = Vector2(-229, -62)
+
+[node name="Campfire2" parent="Objects" unique_id=1290607049 instance=ExtResource("2_3qme6")]
+position = Vector2(-361, 184)
+
+[node name="Campfire3" parent="Objects" unique_id=1681845571 instance=ExtResource("2_3qme6")]
+position = Vector2(33, 194)
+
+[node name="Campfire4" parent="Objects" unique_id=707854391 instance=ExtResource("2_3qme6")]
+position = Vector2(-717, -7)
+
+[node name="Campfire5" parent="Objects" unique_id=1281373573 instance=ExtResource("2_3qme6")]
+position = Vector2(-901, 849)
+
+[node name="Campfire6" parent="Objects" unique_id=1260298562 instance=ExtResource("2_3qme6")]
+position = Vector2(-1341, -591)
+
+[node name="Campfire7" parent="Objects" unique_id=456144815 instance=ExtResource("2_3qme6")]
+position = Vector2(1699, 833)
+
+[node name="Campfire8" parent="Objects" unique_id=775020118 instance=ExtResource("2_3qme6")]
+position = Vector2(1699, -375)
+
+[node name="Campfire9" parent="Objects" unique_id=2130602181 instance=ExtResource("2_3qme6")]
+position = Vector2(763, -479)

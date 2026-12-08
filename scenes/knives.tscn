@@ -3,7 +3,6 @@
 [ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/items/ProjectileLauncher.cs" id="1_r6erp"]
 [ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="2_cpxnh"]
 [ext_resource type="Resource" uid="uid://chmpvk2u7ljht" path="res://resources/SavedProjectiles/Knives.tres" id="2_r6erp"]
-[ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_t62fl"]
 
 [sub_resource type="Resource" id="Resource_qg6os"]
 script = ExtResource("2_cpxnh")
@@ -20,7 +19,6 @@ monitorable = false
 script = ExtResource("1_r6erp")
 upgradeBinding = SubResource("Resource_qg6os")
 startingConfig = ExtResource("2_r6erp")
-Scene = ExtResource("3_t62fl")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2095139427]
 shape = SubResource("CircleShape2D_eb11s")

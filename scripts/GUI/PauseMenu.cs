@@ -66,7 +66,7 @@ namespace SurvivorsGame
         private void RestartButton()
         {
             if (!IsInsideTree()) return;
-            SceneLoader.Instance.LoadScene("res://scenes/Game.tscn");
+            SceneLoader.Instance.LoadScene("res://scenes/Game.tscn", true);
         }
 
         private void MainMenuButton()

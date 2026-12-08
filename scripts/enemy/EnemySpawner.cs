@@ -23,7 +23,7 @@ namespace SurvivorsGame
         private double _patternTimer;
         private Player _player;
 
-        private float minutesElapsed => Stats.data.Seconds / 60;
+        private float minutesElapsed => Stats.data.Seconds / 60f;
 
 
         private readonly System.Collections.Generic.Dictionary<PackedScene, ObjectPool<Enemy>> _enemyPools = new();

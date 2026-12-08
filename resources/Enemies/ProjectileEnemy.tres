@@ -7,6 +7,6 @@
 script = ExtResource("2_i87m3")
 Health = 5.0
 Speed = 40.0
-Modulate = Color(0.26666668, 0, 1, 1)
+Modulate = Color(0, 1, 0.51666665, 1)
 EnemyScene = ExtResource("1_vm7cu")
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

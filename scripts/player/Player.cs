@@ -17,8 +17,7 @@ namespace SurvivorsGame
 		public Roll rollState;
 		public event Action PlayerDead;
 		private bool DeathGuard = false;
-		private float _baseMaxHealth = 100f;
-		private float _baseMoveSpeed = 100f;
+		public PlayerStatsData baseConfig;
 		public Resource currentConfig { get; set; }
 		public override void _Ready()
 		{
@@ -59,13 +58,10 @@ namespace SurvivorsGame
 				GD.PrintErr("Roll State node not found in Player");
 			}
 
-			_baseMaxHealth = healthComponent.maxHealth;
-			_baseMoveSpeed = velocityComponent.maxSpeed;
-
-			currentConfig = new PlayerStatsData
+			baseConfig = new PlayerStatsData
 			{
-				MaxHealthBase = _baseMaxHealth,
-				MoveSpeedBase = _baseMoveSpeed
+				MaxHealthBase = healthComponent.maxHealth,
+				MoveSpeedBase = velocityComponent.maxSpeed
 			};
 
 			upgradeManager.inventoryManager = inventoryManager;
@@ -87,6 +83,7 @@ namespace SurvivorsGame
 		}
 		private void CalculateStats()
 		{
+			currentConfig = baseConfig.Duplicate();
 			upgradeManager.ApplyUpgrades(this, UpgradeType.Player);
 
 			if (currentConfig is not PlayerStatsData config)
