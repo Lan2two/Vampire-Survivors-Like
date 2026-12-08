@@ -31,13 +31,13 @@ height = 8
 fill = 1
 fill_from = Vector2(0.5017361, 0.4982639)
 
-[node name="HpOrb" type="Area2D" unique_id=478909745 node_paths=PackedStringArray("pathfindComponent", "velocityComponent")]
+[node name="HpOrb" type="Area2D" unique_id=478909745 node_paths=PackedStringArray("PathfindComponent", "VelocityComponent")]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("2_x1kkc")
-pathfindComponent = NodePath("PathfindComponent")
-velocityComponent = NodePath("VelocityComponent")
+PathfindComponent = NodePath("PathfindComponent")
+VelocityComponent = NodePath("VelocityComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599445404]
 position = Vector2(0, -1)
@@ -46,21 +46,17 @@ shape = SubResource("CircleShape2D_hluwh")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2011534936]
 texture = SubResource("GradientTexture2D_x08h0")
 
-[node name="VelocityComponent" type="Node" parent="." unique_id=748618690 node_paths=PackedStringArray("area2D", "collisionShape")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=748618690 node_paths=PackedStringArray("Area2D", "CollisionShape")]
 script = ExtResource("4_homb0")
-area2D = NodePath("..")
-collisionShape = NodePath("../CollisionShape2D")
-maxSpeed = 300.0
-acceleration = 100.0
+Area2D = NodePath("..")
+CollisionShape = NodePath("../CollisionShape2D")
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=828657392]
 texture = SubResource("GradientTexture2D_d33pk")
 texture_scale = 0.5
 
-[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=737352457 node_paths=PackedStringArray("characterBody", "velocityComponent")]
+[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=737352457 node_paths=PackedStringArray("CharacterBody", "VelocityComponent")]
 script = ExtResource("5_gcww1")
-characterBody = NodePath("..")
-velocityComponent = NodePath("../VelocityComponent")
-pathUpdateInterval = 0.1
-useNavigation = false
+CharacterBody = NodePath("..")
+VelocityComponent = NodePath("../VelocityComponent")
 metadata/_custom_type_script = "uid://bbw06doqvj4pd"

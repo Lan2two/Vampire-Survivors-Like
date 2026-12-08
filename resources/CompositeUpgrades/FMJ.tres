@@ -10,7 +10,6 @@
 [sub_resource type="Resource" id="Resource_6l55s"]
 script = ExtResource("3_i1t4p")
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 
 [sub_resource type="Resource" id="Resource_0vg32"]

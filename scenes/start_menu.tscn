@@ -16,7 +16,8 @@
 [ext_resource type="Script" uid="uid://8nbpk2j2cweq" path="res://scripts/GUI/ShopCoins.cs" id="14_b1kog"]
 [ext_resource type="Script" uid="uid://drrk8i6fpeqj3" path="res://scripts/GUI/GameContainer.cs" id="15_fbjtm"]
 [ext_resource type="PackedScene" uid="uid://b3ayuhkgvvine" path="res://scenes/mapButton.tscn" id="16_trkcg"]
-[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="17_s0oe1"]
+[ext_resource type="Texture2D" uid="uid://ditxhq4h5mu2" path="res://assets/MapSelect/Forest.png" id="17_fbjtm"]
+[ext_resource type="PackedScene" uid="uid://cddh2vixop3f6" path="res://scenes/Game.tscn" id="17_trkcg"]
 
 [sub_resource type="Animation" id="Animation_h61rw"]
 length = 0.001
@@ -1823,6 +1824,8 @@ offset_left = 0.0
 offset_top = -360.0
 offset_right = 1280.0
 offset_bottom = 360.0
+texture_normal = ExtResource("17_fbjtm")
+PackedScene = ExtResource("17_trkcg")
 
 [node name="TextureButton3" parent="GameContainer/Panel/MapMask/MapSelectCarousel/Offset" unique_id=1920870916 instance=ExtResource("16_trkcg")]
 modulate = Color(1, 1, 1, 0.7)
@@ -1835,9 +1838,6 @@ offset_bottom = 360.0
 scale = Vector2(0.8, 0.8)
 focus_mode = 0
 mouse_filter = 2
-texture_normal = ExtResource("17_s0oe1")
-stretch_mode = 0
-packedScene = null
 
 [node name="TextureButton4" parent="GameContainer/Panel/MapMask/MapSelectCarousel/Offset" unique_id=1383575337 instance=ExtResource("16_trkcg")]
 modulate = Color(1, 1, 1, 0.39999998)
@@ -1850,9 +1850,6 @@ offset_bottom = 360.0
 scale = Vector2(0.6, 0.6)
 focus_mode = 0
 mouse_filter = 2
-texture_normal = ExtResource("17_s0oe1")
-stretch_mode = 0
-packedScene = null
 
 [node name="LeftButton" type="Button" parent="GameContainer/Panel" unique_id=219100465]
 unique_name_in_owner = true

@@ -58,11 +58,8 @@ namespace SurvivorsGame
 				GD.PrintErr("Roll State node not found in Player");
 			}
 
-			BaseConfig = new PlayerStatsData
-			{
-				MaxHealthBase = HealthComponent.MaxHealth,
-				MoveSpeedBase = VelocityComponent.MaxSpeed
-			};
+			HealthComponent.MaxHealth = BaseConfig.MaxHealthBase;
+			VelocityComponent.MaxSpeed = BaseConfig.MoveSpeedBase;
 
 			UpgradeManager.InventoryManager = InventoryManager;
 

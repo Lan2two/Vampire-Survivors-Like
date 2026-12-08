@@ -24,16 +24,19 @@ metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 [sub_resource type="Resource" id="Resource_f6cyg"]
 script = ExtResource("6_gqqfq")
 BurstAmount = 20
+upgradeType = null
 metadata/_custom_type_script = "uid://bbhbxariivqbp"
 
 [sub_resource type="Resource" id="Resource_ajpna"]
 script = ExtResource("7_upnqo")
 AddSpread = 0.3
+upgradeType = null
 
 [sub_resource type="Resource" id="Resource_fs073"]
 script = ExtResource("8_4wp4q")
 BurstTime = 30.0
 CalculationMode = 1
+upgradeType = null
 metadata/_custom_type_script = "uid://dvgounn1leqxm"
 
 [resource]

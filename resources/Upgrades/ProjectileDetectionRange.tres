@@ -7,12 +7,10 @@
 
 [sub_resource type="Resource" id="Resource_eo1la"]
 script = ExtResource("3_ch6ql")
-upgradeType = 1
 metadata/_custom_type_script = "uid://dso6a0mvhtl3o"
 
 [sub_resource type="Resource" id="Resource_toxd1"]
 script = ExtResource("3_ch6ql")
-upgradeType = 2
 metadata/_custom_type_script = "uid://dso6a0mvhtl3o"
 
 [resource]

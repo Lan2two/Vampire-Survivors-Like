@@ -5,7 +5,7 @@
 [ext_resource type="Resource" uid="uid://cxm37v3p0vjcf" path="res://resources/SavedProjectiles/Gun.tres" id="3_qd4js"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="4_bmp1f"]
 
-[sub_resource type="Resource" id="Resource_qd4js"]
+[sub_resource type="Resource" id="Resource_i4ail"]
 script = ExtResource("2_gp1hk")
 Type = 1
 metadata/_custom_type_script = "uid://dleiur78lum64"
@@ -18,8 +18,8 @@ collision_layer = 0
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_x77fm")
-upgradeBinding = SubResource("Resource_qd4js")
-startingConfig = ExtResource("3_qd4js")
+UpgradeBinding = SubResource("Resource_i4ail")
+StartingConfig = ExtResource("3_qd4js")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2095139427]
 shape = SubResource("CircleShape2D_eb11s")

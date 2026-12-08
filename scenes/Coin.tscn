@@ -12,13 +12,13 @@ radius = 5.0
 atlas = ExtResource("3_2du1a")
 region = Rect2(3, 3, 10, 10)
 
-[node name="Coin" type="Area2D" unique_id=147127137 node_paths=PackedStringArray("pathfindComponent", "velocityComponent")]
+[node name="Coin" type="Area2D" unique_id=147127137 node_paths=PackedStringArray("PathfindComponent", "VelocityComponent")]
 y_sort_enabled = true
 collision_layer = 0
 collision_mask = 4
 script = ExtResource("2_r2og0")
-pathfindComponent = NodePath("PathfindComponent")
-velocityComponent = NodePath("VelocityComponent")
+PathfindComponent = NodePath("PathfindComponent")
+VelocityComponent = NodePath("VelocityComponent")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=599445404]
 shape = SubResource("CircleShape2D_hluwh")
@@ -27,18 +27,13 @@ shape = SubResource("CircleShape2D_hluwh")
 scale = Vector2(0.8, 0.8)
 texture = SubResource("AtlasTexture_r2og0")
 
-[node name="VelocityComponent" type="Node" parent="." unique_id=1376273113 node_paths=PackedStringArray("area2D", "collisionShape")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=1376273113 node_paths=PackedStringArray("Area2D", "CollisionShape")]
 script = ExtResource("4_7om06")
-area2D = NodePath("..")
-collisionShape = NodePath("../CollisionShape2D")
-maxSpeed = 300.0
-acceleration = 100.0
+Area2D = NodePath("..")
+CollisionShape = NodePath("../CollisionShape2D")
 
-[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=799893242 node_paths=PackedStringArray("characterBody", "velocityComponent")]
+[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=799893242 node_paths=PackedStringArray("CharacterBody", "VelocityComponent")]
 script = ExtResource("5_e4cfa")
-characterBody = NodePath("..")
-velocityComponent = NodePath("../VelocityComponent")
-threshold = 0.0
-pathUpdateInterval = 0.1
-useNavigation = false
+CharacterBody = NodePath("..")
+VelocityComponent = NodePath("../VelocityComponent")
 metadata/_custom_type_script = "uid://bbw06doqvj4pd"

@@ -30,14 +30,11 @@
 [ext_resource type="Resource" uid="uid://be0heed8e2y54" path="res://resources/CompositeUpgrades/BouncyRounds.tres" id="24_ahuxd"]
 [ext_resource type="Resource" uid="uid://druojo5qxunbl" path="res://resources/CompositeUpgrades/SniperRounds.tres" id="25_mmorv"]
 [ext_resource type="Resource" uid="uid://b6uud03qfm4ro" path="res://resources/CompositeUpgrades/MachineGun.tres" id="26_7tmnl"]
-[ext_resource type="Script" uid="uid://wx2mmotn2vcr" path="res://resources/Statuses/Moratorium.cs" id="26_h5tib"]
 [ext_resource type="Script" uid="uid://4rlryks4rd2l" path="res://utils/strategy/InflictStatusStrategy.cs" id="26_qxvih"]
 [ext_resource type="Script" uid="uid://pnm0lgg85gka" path="res://utils/strategy/ShopUpgradesStrategy.cs" id="26_yy1yx"]
 [ext_resource type="Resource" uid="uid://d0r0j8cmvk6rq" path="res://resources/CompositeUpgrades/FMJ.tres" id="27_du5ok"]
 [ext_resource type="Script" uid="uid://dd4asm4opckmw" path="res://utils/strategy/SlashStrategy.cs" id="27_h5tib"]
-[ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Freeze.cs" id="28_ahuxd"]
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="29_fuvlu"]
-[ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="29_mmorv"]
 [ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="33_7tmnl"]
 [ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="35_mmorv"]
 [ext_resource type="Script" uid="uid://cmfbr08yiy67l" path="res://scripts/GUI/EnemyCounter.cs" id="38_qxvih"]
@@ -82,13 +79,8 @@ metadata/_custom_type_script = "uid://bvmqx1qgbu7qg"
 script = ExtResource("20_n7bdd")
 metadata/_custom_type_script = "uid://c511gf8c34x2u"
 
-[sub_resource type="Resource" id="Resource_7p3oe"]
-script = ExtResource("26_h5tib")
-metadata/_custom_type_script = "uid://wx2mmotn2vcr"
-
 [sub_resource type="Resource" id="Resource_du5ok"]
 script = ExtResource("26_qxvih")
-status = SubResource("Resource_7p3oe")
 ItemName = "Moratorium"
 ItemDescription = "Applies Moratorium to all enemies on screen"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
@@ -97,54 +89,25 @@ metadata/_custom_type_script = "uid://4rlryks4rd2l"
 script = ExtResource("26_yy1yx")
 metadata/_custom_type_script = "uid://pnm0lgg85gka"
 
-[sub_resource type="Resource" id="Resource_on3ir"]
-script = ExtResource("28_ahuxd")
-metadata/_custom_type_script = "uid://dt3is5b3yowgv"
-
 [sub_resource type="Resource" id="Resource_d5rnw"]
 script = ExtResource("26_qxvih")
-status = SubResource("Resource_on3ir")
 ItemName = "Freeze"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
 
-[sub_resource type="Resource" id="Resource_3eva0"]
-script = ExtResource("29_mmorv")
-metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
-
 [sub_resource type="Resource" id="Resource_4q0sy"]
 script = ExtResource("26_qxvih")
-status = SubResource("Resource_3eva0")
 ItemName = "Lightning"
 ItemDescription = "Applies the shocked status to all enemies on screen"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
 
-[sub_resource type="Resource" id="Resource_k52m1"]
-script = ExtResource("28_ahuxd")
-damage = 0.0
-speedMultiplier = 0.8
-accelMultiplier = 0.3
-Duration = 2.0
-metadata/_custom_type_script = "uid://dt3is5b3yowgv"
-
 [sub_resource type="Resource" id="Resource_qhe36"]
 script = ExtResource("33_7tmnl")
-effect = SubResource("Resource_k52m1")
-upgradeType = 1
 ItemName = "Freezing Shot"
 ItemDescription = "Adds a freeze effect to the gun"
 metadata/_custom_type_script = "uid://b6psgaaljecke"
 
-[sub_resource type="Resource" id="Resource_2jdyx"]
-script = ExtResource("29_mmorv")
-InitialDamage = 1.0
-TickDamage = 1.0
-accelMultiplier = 0.9
-metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
-
 [sub_resource type="Resource" id="Resource_q1xwu"]
 script = ExtResource("33_7tmnl")
-effect = SubResource("Resource_2jdyx")
-upgradeType = 1
 ItemName = "Lightning Shot"
 ItemDescription = "Adds a shock effect to the gun"
 metadata/_custom_type_script = "uid://b6psgaaljecke"
@@ -152,19 +115,16 @@ metadata/_custom_type_script = "uid://b6psgaaljecke"
 [sub_resource type="Resource" id="Resource_3ugbd"]
 script = ExtResource("35_mmorv")
 UpgradeCritRate = 100.0
-upgradeType = 1
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_ah8js"]
 script = ExtResource("35_mmorv")
 UpgradeCritRate = 100.0
-upgradeType = 2
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_tbqba"]
 script = ExtResource("15_7mxsn")
 UpgradeCritRate = 100.0
-upgradeType = 3
 metadata/_custom_type_script = "uid://c1jxa2l0e5qpd"
 
 [sub_resource type="Resource" id="Resource_4xlrl"]
@@ -304,7 +264,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = ExtResource("7_fuvlu")
 script = ExtResource("4_pn61u")
-_textureRect = ExtResource("5_fuvlu")
+TextureRect = ExtResource("5_fuvlu")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="GameOverNode/UpgradesDisplay" unique_id=277693478]
@@ -448,7 +408,7 @@ horizontal_alignment = 2
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="UpgradeMenu" type="Control" parent="." unique_id=2142592123 node_paths=PackedStringArray("xpBar")]
+[node name="UpgradeMenu" type="Control" parent="." unique_id=2142592123 node_paths=PackedStringArray("XpBar")]
 process_mode = 3
 visible = false
 layout_mode = 3
@@ -468,8 +428,8 @@ CommonWeight = 75.0
 RareWeight = 15.0
 EpicWeight = 5.0
 LegendaryWeight = 0.5
-xpBar = NodePath("../XpBar")
-button = ExtResource("29_fuvlu")
+XpBar = NodePath("../XpBar")
+Button = ExtResource("29_fuvlu")
 metadata/_edit_use_anchors_ = true
 
 [node name="UpgradeButtonContainer" type="HBoxContainer" parent="UpgradeMenu" unique_id=991177710]

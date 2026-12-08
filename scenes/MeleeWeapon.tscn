@@ -81,9 +81,9 @@ _data = {
 &"swing": SubResource("Animation_t7crx")
 }
 
-[node name="MeleeWeapon" type="Node2D" unique_id=100259256 node_paths=PackedStringArray("attackComponent")]
+[node name="MeleeWeapon" type="Node2D" unique_id=100259256 node_paths=PackedStringArray("AttackComponent")]
 script = ExtResource("1_io1w2")
-attackComponent = NodePath("Sprite2D/AttackComponent")
+AttackComponent = NodePath("Sprite2D/AttackComponent")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=434499713]
 position = Vector2(8, -12)

@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://66vb8epimhbl"]
 
 [ext_resource type="Script" uid="uid://btg2p7gbok3fj" path="res://scripts/enemy/Enemy.cs" id="2_lpsxh"]
+[ext_resource type="Script" uid="uid://g80o8hshrv1n" path="res://scripts/states/StateMachine.cs" id="3_kb078"]
 [ext_resource type="Texture2D" uid="uid://bpqkhhblg5qo2" path="res://assets/sprites/slime_purple.png" id="3_vdsgl"]
-[ext_resource type="PackedScene" uid="uid://bub4440b8c76f" path="res://scenes/state_machine.tscn" id="4_86qai"]
 [ext_resource type="Script" uid="uid://b0pj8g5yl7jlm" path="res://scripts/enemy/EnemyChase.cs" id="5_vbd42"]
 [ext_resource type="Script" uid="uid://dueqcebmrlxsg" path="res://scripts/enemy/EnemyDeath.cs" id="6_7ckaq"]
 [ext_resource type="Script" uid="uid://b2lcgoxd6ttm2" path="res://scripts/components/HealthComponent.cs" id="7_axngi"]
@@ -19,8 +19,6 @@
 [ext_resource type="PackedScene" uid="uid://w4av11tswr7n" path="res://scenes/Coin.tscn" id="18_yfhle"]
 [ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="19_ipwmv"]
 [ext_resource type="PackedScene" uid="uid://cwdcoscao12ve" path="res://scenes/gun.tscn" id="20_lpsxh"]
-[ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="21_86qai"]
-[ext_resource type="Resource" uid="uid://dq835kitpxak" path="res://resources/SavedProjectiles/EnemyProjectiles.tres" id="21_vdsgl"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qclf"]
 radius = 4.0
@@ -68,7 +66,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_50oie")
 }],
-"loop": true,
+"loop": 1,
 "name": &"chase",
 "speed": 5.0
 }, {
@@ -82,18 +80,13 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_31gnc")
 }],
-"loop": false,
+"loop": 0,
 "name": &"die",
 "speed": 5.0
 }]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1ycm"]
 radius = 5.0
-
-[sub_resource type="Resource" id="Resource_vbd42"]
-script = ExtResource("21_86qai")
-Type = 7
-metadata/_custom_type_script = "uid://dleiur78lum64"
 
 [node name="Enemy" type="Area2D" unique_id=1258204707 groups=["enemies"]]
 collision_layer = 2
@@ -108,56 +101,52 @@ position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_nenq2")
 animation = &"die"
 
-[node name="StateMachine" parent="." unique_id=1879212461 node_paths=PackedStringArray("startingState") instance=ExtResource("4_86qai")]
-startingState = NodePath("Chase")
+[node name="StateMachine" type="Node" parent="." unique_id=1689479484]
+script = ExtResource("3_kb078")
+metadata/_custom_type_script = "uid://g80o8hshrv1n"
 
-[node name="Chase" type="Node" parent="StateMachine" unique_id=202117626 node_paths=PackedStringArray("enemy", "pathfindComponent")]
+[node name="Chase" type="Node" parent="StateMachine" unique_id=202117626 node_paths=PackedStringArray("Sprite", "PathfindComponent")]
 script = ExtResource("5_vbd42")
-enemy = NodePath("../..")
-pathfindComponent = NodePath("../../PathfindComponent")
+Sprite = NodePath("../../AnimatedSprite2D")
+PathfindComponent = NodePath("../../PathfindComponent")
 metadata/_custom_type_script = "uid://77fm1np7g5nw"
 
-[node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("characterBody", "_hurtbox", "healthComponent", "velocityComponent", "attackComponent", "Sprite")]
+[node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("CharacterBody", "Hurtbox", "HealthComponent", "VelocityComponent", "AttackComponent", "Sprite")]
 script = ExtResource("6_7ckaq")
-characterBody = NodePath("../..")
-_hurtbox = NodePath("../../HurtboxComponent")
-healthComponent = NodePath("../../HealthComponent")
-velocityComponent = NodePath("../../VelocityComponent")
-attackComponent = NodePath("../../AttackComponent")
+CharacterBody = NodePath("../..")
+Hurtbox = NodePath("../../HurtboxComponent")
+HealthComponent = NodePath("../../HealthComponent")
+VelocityComponent = NodePath("../../VelocityComponent")
+AttackComponent = NodePath("../../AttackComponent")
 Sprite = NodePath("../../AnimatedSprite2D")
 metadata/_custom_type_script = "uid://1pglkcxd7gg8"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1925952333]
 script = ExtResource("7_axngi")
-maxHealth = 15.0
 metadata/_custom_type_script = "uid://b2lcgoxd6ttm2"
 
-[node name="HurtboxComponent" type="Node" parent="." unique_id=1889366609 node_paths=PackedStringArray("statusManager", "healthComponent")]
+[node name="HurtboxComponent" type="Node" parent="." unique_id=1889366609 node_paths=PackedStringArray("StatusManager", "HealthComponent")]
 script = ExtResource("8_k47as")
-statusManager = NodePath("../StatusManager")
-healthComponent = NodePath("../HealthComponent")
+StatusManager = NodePath("../StatusManager")
+HealthComponent = NodePath("../HealthComponent")
 
-[node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("area2D", "collisionShape", "animatedSprite2D")]
+[node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("Area2D", "CollisionShape", "AnimatedSprite2D")]
 script = ExtResource("9_1m0h4")
-area2D = NodePath("..")
-collisionShape = NodePath("../CollisionShape2D")
-animatedSprite2D = NodePath("../AnimatedSprite2D")
-maxSpeed = 25.0
-acceleration = 5.0
+Area2D = NodePath("..")
+CollisionShape = NodePath("../CollisionShape2D")
+AnimatedSprite2D = NodePath("../AnimatedSprite2D")
 SpeedVariation = true
 
-[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=1314197410 node_paths=PackedStringArray("characterBody", "velocityComponent")]
+[node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=1314197410 node_paths=PackedStringArray("CharacterBody", "VelocityComponent")]
 script = ExtResource("10_2wha1")
-characterBody = NodePath("..")
-velocityComponent = NodePath("../VelocityComponent")
-threshold = 125.0
-useNavigation = false
+CharacterBody = NodePath("..")
+VelocityComponent = NodePath("../VelocityComponent")
 metadata/_custom_type_script = "uid://bbw06doqvj4pd"
 
-[node name="HitFlashComponent" type="Node" parent="." unique_id=452125329 node_paths=PackedStringArray("Sprite", "healthComponent")]
+[node name="HitFlashComponent" type="Node" parent="." unique_id=452125329 node_paths=PackedStringArray("Sprite", "HealthComponent")]
 script = ExtResource("11_ldorm")
 Sprite = NodePath("../AnimatedSprite2D")
-healthComponent = NodePath("../HealthComponent")
+HealthComponent = NodePath("../HealthComponent")
 
 [node name="AttackComponent" type="Area2D" parent="." unique_id=1858224252]
 collision_layer = 0
@@ -170,30 +159,28 @@ metadata/_custom_type_script = "uid://be1ra4a5fewk7"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackComponent" unique_id=1330584947]
 shape = SubResource("CircleShape2D_s1ycm")
 
-[node name="KnockbackComponent" type="Node" parent="." unique_id=247361539 node_paths=PackedStringArray("healthComponent", "velocityComponent", "characterBody")]
+[node name="KnockbackComponent" type="Node" parent="." unique_id=247361539 node_paths=PackedStringArray("HealthComponent", "VelocityComponent", "CharacterBody")]
 script = ExtResource("13_t66q8")
-healthComponent = NodePath("../HealthComponent")
-velocityComponent = NodePath("../VelocityComponent")
-characterBody = NodePath("..")
+HealthComponent = NodePath("../HealthComponent")
+VelocityComponent = NodePath("../VelocityComponent")
+CharacterBody = NodePath("..")
 
-[node name="FctComponent" type="Node2D" parent="." unique_id=401156257 node_paths=PackedStringArray("healthComponent")]
+[node name="FctComponent" type="Node2D" parent="." unique_id=401156257 node_paths=PackedStringArray("HealthComponent")]
 script = ExtResource("14_neoi1")
-healthComponent = NodePath("../HealthComponent")
+HealthComponent = NodePath("../HealthComponent")
 metadata/_custom_type_script = "uid://cdw8gc8lrtxck"
 
-[node name="LootComponent" type="Node" parent="." unique_id=1869586982 node_paths=PackedStringArray("enemy", "deathState")]
+[node name="LootComponent" type="Node" parent="." unique_id=1869586982 node_paths=PackedStringArray("Enemy", "DeathState")]
 script = ExtResource("15_ml6gr")
-enemy = NodePath("..")
-deathState = NodePath("../StateMachine/Death")
+Enemy = NodePath("..")
+DeathState = NodePath("../StateMachine/Death")
 XpOrbScene = ExtResource("16_g04ip")
 HpOrbScene = ExtResource("17_p4gxn")
 CoinScene = ExtResource("18_yfhle")
 
-[node name="StatusManager" type="Node" parent="." unique_id=1692577602 node_paths=PackedStringArray("_root")]
+[node name="StatusManager" type="Node" parent="." unique_id=1692577602 node_paths=PackedStringArray("Root")]
 script = ExtResource("19_ipwmv")
-_root = NodePath("..")
+Root = NodePath("..")
 metadata/_custom_type_script = "uid://drfg2ice1evhj"
 
 [node name="Gun" parent="." unique_id=1673118753 instance=ExtResource("20_lpsxh")]
-upgradeBinding = SubResource("Resource_vbd42")
-startingConfig = ExtResource("21_vdsgl")

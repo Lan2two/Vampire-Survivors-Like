@@ -9,14 +9,12 @@
 script = ExtResource("3_3wqkb")
 UpgradeCooldown = 2.0
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [sub_resource type="Resource" id="Resource_kra76"]
 script = ExtResource("3_3wqkb")
 UpgradeCooldown = 2.0
 CalculationMode = 1
-upgradeType = 2
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [resource]

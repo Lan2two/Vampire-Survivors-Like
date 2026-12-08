@@ -37,17 +37,17 @@ namespace SurvivorsGame
         {
             if (Sprite == null)
             {
-                GD.PrintErr("Sprite not assigned in DeathComponent.");
+                GD.PrintErr("Sprite not assigned in Death State.");
                 return;
             }
             if (HealthComponent == null)
             {
-                GD.PrintErr("HealthComponent not assigned in DeathComponent.");
+                GD.PrintErr("HealthComponent not assigned in Death State.");
                 return;
             }
             if (Hurtbox == null)
             {
-                GD.PrintErr("Hurtbox not assigned in DeathComponent.");
+                GD.PrintErr("Hurtbox not assigned in Death State.");
                 return;
             }
 

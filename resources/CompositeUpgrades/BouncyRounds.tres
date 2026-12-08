@@ -8,10 +8,12 @@
 
 [sub_resource type="Resource" id="Resource_n7bdd"]
 script = ExtResource("3_ojss3")
+upgradeType = null
 metadata/_custom_type_script = "uid://dqow2p6kmk3sg"
 
 [sub_resource type="Resource" id="Resource_yy1yx"]
 script = ExtResource("4_ao04r")
+upgradeType = null
 metadata/_custom_type_script = "uid://cbifaria4lqs3"
 
 [resource]

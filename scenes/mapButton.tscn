@@ -1,8 +1,7 @@
 [gd_scene format=3 uid="uid://b3ayuhkgvvine"]
 
-[ext_resource type="Texture2D" uid="uid://ditxhq4h5mu2" path="res://assets/MapSelect/Forest.png" id="1_h4ykv"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_6403v"]
 [ext_resource type="Script" uid="uid://ets1jscwem1x" path="res://scripts/GUI/MapButton.cs" id="2_8xugo"]
-[ext_resource type="PackedScene" uid="uid://cddh2vixop3f6" path="res://scenes/Game.tscn" id="3_836hg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h4ykv"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -18,9 +17,9 @@ offset_left = 4.0
 offset_top = 4.0
 offset_right = 1284.0
 offset_bottom = 724.0
-texture_normal = ExtResource("1_h4ykv")
+texture_normal = ExtResource("1_6403v")
+stretch_mode = 0
 script = ExtResource("2_8xugo")
-packedScene = ExtResource("3_836hg")
 
 [node name="Panel" type="Panel" parent="." unique_id=1626497361]
 visible = false

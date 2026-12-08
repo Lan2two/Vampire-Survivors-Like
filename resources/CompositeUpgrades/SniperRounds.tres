@@ -12,34 +12,29 @@
 [sub_resource type="Resource" id="Resource_uvt5a"]
 script = ExtResource("3_51p4r")
 UpgradeCritDamage = 20.0
-upgradeType = 1
 metadata/_custom_type_script = "uid://bsi06qlqgp2au"
 
 [sub_resource type="Resource" id="Resource_d2ptd"]
 script = ExtResource("4_uvt5a")
 UpgradeDamage = 80.0
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 
 [sub_resource type="Resource" id="Resource_seulx"]
 script = ExtResource("5_d2ptd")
 UpgradeCooldown = -100.0
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [sub_resource type="Resource" id="Resource_c3ste"]
 script = ExtResource("6_seulx")
 UpgradePierce = 3
-upgradeType = 1
 metadata/_custom_type_script = "uid://cbifaria4lqs3"
 
 [sub_resource type="Resource" id="Resource_c65qr"]
 script = ExtResource("7_c3ste")
 UpgradeSpeed = 15.0
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://dw7ks12r5a3ff"
 
 [resource]

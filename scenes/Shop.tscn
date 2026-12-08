@@ -17,16 +17,16 @@ columns = 6
 
 [node name="ShopItem" parent="." unique_id=233906624 instance=ExtResource("1_p1p52")]
 layout_mode = 2
-strategy = ExtResource("2_t4md6")
+Strategy = ExtResource("2_t4md6")
 
 [node name="ShopItem2" parent="." unique_id=1350517065 instance=ExtResource("1_p1p52")]
 layout_mode = 2
-strategy = ExtResource("3_s53t2")
+Strategy = ExtResource("3_s53t2")
 
 [node name="ShopItem3" parent="." unique_id=1593920407 instance=ExtResource("1_p1p52")]
 layout_mode = 2
-strategy = ExtResource("4_yltc6")
+Strategy = ExtResource("4_yltc6")
 
 [node name="ShopItem4" parent="." unique_id=1102825313 instance=ExtResource("1_p1p52")]
 layout_mode = 2
-strategy = ExtResource("5_yltc6")
+Strategy = ExtResource("5_yltc6")

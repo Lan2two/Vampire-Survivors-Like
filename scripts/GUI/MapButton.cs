@@ -20,6 +20,7 @@ namespace SurvivorsGame
 
         private void OnPressed()
         {
+            if (PackedScene == null) return;
             _optionAnimations.PlayBackwards("game");
             SceneLoader.Instance.LoadScene(PackedScene.ResourcePath, true);
         }

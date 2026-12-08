@@ -4,15 +4,25 @@ namespace SurvivorsGame
 
     public partial class EnemyChase : States
     {
-        [Export] Enemy Enemy { get; set; }
+        [Export] AnimatedSprite2D Sprite { get; set; }
         [Export] PathfindComponent PathfindComponent { get; set; }
 
         public override void Enter()
         {
-            Enemy.AnimatedSprite.Play("chase");
+            if (PathfindComponent == null)
+            {
+                GD.PrintErr("PathfindComponent not found");
+            }
+            if (Sprite == null)
+            {
+                GD.PrintErr("AnimatedSprite not found");
+                return;
+            }
+            Sprite.Play("chase");
         }
         public override void PhysicsUpdate(double delta)
         {
+            if (PathfindComponent == null) return;
             PathfindComponent?.PathfindToPlayer();
         }
 

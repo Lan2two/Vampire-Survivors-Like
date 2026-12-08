@@ -4,6 +4,7 @@ namespace SurvivorsGame
     using System;
     using System.Collections.Generic;
 
+    [GlobalClass]
     public partial class StateMachine : Node
     {
         Dictionary<string, States> _states = new(StringComparer.OrdinalIgnoreCase);
