@@ -7,7 +7,7 @@ namespace SurvivorsGame
     {
         public event Action<CustomButton> CustomButtonPressed;
         public event Action<CustomButton> CustomButtonHovered;
-        private Tween tween;
+        private Tween _tween;
 
         public override void _Ready()
         {
@@ -37,25 +37,25 @@ namespace SurvivorsGame
 
         public void AnimateButtonScale(Vector2 targetScale, double duration = 0.085f)
         {
-            if (tween != null)
+            if (_tween != null)
             {
-                tween.Kill();
-                tween = null;
+                _tween.Kill();
+                _tween = null;
             }
-            tween = CreateTween();
+            _tween = CreateTween();
             Vector2 initialScale = Scale;
-            tween.TweenMethod(
+            _tween.TweenMethod(
                 Callable.From<Vector2>((currentScale) => Scale = currentScale),
                 initialScale,
                 targetScale,
                 duration
             ).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-            tween.Finished += () =>
+            _tween.Finished += () =>
             {
-                if (tween != null)
+                if (_tween != null)
                 {
-                    tween.Dispose();
-                    tween = null;
+                    _tween.Dispose();
+                    _tween = null;
                 }
             };
         }

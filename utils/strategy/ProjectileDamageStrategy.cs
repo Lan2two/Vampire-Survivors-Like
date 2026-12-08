@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileDamageStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Better bullets";
             ItemDescription = "Bullet deals more damage";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData damageable)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

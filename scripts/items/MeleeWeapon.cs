@@ -7,35 +7,35 @@ namespace SurvivorsGame
     {
         [Export] private bool SwingVariant { get; set; }
         public MeleeWeaponBase Baseconfig;
-        private AnimationPlayer animationPlayer;
-        private UpgradeManager upgradeManager;
-        private double timer = 0;
-        private bool swingForward = true;
-        public Resource currentConfig { get; set; }
+        private AnimationPlayer _animationPlayer;
+        private UpgradeManager _upgradeManager;
+        private double _timer = 0;
+        private bool _swingForward = true;
+        public Resource CurrentConfig { get; set; }
 
         public override void _Ready()
         {
-            animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-            if (animationPlayer == null)
+            _animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+            if (_animationPlayer == null)
             {
                 GD.PrintErr("AnimationPlayer not found in MeleeWeapon");
                 return;
             }
 
-            if (upgradeManager == null)
+            if (_upgradeManager == null)
             {
-                upgradeManager = this.GetPlayer()?.upgradeManager;
+                _upgradeManager = this.GetPlayer()?.UpgradeManager;
             }
 
-            if (currentConfig == null && Baseconfig != null)
+            if (CurrentConfig == null && Baseconfig != null)
             {
-                currentConfig = Baseconfig;
+                CurrentConfig = Baseconfig;
             }
 
-            animationPlayer.AnimationFinished += OnAnimationFinished;
+            _animationPlayer.AnimationFinished += OnAnimationFinished;
             EventBus.MeleeUpgrade += OnUpgrade;
 
-            if (currentConfig != null && upgradeManager != null)
+            if (CurrentConfig != null && _upgradeManager != null)
             {
                 OnUpgrade();
             }
@@ -43,35 +43,35 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
-            if (IsInstanceValid(animationPlayer))
+            if (IsInstanceValid(_animationPlayer))
             {
-                animationPlayer.AnimationFinished -= OnAnimationFinished;
+                _animationPlayer.AnimationFinished -= OnAnimationFinished;
             }
             EventBus.MeleeUpgrade -= OnUpgrade;
         }
 
         private void OnUpgrade()
         {
-            currentConfig = (MeleeWeaponBase)Baseconfig.Duplicate();
-            if (upgradeManager == null)
+            CurrentConfig = (MeleeWeaponBase)Baseconfig.Duplicate();
+            if (_upgradeManager == null)
             {
-                upgradeManager = this.GetPlayer()?.upgradeManager;
+                _upgradeManager = this.GetPlayer()?.UpgradeManager;
             }
 
-            if (upgradeManager != null && currentConfig != null)
+            if (_upgradeManager != null && CurrentConfig != null)
             {
-                upgradeManager.ApplyUpgrades(this, UpgradeType.Melee);
+                _upgradeManager.ApplyUpgrades(this, UpgradeType.Melee);
             }
         }
 
         public void Use()
         {
-            if (timer > 0 || currentConfig is not MeleeWeaponBase activeConfig)
+            if (_timer > 0 || CurrentConfig is not MeleeWeaponBase activeConfig)
             {
                 return;
             }
 
-            UpdateDamage(activeConfig, attackComponent);
+            UpdateDamage(activeConfig, AttackComponent);
             Swing(activeConfig);
         }
 
@@ -83,43 +83,43 @@ namespace SurvivorsGame
             }
 
             Baseconfig = meleeWeaponData;
-            currentConfig = meleeWeaponData;
+            CurrentConfig = meleeWeaponData;
             OnUpgrade();
         }
 
         public override void _PhysicsProcess(double delta)
         {
-            timer -= delta;
+            _timer -= delta;
         }
 
         private void Swing(MeleeWeaponBase activeConfig)
         {
-            if (timer > 0 || animationPlayer == null)
+            if (_timer > 0 || _animationPlayer == null)
             {
                 return;
             }
 
             float speedMultiplier = activeConfig.GetStat("SwingSpeed").CalculateFinal();
-            timer = activeConfig.GetStat("SwingCooldown").CalculateFinal() / speedMultiplier;
-            animationPlayer.SpeedScale = speedMultiplier;
+            _timer = activeConfig.GetStat("SwingCooldown").CalculateFinal() / speedMultiplier;
+            _animationPlayer.SpeedScale = speedMultiplier;
 
             if (SwingVariant)
             {
-                if (swingForward)
+                if (_swingForward)
                 {
-                    animationPlayer.Play("swing");
+                    _animationPlayer.Play("swing");
                 }
                 else
                 {
-                    animationPlayer.PlayBackwards("swing");
+                    _animationPlayer.PlayBackwards("swing");
                 }
             }
             else
             {
-                animationPlayer.Play("swing");
+                _animationPlayer.Play("swing");
             }
 
-            swingForward = !swingForward;
+            _swingForward = !_swingForward;
         }
 
         private void OnAnimationFinished(StringName animName)
@@ -128,7 +128,7 @@ namespace SurvivorsGame
             {
                 return;
             }
-            attackComponent.ClearHash();
+            AttackComponent.ClearHash();
         }
     }
 }

@@ -5,70 +5,70 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class PathfindComponent : NavigationAgent2D
     {
-        [Export] private Area2D characterBody { get; set; }
-        [Export] private VelocityComponent velocityComponent { get; set; }
-        [Export] private float threshold { get; set; } = 3.0f;
-        [Export] private float pathUpdateInterval { get; set; } = 0.2f;
-        [Export] private bool useNavigation { get; set; } = true;
+        [Export] private Area2D CharacterBody { get; set; }
+        [Export] private VelocityComponent VelocityComponent { get; set; }
+        [Export] private float Threshold { get; set; } = 3.0f;
+        [Export] private float PathUpdateInterval { get; set; } = 0.2f;
+        [Export] private bool UseNavigation { get; set; } = true;
 
-        private float distanceToTarget;
-        private bool targetReached = false;
-        private bool hasTargetPosition;
-        private Player player;
-        private float timeSinceLastUpdate = 0.0f;
+        private float _distanceToTarget;
+        private bool _targetReached = false;
+        private bool _hasTargetPosition;
+        private Player _player;
+        private float _timeSinceLastUpdate = 0.0f;
 
         public override void _Ready()
         {
-            player = this.GetPlayer();
-            if (useNavigation)
-                TargetDesiredDistance = threshold;
+            _player = this.GetPlayer();
+            if (UseNavigation)
+                TargetDesiredDistance = Threshold;
             AvoidanceEnabled = false;
 
-            if (characterBody == null || velocityComponent == null)
+            if (CharacterBody == null || VelocityComponent == null)
             {
                 GD.PrintErr("Missing dependencies in PathfindComponent");
                 return;
             }
 
-            timeSinceLastUpdate = (float)GD.RandRange(0.0f, pathUpdateInterval);
+            _timeSinceLastUpdate = (float)GD.RandRange(0.0f, PathUpdateInterval);
         }
 
         public void PathfindToPlayer()
         {
-            if (characterBody == null || velocityComponent == null)
+            if (CharacterBody == null || VelocityComponent == null)
                 return;
 
-            if (!IsInstanceValid(player))
+            if (!IsInstanceValid(_player))
             {
-                player = this.GetPlayer();
-                if (player == null) return;
+                _player = this.GetPlayer();
+                if (_player == null) return;
             }
 
-            if (useNavigation)
+            if (UseNavigation)
             {
-                timeSinceLastUpdate += (float)GetPhysicsProcessDeltaTime();
-                if (!hasTargetPosition || timeSinceLastUpdate >= pathUpdateInterval)
+                _timeSinceLastUpdate += (float)GetPhysicsProcessDeltaTime();
+                if (!_hasTargetPosition || _timeSinceLastUpdate >= PathUpdateInterval)
                 {
-                    Vector2 target = player.GlobalPosition;
-                    if (!hasTargetPosition || TargetPosition != target)
+                    Vector2 target = _player.GlobalPosition;
+                    if (!_hasTargetPosition || TargetPosition != target)
                         TargetPosition = target;
-                    timeSinceLastUpdate = 0.0f;
-                    hasTargetPosition = true;
+                    _timeSinceLastUpdate = 0.0f;
+                    _hasTargetPosition = true;
                 }
             }
 
-            MoveTowardTarget(player.GlobalPosition);
+            MoveTowardTarget(_player.GlobalPosition);
         }
 
         public void PathfindToPoint(Vector2 target)
         {
-            if (characterBody == null || velocityComponent == null)
+            if (CharacterBody == null || VelocityComponent == null)
                 return;
 
-            if (useNavigation && (!hasTargetPosition || TargetPosition != target))
+            if (UseNavigation && (!_hasTargetPosition || TargetPosition != target))
             {
                 TargetPosition = target;
-                hasTargetPosition = true;
+                _hasTargetPosition = true;
             }
 
             MoveTowardTarget(target);
@@ -76,25 +76,25 @@ namespace SurvivorsGame
 
         private void MoveTowardTarget(Vector2 finalTarget)
         {
-            distanceToTarget = characterBody.GlobalPosition.DistanceTo(finalTarget);
-            targetReached = useNavigation
+            _distanceToTarget = CharacterBody.GlobalPosition.DistanceTo(finalTarget);
+            _targetReached = UseNavigation
                 ? IsTargetReached()
-                : distanceToTarget <= threshold;
+                : _distanceToTarget <= Threshold;
 
-            if (targetReached)
+            if (_targetReached)
             {
-                velocityComponent.Stop();
+                VelocityComponent.Stop();
                 return;
             }
 
-            Vector2 nextPathPosition = useNavigation ? GetNextPathPosition() : finalTarget;
-            Vector2 direction = characterBody.GlobalPosition.DirectionTo(nextPathPosition).Normalized();
-            velocityComponent.AccelerateToDirection(direction);
-            velocityComponent.Move(direction);
+            Vector2 nextPathPosition = UseNavigation ? GetNextPathPosition() : finalTarget;
+            Vector2 direction = CharacterBody.GlobalPosition.DirectionTo(nextPathPosition).Normalized();
+            VelocityComponent.AccelerateToDirection(direction);
+            VelocityComponent.Move(direction);
         }
 
-        public float DistanceFromTarget() => distanceToTarget;
-        public bool ReachedTarget() => targetReached;
-        public new bool TargetReached() => targetReached;
+        public float DistanceFromTarget() => _distanceToTarget;
+        public bool ReachedTarget() => _targetReached;
+        public new bool TargetReached() => _targetReached;
     }
 }

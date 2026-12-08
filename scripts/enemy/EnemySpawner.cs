@@ -9,28 +9,28 @@ namespace SurvivorsGame
         [Export] private Array<EnemyRow> EnemyTable { get; set; } = new();
         [Export] private double PatternTime { get; set; } = 90;
         [Export] private bool LoopPattern { get; set; } = false;
-        [Export] private double spawnInterval { get; set; } = 1;
+        [Export] private double SpawnInterval { get; set; } = 1;
         [Export] private int MaxEnemies { get; set; } = 300;
         [Export] private int InitialPoolSizePerScene { get; set; } = 50;
-        [Export] private float minSpawnInterval { get; set; } = 0.1f; //The Cap; 10/s
-        [Export] private float rampUpMinutes { get; set; } = 10.0f;
-        [Export] private float curveSteepness { get; set; } = 2.0f;
-        [Export(PropertyHint.Range, "0.0,1.0")] private float velocityBias = 0.7f;
+        [Export] private float MinSpawnInterval { get; set; } = 0.1f; //The Cap; 10/s
+        [Export] private float RampUpMinutes { get; set; } = 10.0f;
+        [Export] private float CurveSteepness { get; set; } = 2.0f;
+        [Export(PropertyHint.Range, "0.0,1.0")] private float _velocityBias = 0.7f;
 
-        private PathFollow2D pathFollow;
+        private PathFollow2D _pathFollow;
         private double _spawnTimer;
-        private int pattern = 0;
+        private int _pattern = 0;
         private double _patternTimer;
         private Player _player;
 
-        private float minutesElapsed => Stats.data.Seconds / 60f;
+        private static float MinutesElapsed => Stats.CurrentData.Seconds / 60f;
 
 
         private readonly System.Collections.Generic.Dictionary<PackedScene, ObjectPool<Enemy>> _enemyPools = new();
 
         public override void _Ready()
         {
-            pathFollow = GetNodeOrNull<PathFollow2D>("PathFollow2D");
+            _pathFollow = GetNodeOrNull<PathFollow2D>("PathFollow2D");
             if (EnemyTable == null || EnemyTable.Count == 0)
             {
                 GD.PrintErr("No EnemyTable is assigned in EnemySpawner.");
@@ -38,14 +38,14 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (pathFollow == null)
+            if (_pathFollow == null)
             {
                 GD.PrintErr("PathFollow2D node not found as a child of EnemySpawner.");
                 SetPhysicsProcess(false);
                 return;
             }
 
-            if (spawnInterval <= 0)
+            if (SpawnInterval <= 0)
             {
                 GD.PrintErr("EnemySpawner requires a positive spawn interval.");
                 SetPhysicsProcess(false);
@@ -53,7 +53,7 @@ namespace SurvivorsGame
             }
 
             _patternTimer = PatternTime;
-            pathFollow.Loop = true;
+            _pathFollow.Loop = true;
             CallDeferred(MethodName.Onready);
         }
 
@@ -105,13 +105,13 @@ namespace SurvivorsGame
 
             if (_patternTimer <= 0)
             {
-                if (pattern < EnemyTable.Count - 1)
+                if (_pattern < EnemyTable.Count - 1)
                 {
-                    pattern++;
+                    _pattern++;
                 }
                 else if (LoopPattern)
                 {
-                    pattern = 0;
+                    _pattern = 0;
                 }
                 _patternTimer += PatternTime;
             }
@@ -134,9 +134,9 @@ namespace SurvivorsGame
                 return;
             }
 
-            float progress = Mathf.Clamp(minutesElapsed / rampUpMinutes, 0f, 1f);
-            float exponent = curveSteepness > 0f ? 1.0f / curveSteepness : 1.0f;
-            _spawnTimer = Mathf.Lerp(spawnInterval, minSpawnInterval, Mathf.Pow(progress, exponent));
+            float progress = Mathf.Clamp(MinutesElapsed / RampUpMinutes, 0f, 1f);
+            float exponent = CurveSteepness > 0f ? 1.0f / CurveSteepness : 1.0f;
+            _spawnTimer = Mathf.Lerp(SpawnInterval, MinSpawnInterval, Mathf.Pow(progress, exponent));
 
             SpawnEnemy();
         }
@@ -144,24 +144,24 @@ namespace SurvivorsGame
 
         private void SpawnEnemy()
         {
-            if (pattern >= EnemyTable.Count || EnemyTable[pattern] == null || EnemyTable[pattern].Enemies.Count == 0)
+            if (_pattern >= EnemyTable.Count || EnemyTable[_pattern] == null || EnemyTable[_pattern].Enemies.Count == 0)
             {
                 return;
             }
 
-            pathFollow.ProgressRatio = GetBiasedProgressRatio();
+            _pathFollow.ProgressRatio = GetBiasedProgressRatio();
 
-            int randEnemy = GD.RandRange(0, EnemyTable[pattern].Enemies.Count - 1);
-            EnemyData _targetData = EnemyTable[pattern].Enemies[randEnemy];
+            int randEnemy = GD.RandRange(0, EnemyTable[_pattern].Enemies.Count - 1);
+            EnemyData targetData = EnemyTable[_pattern].Enemies[randEnemy];
 
-            if (_targetData?.EnemyScene == null) return;
+            if (targetData?.EnemyScene == null) return;
 
-            if (!_enemyPools.TryGetValue(_targetData.EnemyScene, out ObjectPool<Enemy> pool))
+            if (!_enemyPools.TryGetValue(targetData.EnemyScene, out ObjectPool<Enemy> pool))
             {
                 Node currentScene = GetTree().CurrentScene;
                 if (currentScene == null) return;
-                pool = new ObjectPool<Enemy>(_targetData.EnemyScene, currentScene, InitialPoolSizePerScene);
-                _enemyPools[_targetData.EnemyScene] = pool;
+                pool = new ObjectPool<Enemy>(targetData.EnemyScene, currentScene, InitialPoolSizePerScene);
+                _enemyPools[targetData.EnemyScene] = pool;
             }
 
             Enemy enemyInstance = pool.Get();
@@ -171,8 +171,8 @@ namespace SurvivorsGame
                 return;
             }
 
-            enemyInstance.GlobalPosition = pathFollow.GlobalPosition;
-            enemyInstance.SetStats(_targetData.Health, _targetData.Defense, _targetData.Speed, _targetData.CoinAmount, _targetData.XpAmount, _targetData.Scale, _targetData.Modulate);
+            enemyInstance.GlobalPosition = _pathFollow.GlobalPosition;
+            enemyInstance.SetStats(targetData.Health, targetData.Defense, targetData.Speed, targetData.CoinAmount, targetData.XpAmount, targetData.Scale, targetData.Modulate);
             enemyInstance.ReturnToPool = pool.Return;
             enemyInstance.OnSpawn();
         }
@@ -187,7 +187,7 @@ namespace SurvivorsGame
                 playerVelocity = velocity.GetMaxVelocity();
             }
 
-            if (playerVelocity.LengthSquared() < 10f || GD.Randf() > velocityBias)
+            if (playerVelocity.LengthSquared() < 10f || GD.Randf() > _velocityBias)
             {
                 return GD.Randf();
             }
@@ -200,9 +200,9 @@ namespace SurvivorsGame
             for (int i = 0; i < candidates; i++)
             {
                 float candidateRatio = GD.Randf();
-                pathFollow.ProgressRatio = candidateRatio;
+                _pathFollow.ProgressRatio = candidateRatio;
 
-                Vector2 dirToSpawn = (pathFollow.GlobalPosition - _player.GlobalPosition).Normalized();
+                Vector2 dirToSpawn = (_pathFollow.GlobalPosition - _player.GlobalPosition).Normalized();
                 float alignment = moveDir.Dot(dirToSpawn);
 
                 if (alignment > bestScore)

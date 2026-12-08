@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public AbsorbableRadiusStrategy()
         {
-            upgradeType = UpgradeType.Absorbable;
+            UpgradeType = UpgradeType.Absorbable;
             ItemName = "Magnet";
             ItemDescription = "Increases range of pickup";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is AbsorbableData data)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

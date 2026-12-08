@@ -9,14 +9,14 @@ namespace SurvivorsGame
 
         public ProjectileCritRateStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Luck of The Draw";
             ItemDescription = "Increase Bullet Crit Rate";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData damageable)
             {
                 damageable.CritRateAdditive += UpgradeCritRate;

@@ -15,7 +15,7 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            var enemies = Enemy._activeEnemies;
+            var enemies = Enemy.ActiveEnemies;
             int count = enemies.Count;
             if (count < 2) return;
 

@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public PlayerDefenseStrategy()
         {
-            upgradeType = UpgradeType.Player;
+            UpgradeType = UpgradeType.Player;
             ItemName = "Iron Skin";
             ItemDescription = "More Defense";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is PlayerStatsData stats)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

@@ -7,7 +7,7 @@ namespace SurvivorsGame
     public partial class States : Node
     {
         //Big signal action
-        public event Action<States, string> stateChanged;
+        public event Action<States, string> StateChanged;
         //functions for states
         public virtual void Enter() { }
         public virtual void Exit() { }
@@ -16,7 +16,7 @@ namespace SurvivorsGame
 
         protected void ChangeState(string newStateName)
         {
-            stateChanged?.Invoke(this, newStateName);
+            StateChanged?.Invoke(this, newStateName);
         }
     }
 }

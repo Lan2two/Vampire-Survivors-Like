@@ -5,11 +5,11 @@ namespace SurvivorsGame
 
     public partial class EnemyDeath : Interrupt
     {
-        [Export] Area2D characterBody { get; set; }
-        [Export] HurtboxComponent _hurtbox { get; set; }
-        [Export] HealthComponent healthComponent { get; set; }
-        [Export] VelocityComponent velocityComponent { get; set; }
-        [Export] AttackComponent attackComponent { get; set; }
+        [Export] Area2D CharacterBody { get; set; }
+        [Export] HurtboxComponent Hurtbox { get; set; }
+        [Export] HealthComponent HealthComponent { get; set; }
+        [Export] VelocityComponent VelocityComponent { get; set; }
+        [Export] AttackComponent AttackComponent { get; set; }
         [Export] AnimatedSprite2D Sprite { get; set; }
 
         public event Action OnDeath;
@@ -22,13 +22,13 @@ namespace SurvivorsGame
         private void CacheDefaults()
         {
             if (_defaultsCached) return;
-            if (characterBody != null)
+            if (CharacterBody != null)
             {
-                _defaultBodyCollisionLayer = characterBody.CollisionLayer;
+                _defaultBodyCollisionLayer = CharacterBody.CollisionLayer;
             }
-            if (attackComponent != null)
+            if (AttackComponent != null)
             {
-                _defaultAttackCollisionMask = attackComponent.CollisionMask;
+                _defaultAttackCollisionMask = AttackComponent.CollisionMask;
             }
             _defaultsCached = true;
         }
@@ -40,12 +40,12 @@ namespace SurvivorsGame
                 GD.PrintErr("Sprite not assigned in DeathComponent.");
                 return;
             }
-            if (healthComponent == null)
+            if (HealthComponent == null)
             {
                 GD.PrintErr("HealthComponent not assigned in DeathComponent.");
                 return;
             }
-            if (_hurtbox == null)
+            if (Hurtbox == null)
             {
                 GD.PrintErr("Hurtbox not assigned in DeathComponent.");
                 return;
@@ -54,33 +54,33 @@ namespace SurvivorsGame
             CacheDefaults();
 
             Sprite.AnimationFinished += OnAnimationFinished;
-            healthComponent.FinalDamageEvent += CheckforDeath;
+            HealthComponent.FinalDamageEvent += CheckforDeath;
         }
 
         public void Reset()
         {
             CacheDefaults();
             _isDead = false;
-            _hurtbox?.SetInvincibility(false);
+            Hurtbox?.SetInvincibility(false);
 
             if (Sprite != null && Sprite.Animation == "die")
             {
                 Sprite.Stop();
             }
 
-            if (attackComponent != null && _defaultAttackCollisionMask != 0)
+            if (AttackComponent != null && _defaultAttackCollisionMask != 0)
             {
-                attackComponent.CollisionMask = _defaultAttackCollisionMask;
+                AttackComponent.CollisionMask = _defaultAttackCollisionMask;
             }
-            if (characterBody != null && _defaultBodyCollisionLayer != 0)
+            if (CharacterBody != null && _defaultBodyCollisionLayer != 0)
             {
-                characterBody.CollisionLayer = _defaultBodyCollisionLayer;
+                CharacterBody.CollisionLayer = _defaultBodyCollisionLayer;
             }
         }
 
         private void CheckforDeath(Attack attackData)
         {
-            if (_isDead || healthComponent.currentHealth > 0 || (characterBody is Enemy enemy && !enemy.IsActive))
+            if (_isDead || HealthComponent.CurrentHealth > 0 || (CharacterBody is Enemy enemy && !enemy.IsActive))
             {
                 return;
             }
@@ -90,16 +90,16 @@ namespace SurvivorsGame
 
         public override void Enter()
         {
-            Stats.data.EnemiesKilled++;
-            _hurtbox.SetInvincibility(true);
-            attackComponent?.SetDeferred(CollisionObject2D.PropertyName.CollisionMask, 0);
-            characterBody?.SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 0);
+            Stats.CurrentData.EnemiesKilled++;
+            Hurtbox.SetInvincibility(true);
+            AttackComponent?.SetDeferred(CollisionObject2D.PropertyName.CollisionMask, 0);
+            CharacterBody?.SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 0);
             Sprite.Play("die");
         }
 
         public override void PhysicsUpdate(double delta)
         {
-            velocityComponent.Stop();
+            VelocityComponent.Stop();
         }
 
         public override void _ExitTree()
@@ -108,9 +108,9 @@ namespace SurvivorsGame
             {
                 Sprite.AnimationFinished -= OnAnimationFinished;
             }
-            if (healthComponent != null)
+            if (HealthComponent != null)
             {
-                healthComponent.FinalDamageEvent -= CheckforDeath;
+                HealthComponent.FinalDamageEvent -= CheckforDeath;
             }
         }
 
@@ -122,13 +122,13 @@ namespace SurvivorsGame
             }
             OnDeath?.Invoke();
 
-            if (characterBody is Enemy enemy)
+            if (CharacterBody is Enemy enemy)
             {
                 enemy.Despawn();
             }
             else
             {
-                characterBody?.QueueFree();
+                CharacterBody?.QueueFree();
             }
         }
 

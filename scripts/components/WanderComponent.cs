@@ -5,38 +5,38 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class WanderComponent : Node
     {
-        [Export] Area2D characterBody { get; set; }
-        [Export] PathfindComponent pathfindComponent { get; set; }
+        [Export] Area2D CharacterBody { get; set; }
+        [Export] PathfindComponent PathfindComponent { get; set; }
         [Export] float WanderSpeed { get; set; } = 10f;
         [Export] float ReturnSpeed { get; set; } = 20f;
         [Export] float WanderRadius { get; set; } = 100f;
-        private Vector2 targetPosition;
-        private Vector2 originPoint;
-        private bool returnHome;
+        private Vector2 _targetPosition;
+        private Vector2 _originPoint;
+        private bool _returnHome;
 
         public override void _Ready()
         {
-            if (characterBody == null)
+            if (CharacterBody == null)
                 GD.PrintErr("CharacterBody not set");
             PickNewWanderPoint();
-            originPoint = characterBody.GlobalPosition;
+            _originPoint = CharacterBody.GlobalPosition;
         }
 
         public void Wander()
         {
-            if (characterBody == null || pathfindComponent == null)
+            if (CharacterBody == null || PathfindComponent == null)
                 return;
-            float distanceToOrigin = characterBody.GlobalPosition.DistanceTo(originPoint);
+            float distanceToOrigin = CharacterBody.GlobalPosition.DistanceTo(_originPoint);
             if (distanceToOrigin > WanderRadius)
             {
-                returnHome = true;
-                targetPosition = originPoint;
+                _returnHome = true;
+                _targetPosition = _originPoint;
             }
-            pathfindComponent.PathfindToPoint(targetPosition);
-            if (pathfindComponent.ReachedTarget())
+            PathfindComponent.PathfindToPoint(_targetPosition);
+            if (PathfindComponent.ReachedTarget())
             {
-                if (returnHome)
-                    returnHome = false;
+                if (_returnHome)
+                    _returnHome = false;
                 PickNewWanderPoint();
             }
         }
@@ -45,7 +45,7 @@ namespace SurvivorsGame
         {
             float randAngle = GD.Randf() * Mathf.Tau;
             float randDistance = GD.Randf() * WanderRadius;
-            targetPosition = originPoint + new Vector2(Mathf.Cos(randAngle), Mathf.Sin(randAngle)) * randDistance;
+            _targetPosition = _originPoint + new Vector2(Mathf.Cos(randAngle), Mathf.Sin(randAngle)) * randDistance;
         }
     }
 }

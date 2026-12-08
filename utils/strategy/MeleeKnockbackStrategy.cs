@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public MeleeKnockbackStrategy()
         {
-            upgradeType = UpgradeType.Melee;
+            UpgradeType = UpgradeType.Melee;
             ItemName = "Melee Knockback";
             ItemDescription = "Melee deals more knockback";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is MeleeWeaponBase meleeWeapon)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

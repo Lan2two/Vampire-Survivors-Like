@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileRangeStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Sharpshooter";
             ItemDescription = "Bullet travels farther";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData bulletData)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

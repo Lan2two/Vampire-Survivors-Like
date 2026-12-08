@@ -7,7 +7,7 @@ namespace SurvivorsGame
     {
         private const int CompositeDepth = 10;
         public static UpgradeManager Instance { get; private set; }
-        public InventoryManager inventoryManager;
+        public InventoryManager InventoryManager;
 
         private readonly Dictionary<UpgradeType, List<Strategy>> _strategiesByType = new();
         public override void _Ready()
@@ -22,10 +22,10 @@ namespace SurvivorsGame
 
             foreach (Strategy leaf in FlattenStrategy(strategy))
             {
-                if (!_strategiesByType.TryGetValue(leaf.upgradeType, out List<Strategy> list))
+                if (!_strategiesByType.TryGetValue(leaf.UpgradeType, out List<Strategy> list))
                 {
                     list = new List<Strategy>();
-                    _strategiesByType[leaf.upgradeType] = list;
+                    _strategiesByType[leaf.UpgradeType] = list;
                 }
                 list.Add(leaf);
             }
@@ -37,7 +37,7 @@ namespace SurvivorsGame
 
             foreach (Strategy leaf in FlattenStrategy(strategy))
             {
-                if (_strategiesByType.TryGetValue(leaf.upgradeType, out List<Strategy> list))
+                if (_strategiesByType.TryGetValue(leaf.UpgradeType, out List<Strategy> list))
                 {
                     list.Remove(leaf);
                 }
@@ -54,7 +54,7 @@ namespace SurvivorsGame
                 if (ApplyStrategy(strategy, upgradable, targetType) && strategy.OneShot)
                 {
                     strategies.RemoveAt(i);
-                    inventoryManager?.UpgradesQueue?.Remove(strategy);
+                    InventoryManager?.UpgradesQueue?.Remove(strategy);
                 }
             }
         }
@@ -76,7 +76,7 @@ namespace SurvivorsGame
                         eventUpgrade.ApplyUpgrade();
                     }
 
-                    if (invokedTypes.Add(leaf.upgradeType))
+                    if (invokedTypes.Add(leaf.UpgradeType))
                     {
                         EventBus.InvokeUpgrades(leaf);
                     }
@@ -122,7 +122,7 @@ namespace SurvivorsGame
             IUpgradable upgradable,
             UpgradeType targetType)
         {
-            if (strategy == null || strategy.upgradeType != targetType)
+            if (strategy == null || strategy.UpgradeType != targetType)
             {
                 return false;
             }

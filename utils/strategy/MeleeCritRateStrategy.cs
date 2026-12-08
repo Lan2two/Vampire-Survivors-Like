@@ -9,14 +9,14 @@ namespace SurvivorsGame
 
         public MeleeCritRateStrategy()
         {
-            upgradeType = UpgradeType.Melee;
+            UpgradeType = UpgradeType.Melee;
             ItemName = "Melee Crit Rate";
             ItemDescription = "Increase Melee Crit Rate";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is MeleeWeaponBase damageable)
             {
                 damageable.CritRateAdditive += UpgradeCritRate;

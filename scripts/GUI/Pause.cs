@@ -4,13 +4,13 @@ namespace SurvivorsGame
 
     public partial class Pause : Label
     {
-        private bool Paused = false;
+        private bool _paused = false;
         public override void _Input(InputEvent @event)
         {
             if (Input.IsActionJustPressed("pause"))
             {
-                Paused = !Paused;
-                if (Paused)
+                _paused = !_paused;
+                if (_paused)
                 {
                     PauseGame(true);
                 }

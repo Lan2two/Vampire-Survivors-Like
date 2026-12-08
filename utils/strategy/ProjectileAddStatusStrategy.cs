@@ -5,11 +5,11 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileAddStatusStrategy : Strategy
     {
-        [Export] StatusEffect effect { get; set; }
+        [Export] StatusEffect Effect { get; set; }
 
         public ProjectileAddStatusStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Bouncy Rounds";
             ItemDescription = "Adds +1 to the amount of times bullets may bounce";
             MaxStackSize = 1;
@@ -17,10 +17,10 @@ namespace SurvivorsGame
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData damageable)
             {
-                damageable.Statuses.Add(effect);
+                damageable.Statuses.Add(Effect);
             }
         }
     }

@@ -6,7 +6,7 @@ namespace SurvivorsGame
     {
         public override void _Ready()
         {
-            Text = $"Kills: {Stats.data.EnemiesKilled}";
+            Text = $"Kills: {Stats.CurrentData.EnemiesKilled}";
             Stats.EnemyDied += UpdateCounter;
         }
 
@@ -17,7 +17,7 @@ namespace SurvivorsGame
 
         private void UpdateCounter()
         {
-            Text = $"Kills: {Stats.data.EnemiesKilled}";
+            Text = $"Kills: {Stats.CurrentData.EnemiesKilled}";
         }
 
 

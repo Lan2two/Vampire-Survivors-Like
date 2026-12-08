@@ -6,7 +6,7 @@ namespace SurvivorsGame
     {
         public override void Enter()
         {
-            this.GetPlayer().animatedSprite.Play("idle");
+            this.GetPlayer().AnimatedSprite.Play("idle");
         }
         public override void PhysicsUpdate(double delta)
         {

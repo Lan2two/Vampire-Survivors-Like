@@ -7,21 +7,21 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class AttackComponent : Area2D
     {
-        [Export] public float damage { get; set; } = 10f;
-        [Export] public float knockback { get; set; } = 10f;
-        [Export] public Color hitFlash { get; set; } = default;
-        [Export] public float flashDuration { get; set; } = 0.1f;
+        [Export] public float Damage { get; set; } = 10f;
+        [Export] public float Knockback { get; set; } = 10f;
+        [Export] public Color HitFlash { get; set; } = default;
+        [Export] public float FlashDuration { get; set; } = 0.1f;
         [Export] public float DamageInterval { get; set; } = .05f;
         [Export] public bool SingleHit { get; set; } = true;
 
-        public bool crit;
+        public bool Crit;
         public event Action<HurtboxComponent> DamageApplied;
 
-        private double damageTimer;
-        private readonly HashSet<HurtboxComponent> hurtboxes = new();
-        public readonly HashSet<HurtboxComponent> damagedHurtboxes = new();
+        private double _damageTimer;
+        private readonly HashSet<HurtboxComponent> _hurtboxes = new();
+        public readonly HashSet<HurtboxComponent> DamagedHurtboxes = new();
         private readonly List<HurtboxComponent> _tickBuffer = new();
-        private int UniqueHurtboxesEntered;
+        private int _uniqueHurtboxesEntered;
 
         public override void _Ready()
         {
@@ -43,21 +43,21 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            if (!Monitoring || SingleHit || hurtboxes.Count == 0)
+            if (!Monitoring || SingleHit || _hurtboxes.Count == 0)
             {
                 return;
             }
 
-            damageTimer -= delta;
-            if (damageTimer > 0)
+            _damageTimer -= delta;
+            if (_damageTimer > 0)
             {
                 return;
             }
 
-            damageTimer = DamageInterval;
+            _damageTimer = DamageInterval;
 
             _tickBuffer.Clear();
-            _tickBuffer.AddRange(hurtboxes);
+            _tickBuffer.AddRange(_hurtboxes);
 
             for (int i = 0; i < _tickBuffer.Count; i++)
             {
@@ -68,14 +68,14 @@ namespace SurvivorsGame
                 }
                 else
                 {
-                    hurtboxes.Remove(hurtbox);
+                    _hurtboxes.Remove(hurtbox);
                 }
             }
         }
 
         public int GetHurtBoxEntered()
         {
-            return damagedHurtboxes.Count;
+            return DamagedHurtboxes.Count;
         }
 
         private void ApplyDamage(HurtboxComponent hurtbox)
@@ -85,24 +85,24 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (SingleHit && damagedHurtboxes.Contains(hurtbox))
+            if (SingleHit && DamagedHurtboxes.Contains(hurtbox))
             {
                 return;
             }
 
             Attack attack = new Attack
             {
-                Damage = damage,
+                Damage = Damage,
                 GlobalPosition = GlobalPosition,
-                KnockbackForce = knockback,
-                Crit = crit,
-                HitFlash = hitFlash,
-                FlashDuration = flashDuration
+                KnockbackForce = Knockback,
+                Crit = Crit,
+                HitFlash = HitFlash,
+                FlashDuration = FlashDuration
             };
 
             if (SingleHit)
             {
-                damagedHurtboxes.Add(hurtbox);
+                DamagedHurtboxes.Add(hurtbox);
             }
 
             hurtbox.TakeDamage(attack);
@@ -111,10 +111,10 @@ namespace SurvivorsGame
 
         public void ClearHash()
         {
-            hurtboxes.Clear();
-            damagedHurtboxes.Clear();
+            _hurtboxes.Clear();
+            DamagedHurtboxes.Clear();
             _tickBuffer.Clear();
-            UniqueHurtboxesEntered = 0;
+            _uniqueHurtboxesEntered = 0;
         }
 
         private void OnAreaEntered(Area2D area)
@@ -132,9 +132,9 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (hurtboxes.Add(hurtbox))
+            if (_hurtboxes.Add(hurtbox))
             {
-                UniqueHurtboxesEntered = hurtboxes.Count;
+                _uniqueHurtboxesEntered = _hurtboxes.Count;
             }
         }
 
@@ -146,9 +146,9 @@ namespace SurvivorsGame
             }
 
             HurtboxComponent hurtbox = target.Hurtbox;
-            hurtboxes.Remove(hurtbox);
-            damagedHurtboxes.Remove(hurtbox);
-            UniqueHurtboxesEntered = hurtboxes.Count;
+            _hurtboxes.Remove(hurtbox);
+            DamagedHurtboxes.Remove(hurtbox);
+            _uniqueHurtboxesEntered = _hurtboxes.Count;
         }
     }
 }

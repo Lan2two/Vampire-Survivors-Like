@@ -9,8 +9,8 @@ namespace SurvivorsGame
 
         protected override void OnPickup(Player player)
         {
-            player.playerXP += XPAmount;
-            Stats.data.totalXP += XPAmount;
+            player.PlayerXP += XPAmount;
+            Stats.CurrentData.TotalXP += XPAmount;
         }
 
         public override float GetAmount() => XPAmount;

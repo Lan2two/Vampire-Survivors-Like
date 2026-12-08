@@ -7,7 +7,7 @@ namespace SurvivorsGame
         public TextureProgressBar ProgressBar;
         private AnimatedSprite2D _animatedSprite;
         private Vector2 _progressbarOffset;
-        private StatusEffect effect;
+        private StatusEffect _effect;
 
         public override void _Ready()
         {
@@ -24,14 +24,14 @@ namespace SurvivorsGame
 
         public void SetUp(StatusEffect status, Node node)
         {
-            effect = status;
-            ProgressBar.MaxValue = effect.Duration;
+            _effect = status;
+            ProgressBar.MaxValue = _effect.Duration;
             _animatedSprite = node.GetComponent<AnimatedSprite2D>();
             UpdateProgressBarScale();
         }
         public override void _Process(double delta)
         {
-            if (effect == null) return;
+            if (_effect == null) return;
             if (GlobalScale != Vector2.One)
             {
                 GlobalScale = Vector2.One;
@@ -39,7 +39,7 @@ namespace SurvivorsGame
             }
 
             ProgressBar.GlobalPosition = GlobalPosition - _progressbarOffset;
-            ProgressBar.Value = effect.Duration - effect.timer;
+            ProgressBar.Value = _effect.Duration - _effect.Timer;
         }
 
         private void UpdateProgressBarScale()

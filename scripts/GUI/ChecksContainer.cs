@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class ChecksContainer : HBoxContainer
     {
-        Array<CheckBox> CheckBoxes = new();
+        private Array<CheckBox> _checkBoxes = new();
         public override void _Ready()
         {
         }
@@ -13,7 +13,7 @@ namespace SurvivorsGame
         public void AddChecks(int count)
         {
             int currentCount = 0;
-            CheckBoxes.Clear();
+            _checkBoxes.Clear();
             foreach (Node child in GetChildren())
             {
                 child.QueueFree();
@@ -25,19 +25,19 @@ namespace SurvivorsGame
                 {
                     MouseFilter = MouseFilterEnum.Ignore
                 };
-                CheckBoxes.Add(checkBox);
+                _checkBoxes.Add(checkBox);
                 AddChild(checkBox);
             }
         }
 
         public void ToggleBox(int i, bool state = true)
         {
-            CheckBoxes[i].ButtonPressed = state;
+            _checkBoxes[i].ButtonPressed = state;
         }
 
         public void ToggleAllBoxes(bool state)
         {
-            foreach (CheckBox box in CheckBoxes)
+            foreach (CheckBox box in _checkBoxes)
             {
                 box.ButtonPressed = state;
             }

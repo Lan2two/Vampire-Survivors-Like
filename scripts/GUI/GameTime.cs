@@ -36,16 +36,16 @@ namespace SurvivorsGame
 
         private void OnTimeOut()
         {
-            Stats.data.Seconds++;
+            Stats.CurrentData.Seconds++;
             UpdateLabel();
         }
 
         private void UpdateLabel()
         {
-            int _minutes = Stats.data.Seconds / 60;
-            int _seconds = Stats.data.Seconds % 60;
+            int minutes = Stats.CurrentData.Seconds / 60;
+            int seconds = Stats.CurrentData.Seconds % 60;
 
-            _timeLabel.Text = $"{_minutes:D2}:{_seconds:D2}";
+            _timeLabel.Text = $"{minutes:D2}:{seconds:D2}";
         }
 
     }

@@ -3,6 +3,6 @@ namespace SurvivorsGame
     using Godot;
     public interface IUpgradable
     {
-        Resource currentConfig { get; set; }
+        Resource CurrentConfig { get; set; }
     }
 }

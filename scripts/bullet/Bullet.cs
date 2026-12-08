@@ -6,13 +6,11 @@ namespace SurvivorsGame
     public partial class Bullet : Weapon, IPoolable
     {
         [Export] float RedirectRadius { get; set; } = 48;
-        public ProjectileData config;
-        public Line2D trail;
-        private Sprite2D sprite2D;
-        private float traveledDistance = 0f;
-        private int hitCount = 0;
-        private bool Crit;
-        private float FinalDamage;
+        public ProjectileData Config;
+        public Line2D Trail;
+        private Sprite2D _sprite2D;
+        private float _traveledDistance = 0f;
+        private int _hitCount = 0;
         public bool Redirect;
 
         public Action<Bullet> ReturnToPool { get; set; }
@@ -20,49 +18,49 @@ namespace SurvivorsGame
         public override void _Ready()
         {
             base._Ready();
-            trail = GetNodeOrNull<Line2D>("Sprite2D/Trail");
-            sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
-            if (sprite2D == null)
+            Trail = GetNodeOrNull<Line2D>("Sprite2D/Trail");
+            _sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
+            if (_sprite2D == null)
             {
                 GD.PrintErr("Sprite2D not found in Bullet");
             }
-            attackComponent.DamageApplied += OnDamageApplied;
+            AttackComponent.DamageApplied += OnDamageApplied;
         }
 
         public override void _ExitTree()
         {
-            attackComponent.DamageApplied -= OnDamageApplied;
+            AttackComponent.DamageApplied -= OnDamageApplied;
         }
 
 
         public void OnSpawn()
         {
-            if (config == null || attackComponent == null || sprite2D == null)
+            if (Config == null || AttackComponent == null || _sprite2D == null)
             {
                 GD.PrintErr($"Cannot Use Bullet: config or attackComponent is null on {Name}!");
                 return;
             }
 
-            if (config.ProjectileTexture != null)
+            if (Config.ProjectileTexture != null)
             {
-                sprite2D.Texture = config.ProjectileTexture;
+                _sprite2D.Texture = Config.ProjectileTexture;
             }
-            if (config.BulletModulate != default)
+            if (Config.BulletModulate != default)
             {
-                sprite2D.Modulate = config.BulletModulate;
+                _sprite2D.Modulate = Config.BulletModulate;
             }
-            if (config.MaskLayer != -1)
+            if (Config.MaskLayer != -1)
             {
-                attackComponent.CollisionMask = 0;
-                attackComponent.SetCollisionMaskValue(config.MaskLayer, true);
+                AttackComponent.CollisionMask = 0;
+                AttackComponent.SetCollisionMaskValue(Config.MaskLayer, true);
             }
 
             Show();
             ProcessMode = ProcessModeEnum.Inherit;
-            SetAreaActive(attackComponent, true);
+            SetAreaActive(AttackComponent, true);
 
-            CallDeferred(Weapon.MethodName.UpdateDamage, config, attackComponent);
-            if (config.GetStat("Bounce").CalculateFinal() > 0)
+            CallDeferred(Weapon.MethodName.UpdateDamage, Config, AttackComponent);
+            if (Config.GetStat("Bounce").CalculateFinal() > 0)
             {
                 Redirect = true;
             }
@@ -72,10 +70,10 @@ namespace SurvivorsGame
         public override void _PhysicsProcess(double delta)
         {
             Vector2 direction = Vector2.Right.Rotated(Rotation).Normalized();
-            Position += direction * config.GetStat("Speed").CalculateFinal() * (float)delta;
-            traveledDistance += config.GetStat("Speed").CalculateFinal() * (float)delta;
+            Position += direction * Config.GetStat("Speed").CalculateFinal() * (float)delta;
+            _traveledDistance += Config.GetStat("Speed").CalculateFinal() * (float)delta;
 
-            if (config.GetStat("MaxTravelDistance").CalculateFinal() < traveledDistance || attackComponent.GetHurtBoxEntered() > config.GetStat("PierceCount").CalculateFinal())
+            if (Config.GetStat("MaxTravelDistance").CalculateFinal() < _traveledDistance || AttackComponent.GetHurtBoxEntered() > Config.GetStat("PierceCount").CalculateFinal())
             {
                 ReturnToPool?.Invoke(this);
             }
@@ -85,12 +83,12 @@ namespace SurvivorsGame
         {
             Hide();
             ProcessMode = ProcessModeEnum.Disabled;
-            SetAreaActive(attackComponent, false);
+            SetAreaActive(AttackComponent, false);
 
-            trail?.ClearPoints();
-            traveledDistance = 0f;
-            hitCount = 0;
-            attackComponent.ClearHash();
+            Trail?.ClearPoints();
+            _traveledDistance = 0f;
+            _hitCount = 0;
+            AttackComponent.ClearHash();
         }
 
         private static void SetAreaActive(Area2D area, bool active)
@@ -101,8 +99,8 @@ namespace SurvivorsGame
         private void OnDamageApplied(HurtboxComponent hurtbox)
         {
             Redirection();
-            if (config.Statuses.Count == 0) return;
-            foreach (StatusEffect effect in config.Statuses)
+            if (Config.Statuses.Count == 0) return;
+            foreach (StatusEffect effect in Config.Statuses)
             {
                 hurtbox.SetEffect(effect);
             }
@@ -111,30 +109,30 @@ namespace SurvivorsGame
         private void Redirection()
         {
             if (!Redirect) return;
-            if (config.GetStat("Bounce").CalculateFinal() < attackComponent.GetHurtBoxEntered())
+            if (Config.GetStat("Bounce").CalculateFinal() < AttackComponent.GetHurtBoxEntered())
             {
                 Redirect = false;
                 return;
             }
             Node2D closestEnemy = null;
             float closestDistSq = float.MaxValue;
-            float RedirectRadiusSqrd = RedirectRadius * RedirectRadius;
+            float redirectRadiusSqrd = RedirectRadius * RedirectRadius;
 
-            for (int i = Enemy._activeEnemies.Count - 1; i >= 0; i--)
+            for (int i = Enemy.ActiveEnemies.Count - 1; i >= 0; i--)
             {
-                Enemy enemy = Enemy._activeEnemies[i];
+                Enemy enemy = Enemy.ActiveEnemies[i];
                 if (!IsInstanceValid(enemy))
                 {
-                    Enemy._activeEnemies.RemoveAt(i);
+                    Enemy.ActiveEnemies.RemoveAt(i);
                     continue;
                 }
-                if (enemy.hurtbox != null && attackComponent.damagedHurtboxes.Contains(enemy.hurtbox))
+                if (enemy.Hurtbox != null && AttackComponent.DamagedHurtboxes.Contains(enemy.Hurtbox))
                 {
                     continue;
                 }
 
                 float distSq = GlobalPosition.DistanceSquaredTo(enemy.GlobalPosition);
-                if (distSq <= RedirectRadiusSqrd && distSq < closestDistSq)
+                if (distSq <= redirectRadiusSqrd && distSq < closestDistSq)
                 {
                     closestDistSq = distSq;
                     closestEnemy = enemy;

@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileBurstIntervalStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Burst Interval";
             ItemDescription = "Affects time between shots in bursts";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData damageable)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

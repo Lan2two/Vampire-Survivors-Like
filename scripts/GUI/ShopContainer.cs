@@ -13,8 +13,8 @@ namespace SurvivorsGame
         private Button _refundButton;
         private ShopItem _currentItem;
         private ChecksContainer _checksContainer;
-        private GameSaveData gameSaveData;
-        private UpgradeSaveData upgradeSaveData;
+        private GameSaveData _gameSaveData;
+        private UpgradeSaveData _upgradeSaveData;
         public override void _Ready()
         {
             base._Ready();
@@ -28,7 +28,7 @@ namespace SurvivorsGame
             _refundButton = GetNodeOrNull<Button>("%RefundButton");
             _checksContainer = GetNodeOrNull<ChecksContainer>("%ChecksContainer");
 
-            upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
 
             foreach (ShopItem item in _gridContainer.GetChildren())
             {
@@ -42,12 +42,12 @@ namespace SurvivorsGame
         {
             _currentItem = item;
             _itemDisplay.Visible = true;
-            _costLabel.Text = $"{item.cost}";
-            _textureRect.Texture = item.textureRect.Texture;
-            _desciptionLabel.Text = item.strategy.GetDescription();
-            _nameLabel.Text = item.strategy.ItemName;
-            _checksContainer.AddChecks(item.strategy.MaxStackSize);
-            upgradeSaveData.PurchasedUpgrades.TryGetValue(item.strategy.ResourceFile, out int purchasedCount);
+            _costLabel.Text = $"{item.Cost}";
+            _textureRect.Texture = item.TextureRect.Texture;
+            _desciptionLabel.Text = item.Strategy.GetDescription();
+            _nameLabel.Text = item.Strategy.ItemName;
+            _checksContainer.AddChecks(item.Strategy.MaxStackSize);
+            _upgradeSaveData.PurchasedUpgrades.TryGetValue(item.Strategy.ResourceFile, out int purchasedCount);
             for (int i = 0; i < purchasedCount; i++)
             {
                 _checksContainer.ToggleBox(i);
@@ -56,66 +56,66 @@ namespace SurvivorsGame
 
         private void OnUpgrade()
         {
-            if (_currentItem == null || _currentItem.strategy == null)
+            if (_currentItem == null || _currentItem.Strategy == null)
             {
                 GD.PrintErr("Upgrade failed: Current item or strategy is null.");
                 return;
             }
 
-            gameSaveData = SaveSystem.Load<GameSaveData>();
+            _gameSaveData = SaveSystem.Load<GameSaveData>();
 
-            if (gameSaveData.Coins < _currentItem.cost)
+            if (_gameSaveData.Coins < _currentItem.Cost)
             {
                 GD.Print("Not enough coins");
                 return;
             }
 
-            upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
-            string upgradeKey = _currentItem.strategy.ResourceFile;
+            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            string upgradeKey = _currentItem.Strategy.ResourceFile;
             GD.Print($"path: {upgradeKey}");
-            upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
+            _upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
 
-            if (currentCount >= _currentItem.strategy.MaxStackSize)
+            if (currentCount >= _currentItem.Strategy.MaxStackSize)
             {
                 GD.Print("Max Stacks");
                 return;
             }
 
             int newCount = currentCount + 1;
-            upgradeSaveData.PurchasedUpgrades[upgradeKey] = newCount;
+            _upgradeSaveData.PurchasedUpgrades[upgradeKey] = newCount;
             _checksContainer.ToggleBox(newCount - 1);
 
-            gameSaveData.Coins -= _currentItem.cost;
+            _gameSaveData.Coins -= _currentItem.Cost;
 
-            SaveSystem.Save(gameSaveData);
-            SaveSystem.Save(upgradeSaveData);
+            SaveSystem.Save(_gameSaveData);
+            SaveSystem.Save(_upgradeSaveData);
         }
 
 
         private void OnRefund()
         {
-            if (_currentItem == null || _currentItem.strategy == null)
+            if (_currentItem == null || _currentItem.Strategy == null)
             {
                 GD.PrintErr("Refund failed: Current item or strategy is null.");
                 return;
             }
-            gameSaveData = SaveSystem.Load<GameSaveData>();
-            upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
-            string upgradeKey = _currentItem.strategy.ResourceFile;
+            _gameSaveData = SaveSystem.Load<GameSaveData>();
+            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            string upgradeKey = _currentItem.Strategy.ResourceFile;
             GD.Print($"path: {upgradeKey}");
-            upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
+            _upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
             if (currentCount <= 0)
             {
                 GD.Print("No Stacks");
                 return;
             }
-            gameSaveData.Coins += _currentItem.cost * currentCount;
+            _gameSaveData.Coins += _currentItem.Cost * currentCount;
 
-            upgradeSaveData.PurchasedUpgrades[upgradeKey] = 0;
+            _upgradeSaveData.PurchasedUpgrades[upgradeKey] = 0;
             _checksContainer.ToggleAllBoxes(false);
 
-            SaveSystem.Save(gameSaveData);
-            SaveSystem.Save(upgradeSaveData);
+            SaveSystem.Save(_gameSaveData);
+            SaveSystem.Save(_upgradeSaveData);
         }
 
     }

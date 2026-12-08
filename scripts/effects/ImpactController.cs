@@ -83,7 +83,7 @@ namespace SurvivorsGame
                 {
                     Damage = 999
                 };
-                enemy.healthComponent.TakeDamage(attack);
+                enemy.HealthComponent.TakeDamage(attack);
             }
         }
 

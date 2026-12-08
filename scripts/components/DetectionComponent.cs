@@ -6,12 +6,12 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class DetectionComponent : Area2D
     {
-        public CollisionShape2D shape;
-        private bool playerInRange = false;
+        public CollisionShape2D Shape;
+        private bool _playerInRange = false;
 
         public override void _Ready()
         {
-            shape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+            Shape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
             BodyEntered += OnBodyEntered;
             BodyExited += OnBodyExit;
         }
@@ -24,19 +24,19 @@ namespace SurvivorsGame
 
         public void Reset()
         {
-            playerInRange = false;
+            _playerInRange = false;
         }
 
         public bool IsPlayerInRange()
         {
-            return playerInRange;
+            return _playerInRange;
         }
 
         private void OnBodyEntered(Node body)
         {
             if (body is Player)
             {
-                playerInRange = true;
+                _playerInRange = true;
             }
         }
 
@@ -44,7 +44,7 @@ namespace SurvivorsGame
         {
             if (body is Player)
             {
-                playerInRange = false;
+                _playerInRange = false;
             }
         }
     }

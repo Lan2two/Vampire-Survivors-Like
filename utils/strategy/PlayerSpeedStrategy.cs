@@ -11,14 +11,14 @@ namespace SurvivorsGame
 
         public PlayerSpeedStrategy()
         {
-            upgradeType = UpgradeType.Player;
+            UpgradeType = UpgradeType.Player;
             ItemName = "Agility";
             ItemDescription = "More speed";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is PlayerStatsData stats)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

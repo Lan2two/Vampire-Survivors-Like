@@ -25,11 +25,11 @@ namespace SurvivorsGame
 
         public int Total => _total;
 
-        public void AddWork(int Count)
+        public void AddWork(int count)
         {
-            if (Count > 0)
+            if (count > 0)
             {
-                _total += Count;
+                _total += count;
             }
         }
 

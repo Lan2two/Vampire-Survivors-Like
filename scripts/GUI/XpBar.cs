@@ -30,7 +30,7 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            Value = _player.playerXP;
+            Value = _player.PlayerXP;
             if (Value >= MaxValue)
             {
                 LevelUp();
@@ -50,11 +50,11 @@ namespace SurvivorsGame
                 _increment += IncrementIncrease;
                 _level++;
             }
-            _player.playerXP -= (float)MaxValue;
-            Value = _player.playerXP;
+            _player.PlayerXP -= (float)MaxValue;
+            Value = _player.PlayerXP;
             MaxValue += LevelIncrement[_level];
             //GD.Print(LevelIncrement[_level]);
-            Stats.data.Level++;
+            Stats.CurrentData.Level++;
             XpLabel.Text = $"Lvl {_currentLevel}";
             LevelUpEvent?.Invoke();
         }

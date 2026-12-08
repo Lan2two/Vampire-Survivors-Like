@@ -8,8 +8,8 @@ namespace SurvivorsGame
 
         protected override void OnPickup(Player player)
         {
-            player.healthComponent.currentHealth += HPAmount;
-            Stats.data.HealthHealed += HPAmount;
+            player.HealthComponent.CurrentHealth += HPAmount;
+            Stats.CurrentData.HealthHealed += HPAmount;
         }
 
         public override float GetAmount() => HPAmount;

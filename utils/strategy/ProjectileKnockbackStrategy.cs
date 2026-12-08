@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileKnockbackStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Heavier bullets";
             ItemDescription = "Bullet deals more knockback";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData bulletData)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

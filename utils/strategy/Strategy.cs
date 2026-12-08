@@ -33,7 +33,7 @@ namespace SurvivorsGame
         }
 
         [Export] public bool OneShot { get; set; } = false;
-        [Export] public virtual UpgradeType upgradeType { get; set; }
+        [Export] public virtual UpgradeType UpgradeType { get; set; }
 
         public Strategy CreateInstance()
         {

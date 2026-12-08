@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public MeleeSwingSpeedStrategy()
         {
-            upgradeType = UpgradeType.Melee;
+            UpgradeType = UpgradeType.Melee;
             ItemName = "Fast Attacks";
             ItemDescription = "Melee swings faster";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is MeleeWeaponBase meleeWeapon)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

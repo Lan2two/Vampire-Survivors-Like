@@ -6,13 +6,13 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class VelocityComponent : Node
     {
-        [Export] public Area2D area2D { get; private set; }
-        [Export] public CollisionShape2D collisionShape { get; private set; }
+        [Export] public Area2D Area2D { get; private set; }
+        [Export] public CollisionShape2D CollisionShape { get; private set; }
         [Export(PropertyHint.Layers2DPhysics)] public uint WorldCollisionMask { get; private set; } = 1;
         [Export] public bool CollideWithWorld { get; private set; } = false;
-        [Export] public AnimatedSprite2D animatedSprite2D { get; private set; }
-        [Export] public float maxSpeed { get; set; } = 100.0f;
-        [Export] public float acceleration { get; private set; } = 40.0f;
+        [Export] public AnimatedSprite2D AnimatedSprite2D { get; private set; }
+        [Export] public float MaxSpeed { get; set; } = 100.0f;
+        [Export] public float Acceleration { get; private set; } = 40.0f;
         [Export] private bool SpeedVariation { get; set; } = false;
 
         public Vector2 Velocity;
@@ -24,18 +24,18 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
-            if (area2D == null)
+            if (Area2D == null)
             {
                 GD.PrintErr($"{Name}: Area2D is not assigned.");
                 SetPhysicsProcess(false);
                 return;
             }
 
-            if (CollideWithWorld && collisionShape?.Shape != null)
+            if (CollideWithWorld && CollisionShape?.Shape != null)
             {
                 _query = new PhysicsShapeQueryParameters2D
                 {
-                    Shape = collisionShape.Shape,
+                    Shape = CollisionShape.Shape,
                     CollisionMask = WorldCollisionMask,
                     CollideWithBodies = true,
                     CollideWithAreas = false
@@ -44,7 +44,7 @@ namespace SurvivorsGame
 
             if (SpeedVariation)
             {
-                maxSpeed += (float)GD.RandRange(-0.05f, 0.05f) * maxSpeed;
+                MaxSpeed += (float)GD.RandRange(-0.05f, 0.05f) * MaxSpeed;
             }
 
             RecalculateStats();
@@ -75,8 +75,8 @@ namespace SurvivorsGame
                 totalAccelMult *= mod.accelMult;
             }
 
-            CurrentMaxSpeed = maxSpeed * totalSpeedMult;
-            CurrentAcceleration = acceleration * totalAccelMult;
+            CurrentMaxSpeed = MaxSpeed * totalSpeedMult;
+            CurrentAcceleration = Acceleration * totalAccelMult;
         }
 
         public void AccelerateToVelocity(Vector2 velocity)
@@ -104,15 +104,15 @@ namespace SurvivorsGame
 
         public void ApplyVelocityChange(Vector2 velocityChange)
         {
-            if (area2D == null || !IsInstanceValid(area2D)) return;
+            if (Area2D == null || !IsInstanceValid(Area2D)) return;
             Velocity += velocityChange;
         }
 
         public void Move(Vector2 direction)
         {
-            if (direction.X != 0 && animatedSprite2D != null)
+            if (direction.X != 0 && AnimatedSprite2D != null)
             {
-                animatedSprite2D.FlipH = direction.X < 0;
+                AnimatedSprite2D.FlipH = direction.X < 0;
             }
 
             if (direction == Vector2.Zero)
@@ -124,7 +124,7 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            if (area2D == null || !IsInstanceValid(area2D)) return;
+            if (Area2D == null || !IsInstanceValid(Area2D)) return;
 
             Vector2 motion = Velocity * (float)delta;
 
@@ -134,7 +134,7 @@ namespace SurvivorsGame
             }
             else
             {
-                area2D.GlobalPosition += motion;
+                Area2D.GlobalPosition += motion;
             }
 
             Decelerate();
@@ -142,25 +142,25 @@ namespace SurvivorsGame
 
         private void MoveWithSlide(Vector2 motion, float delta)
         {
-            PhysicsDirectSpaceState2D spaceState = area2D.GetWorld2D().DirectSpaceState;
+            PhysicsDirectSpaceState2D spaceState = Area2D.GetWorld2D().DirectSpaceState;
             Vector2 remainingMotion = motion;
 
             for (int slide = 0; slide < 3; slide++)
             {
                 if (remainingMotion.LengthSquared() < 0.0001f) break;
 
-                _query.Transform = collisionShape.GlobalTransform;
+                _query.Transform = CollisionShape.GlobalTransform;
                 _query.Motion = remainingMotion;
 
                 float[] result = spaceState.CastMotion(_query);
                 float safeFraction = result[0];
                 float unsafeFraction = result[1];
 
-                area2D.GlobalPosition += remainingMotion * safeFraction;
+                Area2D.GlobalPosition += remainingMotion * safeFraction;
 
                 if (safeFraction >= 1.0f) break;
 
-                _query.Transform = collisionShape.GlobalTransform.Translated(remainingMotion * unsafeFraction);
+                _query.Transform = CollisionShape.GlobalTransform.Translated(remainingMotion * unsafeFraction);
                 _query.Motion = Vector2.Zero;
 
                 var restInfo = spaceState.GetRestInfo(_query);
@@ -169,7 +169,7 @@ namespace SurvivorsGame
                     Vector2 normal = normalVar.AsVector2();
                     if (normal != Vector2.Zero)
                     {
-                        area2D.GlobalPosition += normal * 0.05f;
+                        Area2D.GlobalPosition += normal * 0.05f;
 
                         remainingMotion = remainingMotion * (1f - safeFraction);
                         remainingMotion = remainingMotion.Slide(normal);

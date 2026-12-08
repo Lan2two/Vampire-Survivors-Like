@@ -14,7 +14,7 @@ namespace SurvivorsGame
         public static event Action AbsorbableUpgrade;
         public static event Action ShopUpgrade;
 
-        private static bool printInvocation = false;
+        private static readonly bool PrintInvocation = false;
 
         public static void InvokeInflictStatus(StatusEffect status)
         {
@@ -35,7 +35,7 @@ namespace SurvivorsGame
                 return;
             }
             string print = "";
-            UpgradeType type = strategy.upgradeType;
+            UpgradeType type = strategy.UpgradeType;
             switch (type)
             {
                 case UpgradeType.Player:
@@ -65,7 +65,7 @@ namespace SurvivorsGame
                 default:
                     break;
             }
-            if (printInvocation)
+            if (PrintInvocation)
                 GD.Print(print);
         }
     }

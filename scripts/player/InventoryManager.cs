@@ -6,15 +6,15 @@ namespace SurvivorsGame
     public partial class InventoryManager : Node
     {
         [Export] public Array<Strategy> UpgradesQueue { get; private set; } = new();
-        [Export] public WeaponController weaponController { get; private set; }
+        [Export] public WeaponController WeaponController { get; private set; }
         [Export] public PackedScene WorldItemScene { get; private set; }
         [Export] public Array<ItemData> Slots { get; private set; } = new();
         [Export] public int MaxSlots { get; private set; } = 8;
 
         public Array<Strategy> Upgrades = new();
 
-        public Node weaponInstance;
-        public WeaponBase currentWeapon;
+        public Node WeaponInstance;
+        public WeaponBase CurrentWeapon;
 
         public bool AddItem(ItemData itemData)
         {
@@ -59,7 +59,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (currentWeapon != null)
+            if (CurrentWeapon != null)
             {
                 DropCurrentWeapon();
             }
@@ -80,53 +80,53 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (weaponController == null || weaponController.handposition == null)
+            if (WeaponController == null || WeaponController.Handposition == null)
             {
                 GD.PrintErr("InventoryManager is missing weaponController or handposition.");
                 return;
             }
 
-            weaponInstance = weapon.WeaponVisualScene.Instantiate();
-            weaponController.handposition.AddChild(weaponInstance);
-            weaponController.weapon = weaponInstance as IWeapon;
+            WeaponInstance = weapon.WeaponVisualScene.Instantiate();
+            WeaponController.Handposition.AddChild(WeaponInstance);
+            WeaponController.Weapon = WeaponInstance as IWeapon;
 
-            if (weaponInstance is IWeaponConfigurable configurableWeapon)
+            if (WeaponInstance is IWeaponConfigurable configurableWeapon)
             {
                 configurableWeapon.Configure(weapon);
             }
 
-            currentWeapon = weapon;
+            CurrentWeapon = weapon;
             GD.Print("Equipped: " + weapon.ItemName);
         }
 
         public void DropCurrentWeapon()
         {
-            if (currentWeapon == null)
+            if (CurrentWeapon == null)
             {
                 return;
             }
 
-            WeaponBase droppedWeapon = currentWeapon;
+            WeaponBase droppedWeapon = CurrentWeapon;
 
-            if (IsInstanceValid(weaponInstance) &&
-                weaponInstance is IUpgradable { currentConfig: WeaponBase upgradedWeapon })
+            if (IsInstanceValid(WeaponInstance) &&
+                WeaponInstance is IUpgradable { CurrentConfig: WeaponBase upgradedWeapon })
             {
                 droppedWeapon = upgradedWeapon;
             }
 
             SpawnWorldItem(droppedWeapon);
 
-            if (IsInstanceValid(weaponInstance))
+            if (IsInstanceValid(WeaponInstance))
             {
-                weaponInstance.QueueFree();
+                WeaponInstance.QueueFree();
             }
 
-            weaponInstance = null;
-            if (weaponController != null)
+            WeaponInstance = null;
+            if (WeaponController != null)
             {
-                weaponController.weapon = null;
+                WeaponController.Weapon = null;
             }
-            currentWeapon = null;
+            CurrentWeapon = null;
         }
 
         public void DropWeapon()

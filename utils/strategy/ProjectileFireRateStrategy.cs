@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileFireRateStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Faster Shooting";
             ItemDescription = "The gun fires more often";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData bulletData)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

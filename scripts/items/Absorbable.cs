@@ -10,33 +10,33 @@ namespace SurvivorsGame
         [Export] private float MergeRadius { get; set; } = 25f;
         [Export] private float CollectRadius { get; set; } = 12f;
         [Export] private float BasePickupRadius { get; set; } = 10f;
-        [Export] private PathfindComponent pathfindComponent { get; set; }
-        [Export] private VelocityComponent velocityComponent { get; set; }
+        [Export] private PathfindComponent PathfindComponent { get; set; }
+        [Export] private VelocityComponent VelocityComponent { get; set; }
 
-        private AbsorbableData baseConfig;
-        public Resource currentConfig { get; set; }
+        private AbsorbableData _baseConfig;
+        public Resource CurrentConfig { get; set; }
 
         public bool SawPlayer;
-        public float detectionRangePercent;
+        public float DetectionRangePercent;
         private float _pickupRadius;
         private CollisionShape2D _collisionShape;
         private Player _player;
 
-        protected bool _isActive = false;
+        protected bool IsActive = false;
         public Action<Absorbable> ReturnToPool { get; set; }
 
-        public static readonly List<Absorbable> _activeAbsorbables = new();
+        public static readonly List<Absorbable> ActiveAbsorbables = new();
 
         public override void _Ready()
         {
             _collisionShape = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
 
-            if (pathfindComponent == null)
+            if (PathfindComponent == null)
             {
                 GD.PrintErr("PathfindComponent not found in Absorbable");
                 return;
             }
-            if (velocityComponent == null)
+            if (VelocityComponent == null)
             {
                 GD.PrintErr("VelocityComponent not found in Absorbable");
                 return;
@@ -44,13 +44,13 @@ namespace SurvivorsGame
 
             _pickupRadius = BasePickupRadius;
 
-            baseConfig = new AbsorbableData()
+            _baseConfig = new AbsorbableData()
             {
                 RadiusBase = BasePickupRadius,
-                MoveSpeedBase = velocityComponent.maxSpeed
+                MoveSpeedBase = VelocityComponent.MaxSpeed
             };
 
-            currentConfig ??= baseConfig;
+            CurrentConfig ??= _baseConfig;
 
             OnUpgrade();
 
@@ -59,7 +59,7 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
-            _activeAbsorbables.Remove(this);
+            ActiveAbsorbables.Remove(this);
             EventBus.AbsorbableUpgrade -= OnUpgrade;
         }
 
@@ -71,13 +71,13 @@ namespace SurvivorsGame
                 return;
             }
             SawPlayer = false;
-            _isActive = true;
-            if (!_activeAbsorbables.Contains(this))
+            IsActive = true;
+            if (!ActiveAbsorbables.Contains(this))
             {
-                _activeAbsorbables.Add(this);
+                ActiveAbsorbables.Add(this);
             }
 
-            velocityComponent?.Stop();
+            VelocityComponent?.Stop();
 
             OnUpgrade();
 
@@ -91,13 +91,13 @@ namespace SurvivorsGame
 
         public virtual void OnDespawn()
         {
-            _isActive = false;
-            _activeAbsorbables.Remove(this);
+            IsActive = false;
+            ActiveAbsorbables.Remove(this);
             SawPlayer = false;
 
             Hide();
             SetDeferred(Node.PropertyName.ProcessMode, (int)ProcessModeEnum.Disabled);
-            velocityComponent?.Stop();
+            VelocityComponent?.Stop();
 
             if (_collisionShape != null)
             {
@@ -107,8 +107,8 @@ namespace SurvivorsGame
 
         public void Despawn()
         {
-            if (!_isActive) return;
-            _isActive = false;
+            if (!IsActive) return;
+            IsActive = false;
 
             if (ReturnToPool != null)
             {
@@ -122,24 +122,24 @@ namespace SurvivorsGame
 
         public void OnUpgrade()
         {
-            currentConfig = baseConfig.Duplicate(true);
-            if (UpgradeManager.Instance == null || currentConfig == null)
+            CurrentConfig = _baseConfig.Duplicate(true);
+            if (UpgradeManager.Instance == null || CurrentConfig == null)
             {
                 return;
             }
 
             UpgradeManager.Instance.ApplyUpgrades(this, UpgradeType.Absorbable);
 
-            if (currentConfig is AbsorbableData activeConfig)
+            if (CurrentConfig is AbsorbableData activeConfig)
             {
                 _pickupRadius = activeConfig.GetStat("Radius").CalculateFinal();
-                velocityComponent.maxSpeed = activeConfig.GetStat("MoveSpeed").CalculateFinal();
+                VelocityComponent.MaxSpeed = activeConfig.GetStat("MoveSpeed").CalculateFinal();
             }
         }
 
         public override void _PhysicsProcess(double delta)
         {
-            if (!_isActive) return;
+            if (!IsActive) return;
 
             if (!IsInstanceValid(_player))
             {
@@ -152,7 +152,7 @@ namespace SurvivorsGame
             if (SawPlayer || distSq <= _pickupRadius * _pickupRadius)
             {
                 SawPlayer = true;
-                pathfindComponent.PathfindToPlayer();
+                PathfindComponent.PathfindToPlayer();
             }
 
             if (distSq <= CollectRadius * CollectRadius)
@@ -166,15 +166,15 @@ namespace SurvivorsGame
         {
             float mergeRadiusSq = MergeRadius * MergeRadius;
             Type targetType = GetType();
-            for (int i = _activeAbsorbables.Count - 1; i >= 0; i--)
+            for (int i = ActiveAbsorbables.Count - 1; i >= 0; i--)
             {
-                Absorbable other = _activeAbsorbables[i];
+                Absorbable other = ActiveAbsorbables[i];
                 if (!IsInstanceValid(other))
                 {
-                    _activeAbsorbables.RemoveAt(i);
+                    ActiveAbsorbables.RemoveAt(i);
                     continue;
                 }
-                if (other == this || !other._isActive || other.SawPlayer || other.GetType() != targetType)
+                if (other == this || !other.IsActive || other.SawPlayer || other.GetType() != targetType)
                 {
                     continue;
                 }

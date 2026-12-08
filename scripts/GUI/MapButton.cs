@@ -4,14 +4,14 @@ namespace SurvivorsGame
 
     public partial class MapButton : TextureButton
     {
-        [Export] public PackedScene packedScene { get; private set; }
+        [Export] public PackedScene PackedScene { get; private set; }
         private AnimationPlayer _optionAnimations;
-        private Panel Border;
+        private Panel _border;
 
         public override void _Ready()
         {
             _optionAnimations = GetNodeOrNull<AnimationPlayer>("%Menus");
-            Border = GetNodeOrNull<Panel>("Panel");
+            _border = GetNodeOrNull<Panel>("Panel");
             SetProcess(false);
             Pressed += OnPressed;
             MouseEntered += OnMouseEntered;
@@ -21,17 +21,17 @@ namespace SurvivorsGame
         private void OnPressed()
         {
             _optionAnimations.PlayBackwards("game");
-            SceneLoader.Instance.LoadScene(packedScene.ResourcePath, true);
+            SceneLoader.Instance.LoadScene(PackedScene.ResourcePath, true);
         }
 
         private void OnMouseEntered()
         {
-            Border.Visible = true;
+            _border.Visible = true;
         }
 
         private void OnMouseExited()
         {
-            Border.Visible = false;
+            _border.Visible = false;
         }
     }
 }

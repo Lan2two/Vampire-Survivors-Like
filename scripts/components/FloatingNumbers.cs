@@ -5,13 +5,13 @@ namespace SurvivorsGame
     public partial class FloatingNumbers : Node2D
     {
         private const double FadeDelay = 0.3;
-        private Label damageLabel;
-        private Vector2 startPosition;
-        private Vector2 targetPosition;
-        private double elapsed;
-        private double movementDuration;
-        private double fadeDuration;
-        private bool animationStarted;
+        private Label _damageLabel;
+        private Vector2 _startPosition;
+        private Vector2 _targetPosition;
+        private double _elapsed;
+        private double _movementDuration;
+        private double _fadeDuration;
+        private bool _animationStarted;
 
         public void DisplayDamage(Attack attackData, double targetDuration, double duration)
         {
@@ -22,41 +22,41 @@ namespace SurvivorsGame
                 return;
             }
 
-            damageLabel = GetChild(0) as Label;
+            _damageLabel = GetChild(0) as Label;
             if (attackData.Crit)
             {
-                damageLabel.AddThemeColorOverride("font_color", Colors.Yellow);
+                _damageLabel.AddThemeColorOverride("font_color", Colors.Yellow);
             }
-            damageLabel.SetDeferred("text", FormatDamage(attackData.Damage));
-            startPosition = Position;
-            targetPosition = startPosition + new Vector2(GD.RandRange(-30, 30), -35);
-            movementDuration = targetDuration;
-            fadeDuration = duration;
-            animationStarted = true;
+            _damageLabel.SetDeferred("text", FormatDamage(attackData.Damage));
+            _startPosition = Position;
+            _targetPosition = _startPosition + new Vector2(GD.RandRange(-30, 30), -35);
+            _movementDuration = targetDuration;
+            _fadeDuration = duration;
+            _animationStarted = true;
         }
 
         public override void _Process(double delta)
         {
-            if (!animationStarted)
+            if (!_animationStarted)
             {
                 return;
             }
 
-            elapsed += delta;
+            _elapsed += delta;
 
-            float movementProgress = movementDuration <= 0
+            float movementProgress = _movementDuration <= 0
                 ? 1f
-                : Mathf.Clamp((float)(elapsed / movementDuration), 0f, 1f);
+                : Mathf.Clamp((float)(_elapsed / _movementDuration), 0f, 1f);
             float easedMovement = 1f - Mathf.Pow(1f - movementProgress, 2f);
-            Position = startPosition.Lerp(targetPosition, easedMovement);
+            Position = _startPosition.Lerp(_targetPosition, easedMovement);
 
-            float fadeProgress = fadeDuration <= 0
+            float fadeProgress = _fadeDuration <= 0
                 ? 1f
-                : Mathf.Clamp((float)((elapsed - FadeDelay) / fadeDuration), 0f, 1f);
+                : Mathf.Clamp((float)((_elapsed - FadeDelay) / _fadeDuration), 0f, 1f);
             Color color = Modulate;
             Modulate = new Color(color.R, color.G, color.B, 1f - fadeProgress);
 
-            if (elapsed >= System.Math.Max(movementDuration, FadeDelay + fadeDuration))
+            if (_elapsed >= System.Math.Max(_movementDuration, FadeDelay + _fadeDuration))
             {
                 QueueFree();
             }

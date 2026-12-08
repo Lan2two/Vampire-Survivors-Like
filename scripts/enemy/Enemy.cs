@@ -11,16 +11,16 @@ namespace SurvivorsGame
         public float CurrentRadius;
         public float XpAmount = 1f;
         public float CoinAmount = 5f;
-        public AnimatedSprite2D animatedSprite;
-        public CollisionShape2D collisionbox;
-        public HealthComponent healthComponent;
-        public VelocityComponent velocityComponent;
-        public EnemyDeath enemyDeath;
-        public StateMachine stateMachine;
-        public KnockbackComponent knockbackComponent;
-        public StatusManager statusManager;
-        public HurtboxComponent hurtbox;
-        public HurtboxComponent Hurtbox => hurtbox;
+        public AnimatedSprite2D AnimatedSprite;
+        public CollisionShape2D Collisionbox;
+        public HealthComponent HealthComponent;
+        public VelocityComponent VelocityComponent;
+        public EnemyDeath EnemyDeath;
+        public StateMachine StateMachine;
+        public KnockbackComponent KnockbackComponent;
+        public StatusManager StatusManager;
+        public HurtboxComponent HurtboxComponent;
+        public HurtboxComponent Hurtbox => HurtboxComponent;
 
         public static int Alive = 0;
         public static int DespawnCounter = 0;
@@ -32,41 +32,41 @@ namespace SurvivorsGame
         private uint _defaultMask;
         private float _baseRadius;
 
-        private double timer;
+        private double _timer;
 
-        public static readonly List<Enemy> _activeEnemies = new();
+        public static readonly List<Enemy> ActiveEnemies = new();
 
         public override void _Ready()
         {
             _defaultLayer = CollisionLayer;
             _defaultMask = CollisionMask;
 
-            animatedSprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
-            collisionbox = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
-            healthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
-            velocityComponent = GetNodeOrNull<VelocityComponent>("VelocityComponent");
-            stateMachine = GetNodeOrNull<StateMachine>("StateMachine");
-            enemyDeath = GetNodeOrNull<EnemyDeath>("StateMachine/Death");
-            knockbackComponent = GetNodeOrNull<KnockbackComponent>("KnockbackComponent");
-            statusManager = GetNodeOrNull<StatusManager>("StatusManager");
-            hurtbox = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
+            AnimatedSprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+            Collisionbox = GetNodeOrNull<CollisionShape2D>("CollisionShape2D");
+            HealthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
+            VelocityComponent = GetNodeOrNull<VelocityComponent>("VelocityComponent");
+            StateMachine = GetNodeOrNull<StateMachine>("StateMachine");
+            EnemyDeath = GetNodeOrNull<EnemyDeath>("StateMachine/Death");
+            KnockbackComponent = GetNodeOrNull<KnockbackComponent>("KnockbackComponent");
+            StatusManager = GetNodeOrNull<StatusManager>("StatusManager");
+            HurtboxComponent = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
 
-            if (collisionbox?.Shape is CircleShape2D circle)
+            if (Collisionbox?.Shape is CircleShape2D circle)
             {
-                collisionbox.Shape = (Shape2D)circle.Duplicate();
+                Collisionbox.Shape = (Shape2D)circle.Duplicate();
                 _baseRadius = circle.Radius;
             }
 
-            if (healthComponent != null)
+            if (HealthComponent != null)
             {
-                healthComponent.FinalDamageEvent += TrackDamage;
+                HealthComponent.FinalDamageEvent += TrackDamage;
             }
         }
 
         public override void _ExitTree()
         {
-            _activeEnemies.Remove(this);
-            if (healthComponent != null) healthComponent.FinalDamageEvent -= TrackDamage;
+            ActiveEnemies.Remove(this);
+            if (HealthComponent != null) HealthComponent.FinalDamageEvent -= TrackDamage;
             if (IsActive) Alive--;
         }
 
@@ -80,9 +80,9 @@ namespace SurvivorsGame
 
         public override void _PhysicsProcess(double delta)
         {
-            timer -= delta;
-            if (timer > 0) return;
-            timer = 1;
+            _timer -= delta;
+            if (_timer > 0) return;
+            _timer = 1;
             if (GlobalPosition.DistanceSquaredTo(this.GetPlayer().GlobalPosition) > DespawnRadius * DespawnRadius)
             {
                 DespawnCounter++;
@@ -105,25 +105,25 @@ namespace SurvivorsGame
                 AddToGroup("enemies");
                 if (_defaultLayer != 0) CollisionLayer = _defaultLayer;
                 if (_defaultMask != 0) CollisionMask = _defaultMask;
-                enemyDeath?.Reset();
-                stateMachine?.Reset();
-                knockbackComponent?.Reset();
-                hurtbox?.Reset();
-                if (!_activeEnemies.Contains(this))
+                EnemyDeath?.Reset();
+                StateMachine?.Reset();
+                KnockbackComponent?.Reset();
+                HurtboxComponent?.Reset();
+                if (!ActiveEnemies.Contains(this))
                 {
-                    _activeEnemies.Add(this);
+                    ActiveEnemies.Add(this);
                 }
             }
             else
             {
-                statusManager?._activeStatuses.Clear();
+                StatusManager?.ActiveStatuses.Clear();
                 RemoveFromGroup("enemies");
-                _activeEnemies.Remove(this);
+                ActiveEnemies.Remove(this);
                 CollisionLayer = 0;
                 CollisionMask = 0;
             }
 
-            velocityComponent?.Stop();
+            VelocityComponent?.Stop();
             ToggleColliders(this, active);
         }
 
@@ -145,13 +145,13 @@ namespace SurvivorsGame
 
         public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f, float xpAmount = 2f, float scale = 1f, Color color = default)
         {
-            if (healthComponent == null || velocityComponent == null || animatedSprite == null) return;
+            if (HealthComponent == null || VelocityComponent == null || AnimatedSprite == null) return;
 
             float safeScale = scale <= 0f ? 1f : scale;
-            healthComponent.maxHealth = hp;
-            healthComponent.currentHealth = hp;
-            healthComponent.Defense = defense;
-            velocityComponent.maxSpeed = maxSpeed;
+            HealthComponent.MaxHealth = hp;
+            HealthComponent.CurrentHealth = hp;
+            HealthComponent.Defense = defense;
+            VelocityComponent.MaxSpeed = maxSpeed;
             Modulate = color == default ? Colors.White : color;
             CoinAmount = coinAmount;
             XpAmount = xpAmount;
@@ -167,6 +167,6 @@ namespace SurvivorsGame
             }
         }
 
-        private void TrackDamage(Attack attack) => Stats.data.DamageDealt += attack.Damage;
+        private void TrackDamage(Attack attack) => Stats.CurrentData.DamageDealt += attack.Damage;
     }
 }

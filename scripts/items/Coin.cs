@@ -11,7 +11,7 @@ namespace SurvivorsGame
 
         protected override void OnPickup(Player player)
         {
-            Stats.data.Coins += CoinAmount;
+            Stats.CurrentData.Coins += CoinAmount;
             CoinPickup?.Invoke();
         }
 

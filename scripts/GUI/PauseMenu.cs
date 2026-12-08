@@ -8,7 +8,7 @@ namespace SurvivorsGame
         private Button _restartButton;
         private Button _mainMenuButton;
         private Label _pauseLabel;
-        private bool Paused;
+        private bool _paused;
 
         public override void _Ready()
         {
@@ -53,8 +53,8 @@ namespace SurvivorsGame
         {
             if (Input.IsActionJustPressed("pause"))
             {
-                Paused = !Paused;
-                PauseGame(Paused);
+                _paused = !_paused;
+                PauseGame(_paused);
             }
         }
 

@@ -5,28 +5,28 @@ namespace SurvivorsGame
     public partial class RollDisplay : TextureProgressBar
     {
 
-        private Roll roll;
+        private Roll _roll;
         public override void _Ready()
         {
-            roll = this.GetPlayer().rollState;
-            if (roll == null)
+            _roll = this.GetPlayer().RollState;
+            if (_roll == null)
             {
                 SetProcess(false);
                 return;
             }
             Visible = true;
             Step = 0.01;
-            MaxValue = roll.rollCooldown;
+            MaxValue = _roll.RollCooldown;
         }
 
         public override void _Process(double delta)
         {
-            if (roll == null)
+            if (_roll == null)
             {
                 return;
             }
-            roll.timer -= delta;
-            Value = roll.timer;
+            _roll.Timer -= delta;
+            Value = _roll.Timer;
         }
 
     }

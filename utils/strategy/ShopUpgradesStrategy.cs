@@ -6,7 +6,7 @@ namespace SurvivorsGame
     {
         public ShopUpgradesStrategy()
         {
-            upgradeType = UpgradeType.Shop;
+            UpgradeType = UpgradeType.Shop;
             ItemName = "More Buttons";
             ItemDescription = "Adds another choice upon upgrading";
             MaxStackSize = 2;

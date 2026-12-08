@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class InteractableComponent : Area2D
     {
-        [Export] public string interactName { get; set; } = "";
-        [Export] public bool isInteractable { get; set; } = true;
+        [Export] public string InteractName { get; set; } = "";
+        [Export] public bool IsInteractable { get; set; } = true;
         [Signal] public delegate void InteractEventHandler();
 
         public InteractableComponent()

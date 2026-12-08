@@ -4,28 +4,28 @@ namespace SurvivorsGame
 
     public partial class GameContainer : SubMenuContainer
     {
-        private CarouselMenuContainer mapSelect;
-        private Button leftButton;
-        private Button rightButton;
+        private CarouselMenuContainer _mapSelect;
+        private Button _leftButton;
+        private Button _rightButton;
         public override void _Ready()
         {
             base._Ready();
-            mapSelect = GetNodeOrNull<CarouselMenuContainer>("%MapSelectCarousel");
-            leftButton = GetNodeOrNull<Button>("%LeftButton");
-            rightButton = GetNodeOrNull<Button>("%RightButton");
+            _mapSelect = GetNodeOrNull<CarouselMenuContainer>("%MapSelectCarousel");
+            _leftButton = GetNodeOrNull<Button>("%LeftButton");
+            _rightButton = GetNodeOrNull<Button>("%RightButton");
 
-            leftButton.Pressed += LeftButton;
-            rightButton.Pressed += RightButton;
+            _leftButton.Pressed += LeftButton;
+            _rightButton.Pressed += RightButton;
         }
 
         private void LeftButton()
         {
-            mapSelect.MoveLeft();
+            _mapSelect.MoveLeft();
         }
 
         private void RightButton()
         {
-            mapSelect.MoveRight();
+            _mapSelect.MoveRight();
         }
     }
 }

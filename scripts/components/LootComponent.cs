@@ -12,8 +12,8 @@ namespace SurvivorsGame
         [Export] private float HealthDropRate { get; set; } = .1f;
         [Export] private float CoinDroprate { get; set; } = 1f;
         [Export] private float LootDropRate { get; set; } = .05f;
-        [Export] private Enemy enemy { get; set; }
-        [Export] private EnemyDeath deathState { get; set; }
+        [Export] private Enemy Enemy { get; set; }
+        [Export] private EnemyDeath DeathState { get; set; }
         [Export] private PackedScene XpOrbScene { get; set; }
         [Export] private PackedScene HpOrbScene { get; set; }
         [Export] private PackedScene CoinScene { get; set; }
@@ -22,16 +22,16 @@ namespace SurvivorsGame
         private const int InitialHpPool = 30;
         private const int InitialCoinPool = 30;
 
-        private Node currentScene;
+        private Node _currentScene;
 
         public override void _Ready()
         {
-            if (deathState == null)
+            if (DeathState == null)
             {
                 GD.PrintErr("EnemyDeath unassigned in LootComponent.");
                 return;
             }
-            if (enemy == null)
+            if (Enemy == null)
             {
                 GD.PrintErr("Enemy unassigned in LootComponent.");
                 return;
@@ -42,37 +42,37 @@ namespace SurvivorsGame
                 return;
             }
 
-            currentScene = GetTree().CurrentScene;
-            deathState.OnDeath += _OnDeath;
+            _currentScene = GetTree().CurrentScene;
+            DeathState.OnDeath += OnDeath;
         }
 
         public override void _ExitTree()
         {
-            if (deathState != null)
+            if (DeathState != null)
             {
-                deathState.OnDeath -= _OnDeath;
+                DeathState.OnDeath -= OnDeath;
             }
         }
 
         private ObjectPool<Absorbable> GetOrCreatePool(PackedScene scene)
         {
-            if (!IsInstanceValid(currentScene))
+            if (!IsInstanceValid(_currentScene))
             {
-                currentScene = GetTree().CurrentScene;
+                _currentScene = GetTree().CurrentScene;
             }
-            if (currentScene == null || PoolManager.Instance == null)
+            if (_currentScene == null || PoolManager.Instance == null)
             {
                 return null;
             }
 
-            return PoolManager.Instance.GetPool<Absorbable>(scene, currentScene);
+            return PoolManager.Instance.GetPool<Absorbable>(scene, _currentScene);
         }
 
-        private void _OnDeath()
+        private void OnDeath()
         {
-            DropAbsorbable(XpOrbScene, XpDropRate, enemy.XpAmount);
+            DropAbsorbable(XpOrbScene, XpDropRate, Enemy.XpAmount);
             DropAbsorbable(HpOrbScene, HealthDropRate);
-            DropAbsorbable(CoinScene, CoinDroprate, enemy.CoinAmount);
+            DropAbsorbable(CoinScene, CoinDroprate, Enemy.CoinAmount);
             DropItem(LootDropRate);
         }
 
@@ -104,7 +104,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            instance.GlobalPosition = enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
+            instance.GlobalPosition = Enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
             instance.SetAmount(amount);
             instance.ReturnToPool = pool.Return;
             instance.OnSpawn();
@@ -136,19 +136,19 @@ namespace SurvivorsGame
                 return null;
             }
 
-            if (!IsInstanceValid(currentScene))
+            if (!IsInstanceValid(_currentScene))
             {
-                currentScene = GetTree().CurrentScene;
+                _currentScene = GetTree().CurrentScene;
             }
-            if (currentScene == null)
+            if (_currentScene == null)
             {
                 sceneInstance.Free();
                 GD.PrintErr("LootComponent cannot drop loot because there is no current scene.");
                 return null;
             }
 
-            sceneInstance.GlobalPosition = enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
-            currentScene.CallDeferred(Node.MethodName.AddChild, sceneInstance);
+            sceneInstance.GlobalPosition = Enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
+            _currentScene.CallDeferred(Node.MethodName.AddChild, sceneInstance);
             return sceneInstance;
         }
 

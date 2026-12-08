@@ -8,9 +8,9 @@ namespace SurvivorsGame
     {
         Dictionary<string, States> _states = new(StringComparer.OrdinalIgnoreCase);
         Dictionary<string, Interrupt> _interrupts = new(StringComparer.OrdinalIgnoreCase);
-        States currentState;
-        [Export] States startingState { get; set; }
-        public AnimatedSprite2D animatedSprite;
+        States _currentState;
+        [Export] States StartingState { get; set; }
+        public AnimatedSprite2D AnimatedSprite;
 
         public override void _Ready()
         {
@@ -26,37 +26,37 @@ namespace SurvivorsGame
                 {
                     string stateName = state.Name.ToString();
                     _states.Add(stateName, state);
-                    state.stateChanged += OnStateChanged;
+                    state.StateChanged += OnStateChanged;
                 }
             }
-            if (startingState != null)
+            if (StartingState != null)
             {
-                currentState = startingState;
+                _currentState = StartingState;
                 CallDeferred(nameof(EnterCurrentState));
             }
         }
 
         private void EnterCurrentState()
         {
-            currentState?.Enter();
+            _currentState?.Enter();
         }
 
         public void Reset()
         {
-            if (startingState == null) return;
-            currentState?.Exit();
-            currentState = startingState;
-            currentState.Enter();
+            if (StartingState == null) return;
+            _currentState?.Exit();
+            _currentState = StartingState;
+            _currentState.Enter();
         }
 
         public override void _Process(double delta)
         {
-            currentState?.Update(delta);
+            _currentState?.Update(delta);
         }
 
         public override void _PhysicsProcess(double delta)
         {
-            currentState?.PhysicsUpdate(delta);
+            _currentState?.PhysicsUpdate(delta);
         }
 
         private void OnInterruptTriggered(Interrupt interrupt, string interruptName)
@@ -66,7 +66,7 @@ namespace SurvivorsGame
 
         private void OnStateChanged(States callingState, string newStateName)
         {
-            if (callingState != currentState) return;
+            if (callingState != _currentState) return;
             ChangeState(newStateName);
         }
 
@@ -77,16 +77,16 @@ namespace SurvivorsGame
                 GD.PrintErr("State not found: " + newStateName);
                 return;
             }
-            currentState.Exit();
-            currentState = newState;
-            currentState.Enter();
+            _currentState.Exit();
+            _currentState = newState;
+            _currentState.Enter();
         }
 
         public override void _ExitTree()
         {
             foreach (States state in _states.Values)
             {
-                state.stateChanged -= OnStateChanged;
+                state.StateChanged -= OnStateChanged;
             }
             foreach (Interrupt interrupt in _interrupts.Values)
             {

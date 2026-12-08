@@ -6,7 +6,7 @@ namespace SurvivorsGame
     {
         public override void _Ready()
         {
-            Text = $"Coins: {Stats.data.Coins}";
+            Text = $"Coins: {Stats.CurrentData.Coins}";
             Coin.CoinPickup += UpdateCounter;
         }
 
@@ -17,7 +17,7 @@ namespace SurvivorsGame
 
         private void UpdateCounter()
         {
-            Text = $"Coins: {Stats.data.Coins}";
+            Text = $"Coins: {Stats.CurrentData.Coins}";
         }
 
 

@@ -5,49 +5,49 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class KnockbackComponent : Node
     {
-        [Export] private HealthComponent healthComponent { get; set; }
-        [Export] private VelocityComponent velocityComponent { get; set; }
-        [Export] private Area2D characterBody { get; set; }
-        [Export] private double resetDuration { get; set; } = 10.0;
+        [Export] private HealthComponent HealthComponent { get; set; }
+        [Export] private VelocityComponent VelocityComponent { get; set; }
+        [Export] private Area2D CharacterBody { get; set; }
+        [Export] private double ResetDuration { get; set; } = 10.0;
 
-        private double timer;
-        private int knockbackCount;
+        private double _timer;
+        private int _knockbackCount;
 
         public override void _Ready()
         {
-            if (healthComponent == null)
+            if (HealthComponent == null)
             {
                 GD.PrintErr("HealthComponent unset in KnockbackComponent");
                 return;
             }
-            if (velocityComponent == null)
+            if (VelocityComponent == null)
             {
                 GD.PrintErr("VelocityComponent unset in KnockbackComponent");
                 return;
             }
-            if (characterBody == null)
+            if (CharacterBody == null)
             {
                 GD.PrintErr("CharacterBody unset in KnockbackComponent");
                 return;
             }
 
-            healthComponent.FinalDamageEvent += TakeKnockback;
+            HealthComponent.FinalDamageEvent += TakeKnockback;
         }
 
         public override void _ExitTree()
         {
-            if (healthComponent != null)
+            if (HealthComponent != null)
             {
-                healthComponent.FinalDamageEvent -= TakeKnockback;
+                HealthComponent.FinalDamageEvent -= TakeKnockback;
             }
         }
 
         public override void _PhysicsProcess(double delta)
         {
-            if (knockbackCount > 0)
+            if (_knockbackCount > 0)
             {
-                timer -= delta;
-                if (timer <= 0)
+                _timer -= delta;
+                if (_timer <= 0)
                 {
                     Reset();
                 }
@@ -56,25 +56,25 @@ namespace SurvivorsGame
 
         public void Reset()
         {
-            timer = 0;
-            knockbackCount = 0;
+            _timer = 0;
+            _knockbackCount = 0;
         }
 
         private void TakeKnockback(Attack attackData)
         {
-            if (velocityComponent == null || characterBody == null)
+            if (VelocityComponent == null || CharacterBody == null)
             {
                 return;
             }
 
-            timer = resetDuration;
+            _timer = ResetDuration;
 
-            Vector2 pushDirection = (characterBody.GlobalPosition - attackData.GlobalPosition).Normalized();
-            float diminishingMultiplier = 1f / (knockbackCount * 0.5f + 1f);
+            Vector2 pushDirection = (CharacterBody.GlobalPosition - attackData.GlobalPosition).Normalized();
+            float diminishingMultiplier = 1f / (_knockbackCount * 0.5f + 1f);
             Vector2 knockbackVelocity = pushDirection * attackData.KnockbackForce * diminishingMultiplier;
 
-            knockbackCount++;
-            velocityComponent.ApplyVelocityChange(knockbackVelocity);
+            _knockbackCount++;
+            VelocityComponent.ApplyVelocityChange(knockbackVelocity);
         }
     }
 }

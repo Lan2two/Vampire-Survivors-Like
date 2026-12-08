@@ -32,20 +32,20 @@ namespace SurvivorsGame
 
         private void OnGameOver()
         {
-            TimeSpan time = TimeSpan.FromSeconds(Stats.data.Seconds);
+            TimeSpan time = TimeSpan.FromSeconds(Stats.CurrentData.Seconds);
             string[] stats =
             [
                 $"Time Elapsed: {time.Hours:D2}:{time.Minutes:D2}:{time.Seconds:D2}",
-                $"Coins Collected: {Stats.data.Coins}",
-                $"Enemies Killed: {Stats.data.EnemiesKilled}",
-                $"Level: {Stats.data.Level}",
-                $"XP Collected: {(int)Stats.data.totalXP}",
-                $"Damage Dealt: {(int)Stats.data.DamageDealt}",
-                $"Damage Taken: {(int)Stats.data.DamageTaken}",
-                $"Health Healed: {(int)Stats.data.HealthHealed}",
-                $"Max Health: {(int)_player.healthComponent.maxHealth}",
-                $"Max Speed: {(int)_player.velocityComponent.maxSpeed}",
-                $"Campfires Lit: {Stats.data.CampfiresLit}"
+                $"Coins Collected: {Stats.CurrentData.Coins}",
+                $"Enemies Killed: {Stats.CurrentData.EnemiesKilled}",
+                $"Level: {Stats.CurrentData.Level}",
+                $"XP Collected: {(int)Stats.CurrentData.TotalXP}",
+                $"Damage Dealt: {(int)Stats.CurrentData.DamageDealt}",
+                $"Damage Taken: {(int)Stats.CurrentData.DamageTaken}",
+                $"Health Healed: {(int)Stats.CurrentData.HealthHealed}",
+                $"Max Health: {(int)_player.HealthComponent.MaxHealth}",
+                $"Max Speed: {(int)_player.VelocityComponent.MaxSpeed}",
+                $"Campfires Lit: {Stats.CurrentData.CampfiresLit}"
             ];
             _statsLabel.Text = string.Join(System.Environment.NewLine, stats);
         }

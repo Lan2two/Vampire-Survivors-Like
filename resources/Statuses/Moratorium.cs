@@ -6,21 +6,21 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class Moratorium : StatusEffect
     {
-        private PackedScene DisplayScene = GD.Load<PackedScene>("res://scenes/Status_Display.tscn");
-        [Export] private float moratoriumMultiplier { get; set; } = 1.5f;
+        private PackedScene _displayScene = GD.Load<PackedScene>("res://scenes/Status_Display.tscn");
+        [Export] private float MoratoriumMultiplier { get; set; } = 1.5f;
         public override string StatusName { get; set; } = "Moratorium";
 
-        private const float _explosionTimerOffsets = 0.01f;
-        private Array<float> StoredDamage = new();
-        private StatusDisplay statusDisplay;
-        private bool triggered;
+        private const float ExplosionTimerOffsets = 0.01f;
+        private Array<float> _storedDamage = new();
+        private StatusDisplay _statusDisplay;
+        private bool _triggered;
 
         private HealthComponent _healthComponent;
 
         private void StoreDamage(Attack attack)
         {
-            if (triggered) return;
-            StoredDamage.Add(attack.Damage);
+            if (_triggered) return;
+            _storedDamage.Add(attack.Damage);
             attack.Damage = 0;
         }
 
@@ -28,16 +28,16 @@ namespace SurvivorsGame
         {
             if (!IsInstanceValid(node)) return;
             _healthComponent = node.GetComponent<HealthComponent>();
-            if (DisplayScene == null)
+            if (_displayScene == null)
             {
                 GD.PrintErr("Display Scene unset");
             }
-            statusDisplay = DisplayScene.Instantiate<StatusDisplay>();
-            if (statusDisplay == null || statusDisplay is not StatusDisplay) return;
+            _statusDisplay = _displayScene.Instantiate<StatusDisplay>();
+            if (_statusDisplay == null || _statusDisplay is not StatusDisplay) return;
             Callable.From(() =>
             {
-                node.AddChild(statusDisplay);
-                statusDisplay.SetUp(this, node);
+                node.AddChild(_statusDisplay);
+                _statusDisplay.SetUp(this, node);
             }).CallDeferred();
 
             if (_healthComponent != null)
@@ -49,19 +49,19 @@ namespace SurvivorsGame
         public override void OnExpire(Node node)
         {
             if (!IsInstanceValid(node)) return;
-            triggered = true;
-            for (int i = 0; i < StoredDamage.Count; i++)
+            _triggered = true;
+            for (int i = 0; i < _storedDamage.Count; i++)
             {
                 if (!IsInstanceValid(this) || !IsInstanceValid(_healthComponent)) return;
-                float damage = StoredDamage[i] * moratoriumMultiplier;
-                node.GetTree().CreateTimer(_explosionTimerOffsets * i).Timeout += () =>
+                float damage = _storedDamage[i] * MoratoriumMultiplier;
+                node.GetTree().CreateTimer(ExplosionTimerOffsets * i).Timeout += () =>
                 {
                     if (!IsInstanceValid(_healthComponent)) return;
                     Attack attack = new() { Damage = damage, Crit = true };
                     _healthComponent.TakeDamage(attack);
                 };
             }
-            statusDisplay.QueueFree();
+            _statusDisplay.QueueFree();
             if (_healthComponent != null)
             {
                 _healthComponent.InitalDamageEvent -= StoreDamage;

@@ -4,25 +4,25 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class SubMenuContainer : Control
     {
-        [Export] public string animName { get; protected set; }
-        public Button _backButton;
+        [Export] public string AnimName { get; protected set; }
+        public Button BackButton;
         private AnimationPlayer _menuAnimation;
         private AnimationPlayer _optionAnimations;
         private CarouselMenuContainer _mainMenuContainer;
         public override void _Ready()
         {
-            _backButton = GetNodeOrNull<Button>("BackButton");
+            BackButton = GetNodeOrNull<Button>("BackButton");
             _menuAnimation = GetNodeOrNull<AnimationPlayer>("%MainMenu");
             _optionAnimations = GetNodeOrNull<AnimationPlayer>("%Menus");
             _mainMenuContainer = GetNode<CarouselMenuContainer>("%CarouselMenu");
-            _backButton.Pressed += BackButton;
+            BackButton.Pressed += OnBackButton;
         }
 
-        public virtual void BackButton()
+        public virtual void OnBackButton()
         {
-            GD.Print(animName);
+            GD.Print(AnimName);
             _mainMenuContainer.ResetMouseHoverSuppression();
-            _optionAnimations.PlayBackwards(animName);
+            _optionAnimations.PlayBackwards(AnimName);
             _menuAnimation.Play("fade");
         }
 

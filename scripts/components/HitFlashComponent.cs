@@ -6,10 +6,10 @@ namespace SurvivorsGame
     public partial class HitFlashComponent : Node
     {
         [Export] AnimatedSprite2D Sprite { get; set; }
-        [Export] HealthComponent healthComponent { get; set; }
-        [Export] Color flashColor { get; set; } = new Color(1, 0, 0); // Red flash color
-        [Export] float hitFlashDuration { get; set; } = 0.1f;
-        [Export] float healFlashDuartion { get; set; } = 0.3f;
+        [Export] HealthComponent HealthComponent { get; set; }
+        [Export] Color FlashColor { get; set; } = new Color(1, 0, 0); // Red flash color
+        [Export] float HitFlashDuration { get; set; } = 0.1f;
+        [Export] float HealFlashDuartion { get; set; } = 0.3f;
         private Tween _flashTween;
         public override void _Ready()
         {
@@ -18,27 +18,27 @@ namespace SurvivorsGame
                 GD.PrintErr("Sprite not assigned in HitFlashComponent.");
                 return;
             }
-            if (healthComponent == null)
+            if (HealthComponent == null)
             {
                 GD.PrintErr("HealthComponent not assigned in HitFlashComponent.");
                 return;
             }
-            healthComponent.FinalDamageEvent += Flash;
+            HealthComponent.FinalDamageEvent += Flash;
         }
 
         public override void _ExitTree()
         {
-            if (healthComponent != null)
+            if (HealthComponent != null)
             {
-                healthComponent.FinalDamageEvent -= Flash;
+                HealthComponent.FinalDamageEvent -= Flash;
             }
         }
 
 
         private void Flash(Attack attackData)
         {
-            Color _targetColor;
-            float _targetDuration;
+            Color targetColor;
+            float targetDuration;
             if (Sprite == null)
             {
                 return;
@@ -50,19 +50,19 @@ namespace SurvivorsGame
             }
             if (attackData.HitFlash == default)
             {
-                _targetColor = flashColor;
-                _targetDuration = hitFlashDuration;
+                targetColor = FlashColor;
+                targetDuration = HitFlashDuration;
             }
             else
             {
-                _targetColor = attackData.HitFlash;
-                _targetDuration = attackData.FlashDuration;
+                targetColor = attackData.HitFlash;
+                targetDuration = attackData.FlashDuration;
             }
             _flashTween = CreateTween();
-            _flashTween.TweenProperty(Sprite, "self_modulate", _targetColor, hitFlashDuration)
+            _flashTween.TweenProperty(Sprite, "self_modulate", targetColor, HitFlashDuration)
                 .SetTrans(Tween.TransitionType.Sine)
                 .SetEase(Tween.EaseType.InOut);
-            _flashTween.TweenProperty(Sprite, "self_modulate", Colors.White, _targetDuration)
+            _flashTween.TweenProperty(Sprite, "self_modulate", Colors.White, targetDuration)
                 .SetTrans(Tween.TransitionType.Sine)
                 .SetEase(Tween.EaseType.InOut);
 

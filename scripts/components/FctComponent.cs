@@ -5,47 +5,47 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class FctComponent : Node2D
     {
-        [Export] private HealthComponent healthComponent { get; set; }
-        [Export] private double targetDuration { get; set; } = 0.7;
-        [Export] private double fadeDuration { get; set; } = 0.6;
+        [Export] private HealthComponent HealthComponent { get; set; }
+        [Export] private double TargetDuration { get; set; } = 0.7;
+        [Export] private double FadeDuration { get; set; } = 0.6;
 
-        private PackedScene damageLabelScene;
+        private PackedScene _damageLabelScene;
         public override void _Ready()
         {
-            if (healthComponent == null)
+            if (HealthComponent == null)
             {
                 GD.PrintErr("HealthComponent not assigned in FctComponent.");
                 return;
             }
 
-            damageLabelScene = GD.Load<PackedScene>("res://scenes/floating_numbers.tscn");
-            if (damageLabelScene == null)
+            _damageLabelScene = GD.Load<PackedScene>("res://scenes/floating_numbers.tscn");
+            if (_damageLabelScene == null)
             {
                 GD.PrintErr("Could not load res://scenes/floating_numbers.tscn.");
                 return;
             }
 
-            healthComponent.FinalDamageEvent += DisplayDamage;
+            HealthComponent.FinalDamageEvent += DisplayDamage;
         }
 
         public override void _ExitTree()
         {
-            if (healthComponent != null)
+            if (HealthComponent != null)
             {
-                healthComponent.FinalDamageEvent -= DisplayDamage;
+                HealthComponent.FinalDamageEvent -= DisplayDamage;
             }
         }
 
         private void DisplayDamage(Attack attackData)
         {
             if (!IsInstanceValid(this)
-                || damageLabelScene == null
+                || _damageLabelScene == null
                 || GetTree().CurrentScene == null)
             {
                 return;
             }
 
-            Node instance = damageLabelScene.Instantiate();
+            Node instance = _damageLabelScene.Instantiate();
             if (instance is not FloatingNumbers damageNumber)
             {
                 GD.PrintErr("Floating number scene root does not use the FloatingNumbers script.");
@@ -55,7 +55,7 @@ namespace SurvivorsGame
 
             GetTree().CurrentScene.AddChild(damageNumber);
             damageNumber.GlobalPosition = GlobalPosition;
-            damageNumber.DisplayDamage(attackData, targetDuration, fadeDuration);
+            damageNumber.DisplayDamage(attackData, TargetDuration, FadeDuration);
         }
     }
 }

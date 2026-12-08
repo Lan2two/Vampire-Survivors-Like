@@ -8,55 +8,55 @@ namespace SurvivorsGame
         [Export] private float InitialDamage { get; set; } = 5f;
         [Export] private float TickDamage { get; set; } = 2f;
         [Export] public override float TickInterval { get; set; } = 2f;
-        [Export] private float speedMultiplier { get; set; } = 1f;
-        [Export] private float accelMultiplier { get; set; } = 0.2f;
+        [Export] private float SpeedMultiplier { get; set; } = 1f;
+        [Export] private float AccelMultiplier { get; set; } = 0.2f;
         public override string StatusName { get; set; } = "Shocked";
 
-        private VelocityComponent velocity;
-        private HealthComponent health;
-        private Attack attack = new Attack()
+        private VelocityComponent _velocity;
+        private HealthComponent _health;
+        private readonly Attack _attack = new Attack()
         {
             HitFlash = Colors.Yellow
         };
 
         public void Shock()
         {
-            if (IsInstanceValid(velocity))
+            if (IsInstanceValid(_velocity))
             {
-                velocity.Stop();
+                _velocity.Stop();
             }
-            if (IsInstanceValid(health))
+            if (IsInstanceValid(_health))
             {
-                health.TakeDamage(attack);
+                _health.TakeDamage(_attack);
             }
         }
 
         public override void OnInflict(Node node)
         {
             if (!IsInstanceValid(node)) return;
-            velocity = node.GetComponent<VelocityComponent>();
-            health = node.GetComponent<HealthComponent>();
+            _velocity = node.GetComponent<VelocityComponent>();
+            _health = node.GetComponent<HealthComponent>();
 
-            if (IsInstanceValid(velocity))
+            if (IsInstanceValid(_velocity))
             {
-                velocity.SetModifier(StatusName, speedMult: speedMultiplier, accelMult: accelMultiplier);
+                _velocity.SetModifier(StatusName, speedMult: SpeedMultiplier, accelMult: AccelMultiplier);
             }
 
-            attack.Damage = InitialDamage;
+            _attack.Damage = InitialDamage;
             Shock();
         }
 
         public override void OnTick(Node target)
         {
-            attack.Damage = TickDamage;
+            _attack.Damage = TickDamage;
             Shock();
         }
 
         public override void OnExpire(Node target)
         {
-            if (IsInstanceValid(velocity))
+            if (IsInstanceValid(_velocity))
             {
-                velocity.RemoveModifier(StatusName);
+                _velocity.RemoveModifier(StatusName);
             }
         }
     }

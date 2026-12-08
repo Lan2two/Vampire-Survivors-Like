@@ -6,13 +6,13 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class StatusManager : Node
     {
-        [Export] private Node _root { get; set; }
+        [Export] private Node Root { get; set; }
         [Export] private Array<StatusEffect> StartingStatuses { get; set; } = new();
-        public readonly Array<StatusEffect> _activeStatuses = new();
+        public readonly Array<StatusEffect> ActiveStatuses = new();
 
         public override void _Ready()
         {
-            if (_root == null)
+            if (Root == null)
             {
                 GD.PrintErr("Root node not assigned in StatusManager");
             }
@@ -28,10 +28,10 @@ namespace SurvivorsGame
 
         public override void _Process(double delta)
         {
-            for (int i = _activeStatuses.Count - 1; i >= 0; i--)
+            for (int i = ActiveStatuses.Count - 1; i >= 0; i--)
             {
-                StatusEffect status = _activeStatuses[i];
-                if (status.Update(delta, _root))
+                StatusEffect status = ActiveStatuses[i];
+                if (status.Update(delta, Root))
                 {
                     RemoveStatus(status);
                 }
@@ -40,11 +40,11 @@ namespace SurvivorsGame
 
         public void ApplyStatus(StatusEffect status)
         {
-            if (status == null || _root == null) return;
+            if (status == null || Root == null) return;
 
             if (!status.IsStackable)
             {
-                foreach (StatusEffect active in _activeStatuses)
+                foreach (StatusEffect active in ActiveStatuses)
                 {
                     if (!string.IsNullOrEmpty(status.ResourcePath) && active.ResourcePath == status.ResourcePath)
                     {
@@ -55,17 +55,17 @@ namespace SurvivorsGame
 
             StatusEffect instance = (StatusEffect)status.Duplicate();
             instance.Initialize();
-            _activeStatuses.Add(instance);
+            ActiveStatuses.Add(instance);
             SetProcess(true);
-            instance.OnInflict(_root);
+            instance.OnInflict(Root);
         }
 
         public void RemoveStatus(StatusEffect status)
         {
-            if (_activeStatuses.Remove(status))
+            if (ActiveStatuses.Remove(status))
             {
-                status.OnExpire(_root);
-                if (_activeStatuses.Count == 0)
+                status.OnExpire(Root);
+                if (ActiveStatuses.Count == 0)
                 {
                     SetProcess(false);
                 }

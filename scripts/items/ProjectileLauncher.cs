@@ -9,37 +9,37 @@ namespace SurvivorsGame
     public partial class ProjectileLauncher : Area2D, IWeapon, IUpgradable, IPoolPrewarmer
     {
         [ExportGroup("Projectile Launcher")]
-        [Export] private UpgradeBinding upgradeBinding { get; set; }
-        [Export] public ProjectileData startingConfig { get; private set; }
+        [Export] private UpgradeBinding UpgradeBinding { get; set; }
+        [Export] public ProjectileData StartingConfig { get; private set; }
         [Export] private Array<float> ExtraShootPoints { get; set; } = new();
         [Export] private bool LookAtEnemy { get; set; } = true;
         [Export] private bool AlwaysFire { get; set; } = false;
         [Export] private bool FollowParent { get; set; } = false;
 
-        public Timer timer;
-        private Sprite2D sprite2D;
-        public CircleShape2D detectionRange;
-        private Marker2D WeaponPivot;
-        private Array<Marker2D> shootPoints = new();
-        private Array<Area2D> enemiesInRange;
+        public Timer Timer;
+        private Sprite2D _sprite2D;
+        public CircleShape2D DetectionRange;
+        private Marker2D _weaponPivot;
+        private Array<Marker2D> _shootPoints = new();
+        private Array<Area2D> _enemiesInRange;
 
         private ObjectPool<Bullet> _bulletPool;
-        public Resource currentConfig { get; set; }
-        public UpgradeManager upgradeManager;
-        private bool shooting = true;
+        public Resource CurrentConfig { get; set; }
+        public UpgradeManager UpgradeManager;
+        private bool _shooting = true;
 
         private const int InitialPoolCount = 50;
 
         public override void _Ready()
         {
-            timer = GetNodeOrNull<Timer>("Timer");
-            sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
-            WeaponPivot = GetNodeOrNull<Marker2D>("WeaponPivot");
+            Timer = GetNodeOrNull<Timer>("Timer");
+            _sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
+            _weaponPivot = GetNodeOrNull<Marker2D>("WeaponPivot");
 
             if (GetNodeOrNull<CollisionShape2D>("CollisionShape2D") is { Shape: CircleShape2D baseshape } col)
             {
-                detectionRange = (CircleShape2D)baseshape.Duplicate();
-                col.Shape = detectionRange;
+                DetectionRange = (CircleShape2D)baseshape.Duplicate();
+                col.Shape = DetectionRange;
             }
 
             if (!ValidateDependencies()) return;
@@ -47,16 +47,16 @@ namespace SurvivorsGame
             SetupShootPoints();
             ApplyStartingConfig();
 
-            if (timer != null)
+            if (Timer != null)
             {
-                timer.WaitTime = startingConfig.GetStat("ProjectileCooldown").CalculateFinal();
-                timer.Timeout += OnTimeout;
+                Timer.WaitTime = StartingConfig.GetStat("ProjectileCooldown").CalculateFinal();
+                Timer.Timeout += OnTimeout;
             }
 
-            if (upgradeBinding != null)
+            if (UpgradeBinding != null)
             {
                 CallDeferred(MethodName.OnUpgrade);
-                upgradeBinding.Subscribe(OnUpgrade);
+                UpgradeBinding.Subscribe(OnUpgrade);
             }
 
             CallDeferred(MethodName.Onready);
@@ -66,27 +66,27 @@ namespace SurvivorsGame
         {
             if (FollowParent)
             {
-                _bulletPool = new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, this, InitialPoolCount);
+                _bulletPool = new ObjectPool<Bullet>(StartingConfig.WeaponVisualScene, this, InitialPoolCount);
             }
             else
             {
                 Node currentScene = GetTree().CurrentScene;
                 _bulletPool = PoolManager.Instance != null
-                ? PoolManager.Instance.GetPool<Bullet>(startingConfig.WeaponVisualScene, currentScene)
-                : new ObjectPool<Bullet>(startingConfig.WeaponVisualScene, currentScene, 0);
+                ? PoolManager.Instance.GetPool<Bullet>(StartingConfig.WeaponVisualScene, currentScene)
+                : new ObjectPool<Bullet>(StartingConfig.WeaponVisualScene, currentScene, 0);
             }
-            upgradeManager = this.GetPlayer()?.upgradeManager;
+            UpgradeManager = this.GetPlayer()?.UpgradeManager;
         }
 
         private bool ValidateDependencies()
         {
-            if (startingConfig?.WeaponVisualScene == null)
+            if (StartingConfig?.WeaponVisualScene == null)
             {
                 GD.PrintErr($"{Name}: Missing startingConfig or WeaponVisualScene");
                 return false;
             }
 
-            if (sprite2D == null || detectionRange == null || WeaponPivot == null)
+            if (_sprite2D == null || DetectionRange == null || _weaponPivot == null)
             {
                 GD.PrintErr($"{Name}: Missing required child node (Sprite2D, CircleShape2D, or WeaponPivot).");
                 return false;
@@ -97,48 +97,48 @@ namespace SurvivorsGame
 
         private void SetupShootPoints()
         {
-            shootPoints.AddRange(WeaponPivot.GetChildren().OfType<Marker2D>());
+            _shootPoints.AddRange(_weaponPivot.GetChildren().OfType<Marker2D>());
 
             foreach (float rot in ExtraShootPoints)
             {
                 Marker2D marker = new Marker2D { Rotation = rot };
 
-                WeaponPivot.AddChild(marker);
-                if (shootPoints.Count > 0)
+                _weaponPivot.AddChild(marker);
+                if (_shootPoints.Count > 0)
                 {
-                    marker.GlobalPosition = shootPoints[0].GlobalPosition;
+                    marker.GlobalPosition = _shootPoints[0].GlobalPosition;
                 }
-                shootPoints.Add(marker);
+                _shootPoints.Add(marker);
             }
         }
 
         private void ApplyStartingConfig()
         {
-            if (startingConfig.MaskLayer != -1)
+            if (StartingConfig.MaskLayer != -1)
             {
                 CollisionMask = 0;
-                SetCollisionMaskValue(startingConfig.MaskLayer, true);
+                SetCollisionMaskValue(StartingConfig.MaskLayer, true);
             }
 
-            if (startingConfig.LauncherTexture != null)
+            if (StartingConfig.LauncherTexture != null)
             {
-                sprite2D.Texture = startingConfig.LauncherTexture;
+                _sprite2D.Texture = StartingConfig.LauncherTexture;
             }
 
-            startingConfig = startingConfig.Clone();
-            startingConfig.DetectionRangeBase = detectionRange.Radius;
-            currentConfig = startingConfig.Clone();
+            StartingConfig = StartingConfig.Clone();
+            StartingConfig.DetectionRangeBase = DetectionRange.Radius;
+            CurrentConfig = StartingConfig.Clone();
         }
 
         public override void _ExitTree()
         {
-            if (upgradeBinding != null)
+            if (UpgradeBinding != null)
             {
-                upgradeBinding.Unsubscribe(OnUpgrade);
+                UpgradeBinding.Unsubscribe(OnUpgrade);
             }
-            if (IsInstanceValid(timer))
+            if (IsInstanceValid(Timer))
             {
-                timer.Timeout -= OnTimeout;
+                Timer.Timeout -= OnTimeout;
             }
             if (FollowParent)
             {
@@ -150,11 +150,11 @@ namespace SurvivorsGame
         {
             if (LookAtEnemy)
             {
-                enemiesInRange = GetOverlappingAreas();
+                _enemiesInRange = GetOverlappingAreas();
                 Node2D closestEnemy = null;
                 float closestDistSq = float.MaxValue;
 
-                foreach (Node2D enemy in enemiesInRange)
+                foreach (Node2D enemy in _enemiesInRange)
                 {
                     if (!IsInstanceValid(enemy)) continue;
 
@@ -185,22 +185,22 @@ namespace SurvivorsGame
 
         private void AttempShoot()
         {
-            if (shooting)
+            if (_shooting)
             {
-                shooting = false;
-                timer.Start();
+                _shooting = false;
+                Timer.Start();
                 Use();
             }
         }
 
         private void OnTimeout()
         {
-            shooting = true;
+            _shooting = true;
         }
 
         public void Use()
         {
-            if (currentConfig is not ProjectileData activeConfig) return;
+            if (CurrentConfig is not ProjectileData activeConfig) return;
 
             int burstCount = Mathf.Max(1, (int)activeConfig.GetStat("Burst").CalculateFinal());
             float burstInterval = activeConfig.GetStat("BurstInterval").CalculateFinal();
@@ -209,7 +209,7 @@ namespace SurvivorsGame
             int sign = 1;
             for (int i = 0; i < burstCount; i++)
             {
-                foreach (Marker2D shootpoint in shootPoints)
+                foreach (Marker2D shootpoint in _shootPoints)
                 {
                     float delay = burstInterval * i;
                     int currentSign = sign;
@@ -240,7 +240,7 @@ namespace SurvivorsGame
             float spread = (float)GD.RandRange(0.0, halfSpread);
             //GD.Print($"{activeConfig.GetStat("Spread").CalculateFinal()}, {spread}");
             Bullet projectileInstance = _bulletPool.Get();
-            projectileInstance.config = activeConfig;
+            projectileInstance.Config = activeConfig;
             projectileInstance.GlobalPosition = shootPoint.GlobalPosition;
             projectileInstance.GlobalRotation = shootPoint.GlobalRotation + (spread * sign);
             projectileInstance.ReturnToPool = _bulletPool.Return;
@@ -249,33 +249,33 @@ namespace SurvivorsGame
 
         public void ApplyStrategy(UpgradeType upgradeType)
         {
-            if (startingConfig == null) return;
+            if (StartingConfig == null) return;
 
-            currentConfig = startingConfig.Clone();
+            CurrentConfig = StartingConfig.Clone();
 
-            if (upgradeManager == null)
+            if (UpgradeManager == null)
             {
-                upgradeManager = this.GetPlayer()?.upgradeManager;
+                UpgradeManager = this.GetPlayer()?.UpgradeManager;
             }
 
-            upgradeManager?.ApplyUpgrades(this, upgradeType);
+            UpgradeManager?.ApplyUpgrades(this, upgradeType);
 
-            if (currentConfig is ProjectileData activeConfig)
+            if (CurrentConfig is ProjectileData activeConfig)
             {
-                detectionRange.Radius = activeConfig.GetStat("DetectionRange").CalculateFinal();
-                timer.WaitTime = Mathf.Max(0.05f, activeConfig.GetStat("ProjectileCooldown").CalculateFinal());
+                DetectionRange.Radius = activeConfig.GetStat("DetectionRange").CalculateFinal();
+                Timer.WaitTime = Mathf.Max(0.05f, activeConfig.GetStat("ProjectileCooldown").CalculateFinal());
             }
         }
         private void OnUpgrade()
         {
-            ApplyStrategy(upgradeBinding.Type);
+            ApplyStrategy(UpgradeBinding.Type);
         }
 
         System.Collections.Generic.IEnumerable<(PackedScene scene, int count)> IPoolPrewarmer.GetPoolRequirements()
         {
-            if (!FollowParent && startingConfig.WeaponVisualScene != null)
+            if (!FollowParent && StartingConfig.WeaponVisualScene != null)
             {
-                yield return (startingConfig.WeaponVisualScene, InitialPoolCount);
+                yield return (StartingConfig.WeaponVisualScene, InitialPoolCount);
             }
         }
     }

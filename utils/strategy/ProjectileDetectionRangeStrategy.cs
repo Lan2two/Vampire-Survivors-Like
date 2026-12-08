@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileDetectionRangeStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Long Sight";
             ItemDescription = "Increases range of detection for this weapon";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData data)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

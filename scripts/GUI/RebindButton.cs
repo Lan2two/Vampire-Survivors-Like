@@ -32,10 +32,10 @@ namespace SurvivorsGame
         {
             if (!_listenForInput) return;
 
-            bool ValidInput = @event is InputEventKey keyevent && keyevent.Pressed && !keyevent.Echo ||
+            bool validInput = @event is InputEventKey keyevent && keyevent.Pressed && !keyevent.Echo ||
             @event is InputEventMouseButton mouseEvent && mouseEvent.Pressed;
 
-            if (ValidInput)
+            if (validInput)
             {
                 _listenForInput = false;
                 if (@event is InputEventKey pressedKey && pressedKey.Pressed && !pressedKey.Echo && pressedKey.Keycode == Key.Escape)

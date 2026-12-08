@@ -7,7 +7,7 @@ namespace SurvivorsGame
         [Export] public VelocityComponent Velocity { get; private set; }
         public override void Enter()
         {
-            this.GetPlayer().animatedSprite.Play("move");
+            this.GetPlayer().AnimatedSprite.Play("move");
         }
         public override void PhysicsUpdate(double delta)
         {

@@ -5,7 +5,7 @@ namespace SurvivorsGame
 
     public partial class UpgradesDisplay : Panel
     {
-        [Export] private PackedScene _textureRect { get; set; }
+        [Export] private PackedScene TextureRect { get; set; }
         private GridContainer _gridContainer;
         private Control _parent;
         private Player _player;
@@ -20,7 +20,7 @@ namespace SurvivorsGame
                 GD.PrintErr("GridContainer not set in UpgradesDisplay");
                 return;
             }
-            if (_textureRect == null)
+            if (TextureRect == null)
             {
                 GD.PrintErr("TextureRect not found in UpgradesDisplay");
                 return;
@@ -46,7 +46,7 @@ namespace SurvivorsGame
         private void OnGameOver()
         {
             if (!IsInstanceValid(_gridContainer)
-                || !IsInstanceValid(_textureRect)
+                || !IsInstanceValid(TextureRect)
                 || !IsInstanceValid(_player))
             {
                 return;
@@ -59,7 +59,7 @@ namespace SurvivorsGame
             }
 
             List<Strategy> displayedUpgrades = new();
-            foreach (Strategy strategy in _player.inventoryManager.Upgrades)
+            foreach (Strategy strategy in _player.InventoryManager.Upgrades)
             {
                 if (displayedUpgrades.Exists(displayedUpgrade => ReferenceEquals(displayedUpgrade, strategy)))
                 {
@@ -68,7 +68,7 @@ namespace SurvivorsGame
 
                 displayedUpgrades.Add(strategy);
                 int duplicateCount = 0;
-                foreach (Strategy ownedUpgrade in _player.inventoryManager.Upgrades)
+                foreach (Strategy ownedUpgrade in _player.InventoryManager.Upgrades)
                 {
                     if (ReferenceEquals(ownedUpgrade, strategy))
                     {
@@ -76,7 +76,7 @@ namespace SurvivorsGame
                     }
                 }
 
-                TextureRect textureRect = _textureRect.Instantiate<TextureRect>();
+                TextureRect textureRect = TextureRect.Instantiate<TextureRect>();
                 textureRect.Texture = strategy.ItemIcon;
                 Label label = textureRect.GetChild<Label>(0);
                 label.Text = $"{strategy.ItemName}\n{duplicateCount}/{strategy.MaxStackSize}";

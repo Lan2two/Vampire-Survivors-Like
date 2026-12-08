@@ -4,15 +4,15 @@ namespace SurvivorsGame
 
     public partial class WeaponController : Node2D
     {
-        [Export] StateMachine stateMachine { get; set; }
-        [Export] UpgradeManager upgradeManager { get; set; }
-        [Export] InventoryManager inventoryManager { get; set; }
-        public Marker2D handposition;
-        public IWeapon weapon;
+        [Export] private StateMachine StateMachine { get; set; }
+        [Export] private UpgradeManager UpgradeManager { get; set; }
+        [Export] private InventoryManager InventoryManager { get; set; }
+        public Marker2D Handposition;
+        public IWeapon Weapon;
 
         public override void _Ready()
         {
-            handposition = GetNode<Marker2D>("HandPosition");
+            Handposition = GetNode<Marker2D>("HandPosition");
         }
         public override void _Process(double delta)
         {
@@ -23,23 +23,23 @@ namespace SurvivorsGame
             }
             if (Input.IsActionJustPressed("drop_weapon"))
             {
-                inventoryManager.DropWeapon();
+                InventoryManager.DropWeapon();
             }
         }
 
         private void TryForAttack()
         {
-            if (weapon == null)
+            if (Weapon == null)
             {
                 return;
             }
-            weapon.Use();
+            Weapon.Use();
         }
 
         private void AimRotationCursor()
         {
             Vector2 mousePosition = GetGlobalMousePosition();
-            handposition.LookAt(mousePosition);
+            Handposition.LookAt(mousePosition);
         }
     }
 }

@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public ProjectileBounceStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Bouncy Rounds";
             ItemDescription = "Adds +1 to the amount of times bullets may bounce";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData damageable)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

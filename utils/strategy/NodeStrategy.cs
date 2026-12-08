@@ -11,7 +11,7 @@ namespace SurvivorsGame
         private PackedScene _packedScene;
         private readonly System.Collections.Generic.Dictionary<ulong, List<Node2D>> _sceneInstancesByNode = new();
 
-        [Export] private Dictionary _subsceneData { get; set; } = new();
+        [Export] private Dictionary SubsceneData { get; set; } = new();
 
         [Export]
         public PackedScene PackedScene
@@ -25,7 +25,7 @@ namespace SurvivorsGame
                     _packedScene = value;
                     if (replacingScene)
                     {
-                        _subsceneData.Clear();
+                        SubsceneData.Clear();
                     }
 
                     // Only notify the inspector if we are running inside the editor toolset
@@ -83,10 +83,10 @@ namespace SurvivorsGame
             while (sceneInstances.Count < desiredCount)
             {
                 Node2D sceneInstance = _packedScene.Instantiate<Node2D>();
-                foreach (var key in _subsceneData.Keys)
+                foreach (var key in SubsceneData.Keys)
                 {
                     string propName = key.AsString();
-                    sceneInstance.Set(propName, _subsceneData[propName]);
+                    sceneInstance.Set(propName, SubsceneData[propName]);
                 }
 
                 node.AddChild(sceneInstance);
@@ -127,9 +127,9 @@ namespace SurvivorsGame
                             { "usage", (long)PropertyUsageFlags.Editor | (long)PropertyUsageFlags.Storage }
                         });
 
-                        if (!_subsceneData.ContainsKey(propName))
+                        if (!SubsceneData.ContainsKey(propName))
                         {
-                            _subsceneData[propName] = tempInstance.Get(propName);
+                            SubsceneData[propName] = tempInstance.Get(propName);
                         }
                     }
                 }
@@ -145,7 +145,7 @@ namespace SurvivorsGame
             if (propStr.StartsWith("Subscene Configuration/"))
             {
                 string actualKey = propStr.Replace("Subscene Configuration/", "");
-                return _subsceneData.ContainsKey(actualKey) ? _subsceneData[actualKey] : default;
+                return SubsceneData.ContainsKey(actualKey) ? SubsceneData[actualKey] : default;
             }
             return base._Get(property);
         }
@@ -156,7 +156,7 @@ namespace SurvivorsGame
             if (propStr.StartsWith("Subscene Configuration/"))
             {
                 string actualKey = propStr.Replace("Subscene Configuration/", "");
-                _subsceneData[actualKey] = value;
+                SubsceneData[actualKey] = value;
                 return true;
             }
             return base._Set(property, value);

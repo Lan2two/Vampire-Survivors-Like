@@ -4,16 +4,16 @@ namespace SurvivorsGame
 
     public partial class EnemyChase : States
     {
-        [Export] Enemy enemy { get; set; }
-        [Export] PathfindComponent pathfindComponent { get; set; }
+        [Export] Enemy Enemy { get; set; }
+        [Export] PathfindComponent PathfindComponent { get; set; }
 
         public override void Enter()
         {
-            enemy.animatedSprite.Play("chase");
+            Enemy.AnimatedSprite.Play("chase");
         }
         public override void PhysicsUpdate(double delta)
         {
-            pathfindComponent?.PathfindToPlayer();
+            PathfindComponent?.PathfindToPlayer();
         }
 
     }

@@ -10,14 +10,14 @@ namespace SurvivorsGame
 
         public PlayerHealthStrategy()
         {
-            upgradeType = UpgradeType.Player;
+            UpgradeType = UpgradeType.Player;
             ItemName = "Big Boi";
             ItemDescription = "More Hp";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is PlayerStatsData stats)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)

@@ -4,18 +4,18 @@ namespace SurvivorsGame
 
     public partial class EnemySpawn : States
     {
-        [Export] Enemy enemy { get; set; }
+        [Export] Enemy Enemy { get; set; }
         public override void Enter()
         {
-            enemy.animatedSprite.Play("spawn");
-            enemy.animatedSprite.AnimationFinished += OnAnimationFinished;
-            enemy.collisionbox.SetDeferred("disabled", true);
+            Enemy.AnimatedSprite.Play("spawn");
+            Enemy.AnimatedSprite.AnimationFinished += OnAnimationFinished;
+            Enemy.Collisionbox.SetDeferred("disabled", true);
 
         }
         public override void Exit()
         {
-            enemy.animatedSprite.AnimationFinished -= OnAnimationFinished;
-            enemy.collisionbox.SetDeferred("disabled", false);
+            Enemy.AnimatedSprite.AnimationFinished -= OnAnimationFinished;
+            Enemy.Collisionbox.SetDeferred("disabled", false);
         }
 
         private void OnAnimationFinished()

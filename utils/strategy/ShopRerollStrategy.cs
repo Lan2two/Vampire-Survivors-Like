@@ -6,7 +6,7 @@ namespace SurvivorsGame
     {
         public ShopRerollStrategy()
         {
-            upgradeType = UpgradeType.Shop;
+            UpgradeType = UpgradeType.Shop;
             ItemName = "Rerolls";
             ItemDescription = "Adds +1 reroll";
             OneShot = true;

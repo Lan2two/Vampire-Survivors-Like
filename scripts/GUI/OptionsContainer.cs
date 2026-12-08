@@ -13,7 +13,7 @@ namespace SurvivorsGame
 
         public OptionsContainer()
         {
-            animName = "options";
+            AnimName = "options";
         }
 
         public override void _Ready()
@@ -41,15 +41,15 @@ namespace SurvivorsGame
             ResetBackButtonState();
         }
 
-        public override void BackButton()
+        public override void OnBackButton()
         {
             if (!_saved)
             {
                 if (!_confirmDiscard)
                 {
                     _confirmDiscard = true;
-                    if (_backButton != null)
-                        _backButton.Text = "Discard & Back?";
+                    if (BackButton != null)
+                        BackButton.Text = "Discard & Back?";
                     return;
                 }
 
@@ -60,7 +60,7 @@ namespace SurvivorsGame
             }
 
             ResetBackButtonState();
-            base.BackButton();
+            base.OnBackButton();
         }
 
         private void DefaultButton()
@@ -84,8 +84,8 @@ namespace SurvivorsGame
         private void ResetBackButtonState()
         {
             _confirmDiscard = false;
-            if (_backButton != null)
-                _backButton.Text = "Back";
+            if (BackButton != null)
+                BackButton.Text = "Back";
         }
 
         private void RefreshAllButtons()
@@ -102,7 +102,7 @@ namespace SurvivorsGame
         private bool IsConnectedToBackButton()
         {
             // Prevents double-firing if base SubMenuContainer already wired up _backButton.Pressed
-            return _backButton.IsConnected(Button.SignalName.Pressed, new Callable(this, nameof(BackButton)));
+            return BackButton.IsConnected(Button.SignalName.Pressed, new Callable(this, nameof(BackButton)));
         }
     }
 }

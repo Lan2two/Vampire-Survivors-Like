@@ -6,35 +6,35 @@ namespace SurvivorsGame
     public partial class WorldItem : Node2D
     {
         [Export] public ItemData ItemData { get; set; }
-        InteractableComponent interactableComponent;
-        Sprite2D sprite2D;
+        InteractableComponent _interactableComponent;
+        Sprite2D _sprite2D;
         private bool _pickedUp;
 
         public override void _Ready()
         {
-            interactableComponent = GetNodeOrNull<InteractableComponent>("InteractableComponent");
-            sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
-            if (interactableComponent == null)
+            _interactableComponent = GetNodeOrNull<InteractableComponent>("InteractableComponent");
+            _sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
+            if (_interactableComponent == null)
             {
                 GD.PrintErr("InteractableComponent not found in WorldItem");
                 return;
             }
-            if (sprite2D == null)
+            if (_sprite2D == null)
             {
                 GD.PrintErr("Sprite2D not found in WorldItem");
             }
-            interactableComponent.Interact += OnInteract;
-            sprite2D.Texture = ItemData.ItemIcon;
+            _interactableComponent.Interact += OnInteract;
+            _sprite2D.Texture = ItemData.ItemIcon;
             string keyName = this.GetActionKeyName("interact");
-            interactableComponent.interactName = $"Pick up {ItemData.ItemName} [{keyName}]";
+            _interactableComponent.InteractName = $"Pick up {ItemData.ItemName} [{keyName}]";
 
         }
 
         public override void _ExitTree()
         {
-            if (interactableComponent != null)
+            if (_interactableComponent != null)
             {
-                interactableComponent.Interact -= OnInteract;
+                _interactableComponent.Interact -= OnInteract;
             }
         }
 
@@ -44,7 +44,7 @@ namespace SurvivorsGame
             {
                 return;
             }
-            if (this.GetPlayer().inventoryManager.AddItem(ItemData))
+            if (this.GetPlayer().InventoryManager.AddItem(ItemData))
             {
                 _pickedUp = true;
                 QueueFree();

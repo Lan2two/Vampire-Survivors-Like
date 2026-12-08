@@ -64,7 +64,7 @@ namespace SurvivorsGame
                     continue;
                 }
 
-                if (!item.isInteractable) continue;
+                if (!item.IsInteractable) continue;
 
                 float distSq = myPos.DistanceSquaredTo(item.GlobalPosition);
                 if (distSq < closestDistSq)
@@ -81,9 +81,9 @@ namespace SurvivorsGame
         {
             if (_currentInteractable == target)
             {
-                if (target != null && _interactLabel.Text != target.interactName)
+                if (target != null && _interactLabel.Text != target.InteractName)
                 {
-                    _interactLabel.Text = target.interactName;
+                    _interactLabel.Text = target.InteractName;
                 }
                 return;
             }
@@ -92,7 +92,7 @@ namespace SurvivorsGame
 
             if (_currentInteractable != null)
             {
-                _interactLabel.Text = _currentInteractable.interactName;
+                _interactLabel.Text = _currentInteractable.InteractName;
                 _interactLabel.Modulate = Colors.White;
             }
             else
@@ -105,16 +105,16 @@ namespace SurvivorsGame
         {
             if (@event.IsActionPressed("interact") && IsInstanceValid(_currentInteractable))
             {
-                if (_currentInteractable.isInteractable && _canInteract)
+                if (_currentInteractable.IsInteractable && _canInteract)
                 {
                     GetViewport().SetInputAsHandled();
-                    OnInteract();
+                    OnInteractAsync();
                     _currentInteractable.EmitSignal(InteractableComponent.SignalName.Interact);
                 }
             }
         }
 
-        private async void OnInteract()
+        private async void OnInteractAsync()
         {
             _canInteract = false;
             _interactLabel.Modulate = Colors.Transparent;

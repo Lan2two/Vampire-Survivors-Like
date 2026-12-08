@@ -8,12 +8,12 @@ namespace SurvivorsGame
     using Godot.Collections;
     public partial class GameScene : Node2D
     {
-        [Export] private int _absorbXpInterval { get; set; } = 100;
-        private Control gameOverNode;
-        private Label gameOverLabel;
-        private CanvasLayer HUD;
-        private Player player;
-        private ColorRect Dim;
+        [Export] private int AbsorbXpInterval { get; set; } = 100;
+        private Control _gameOverNode;
+        private Label _gameOverLabel;
+        private CanvasLayer _hud;
+        private Player _player;
+        private ColorRect _dim;
         private bool _isChangingScene = false;
         private int _currentInterval = 1;
 
@@ -23,64 +23,64 @@ namespace SurvivorsGame
         {
             Reset();
 
-            HUD = GetNodeOrNull<CanvasLayer>("HUD");
-            if (HUD != null)
+            _hud = GetNodeOrNull<CanvasLayer>("HUD");
+            if (_hud != null)
             {
-                gameOverNode = HUD.GetNodeOrNull<Control>("GameOverNode");
-                Dim = HUD.GetNodeOrNull<ColorRect>("Dim");
+                _gameOverNode = _hud.GetNodeOrNull<Control>("GameOverNode");
+                _dim = _hud.GetNodeOrNull<ColorRect>("Dim");
             }
-            if (gameOverNode != null)
+            if (_gameOverNode != null)
             {
-                gameOverLabel = gameOverNode.GetNodeOrNull<Label>("GameOverLabel");
+                _gameOverLabel = _gameOverNode.GetNodeOrNull<Label>("GameOverLabel");
             }
-            if (HUD == null)
+            if (_hud == null)
             {
                 GD.PrintErr("HUD not found in GameScene");
                 return;
             }
-            if (gameOverNode == null)
+            if (_gameOverNode == null)
             {
                 GD.PrintErr("GameOverNode not found in HUD");
                 return;
             }
-            if (gameOverLabel == null)
+            if (_gameOverLabel == null)
             {
                 GD.PrintErr("gameOverLabel not found in GameOverNode");
                 return;
             }
-            if (Dim == null)
+            if (_dim == null)
             {
                 GD.PrintErr("Dim not found in HUD");
                 return;
             }
-            player = this.GetPlayer();
-            if (player == null)
+            _player = this.GetPlayer();
+            if (_player == null)
             {
                 GD.PrintErr("Player not found in GameScene");
                 return;
             }
-            player.PlayerDead += PlayerDeath;
+            _player.PlayerDead += PlayerDeath;
             EventBus.InflictStatusEvent += Status;
         }
 
         public override void _ExitTree()
         {
-            if (IsInstanceValid(player))
+            if (IsInstanceValid(_player))
             {
-                player.PlayerDead -= PlayerDeath;
+                _player.PlayerDead -= PlayerDeath;
             }
             EventBus.InflictStatusEvent -= Status;
         }
 
         public override void _PhysicsProcess(double delta)
         {
-            if (Stats.data.EnemiesKilled >= _absorbXpInterval * _currentInterval)
+            if (Stats.CurrentData.EnemiesKilled >= AbsorbXpInterval * _currentInterval)
             {
                 _currentInterval++;
                 Callable.From(() =>
             {
-                Array<Node> GlobalXpOrbs = GetTree().GetNodesInGroup("XpOrbs");
-                foreach (XpOrb orbs in GlobalXpOrbs)
+                Array<Node> globalXpOrbs = GetTree().GetNodesInGroup("XpOrbs");
+                foreach (XpOrb orbs in globalXpOrbs)
                 {
                     orbs.SawPlayer = true;
                 }
@@ -99,14 +99,14 @@ namespace SurvivorsGame
 
             if (_isChangingScene || !IsInstanceValid(this) || !IsInsideTree()) return;
             _isChangingScene = true;
-            if (gameOverLabel != null)
+            if (_gameOverLabel != null)
             {
-                Dim.Visible = true;
-                gameOverLabel.Text = message;
+                _dim.Visible = true;
+                _gameOverLabel.Text = message;
             }
-            if (gameOverNode != null)
+            if (_gameOverNode != null)
             {
-                gameOverNode.Visible = true;
+                _gameOverNode.Visible = true;
                 SaveData();
             }
             GD.Print("GameOver");
@@ -116,9 +116,9 @@ namespace SurvivorsGame
 
         private void Status(StatusEffect status)
         {
-            foreach (Enemy enemy in Enemy._activeEnemies)
+            foreach (Enemy enemy in Enemy.ActiveEnemies)
             {
-                enemy.statusManager.ApplyStatus(status);
+                enemy.StatusManager.ApplyStatus(status);
             }
         }
 

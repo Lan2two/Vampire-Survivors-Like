@@ -9,14 +9,14 @@ namespace SurvivorsGame
 
         public ProjectilePierceStrategy()
         {
-            upgradeType = UpgradeType.Gun;
+            UpgradeType = UpgradeType.Gun;
             ItemName = "Piercing Rounds";
             ItemDescription = "Bullet pierces";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            Resource config = upgradable.currentConfig;
+            Resource config = upgradable.CurrentConfig;
             if (config is ProjectileData bulletData)
             {
 

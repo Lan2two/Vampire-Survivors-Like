@@ -9,9 +9,9 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class HurtboxComponent : Node
     {
-        [Export] public StatusManager statusManager { get; private set; }
-        [Export] public HealthComponent healthComponent { get; private set; }
-        [Export] public double iFrames { get; private set; } = 0.05;
+        [Export] public StatusManager StatusManager { get; private set; }
+        [Export] public HealthComponent HealthComponent { get; private set; }
+        [Export] public double IFrames { get; private set; } = 0.05;
 
         private double _iFramesTimer;
         private bool _invincible;
@@ -33,11 +33,11 @@ namespace SurvivorsGame
 
         public void TakeDamage(Attack attackData)
         {
-            if (healthComponent == null || IsInvulnerable) return;
-            healthComponent.TakeDamage(attackData);
-            if (attackData.Damage > 0 && iFrames > 0)
+            if (HealthComponent == null || IsInvulnerable) return;
+            HealthComponent.TakeDamage(attackData);
+            if (attackData.Damage > 0 && IFrames > 0)
             {
-                _iFramesTimer = iFrames;
+                _iFramesTimer = IFrames;
                 SetPhysicsProcess(true);
             }
 
@@ -50,8 +50,8 @@ namespace SurvivorsGame
 
         public void SetEffect(StatusEffect effect)
         {
-            if (statusManager == null) return;
-            statusManager.ApplyStatus(effect);
+            if (StatusManager == null) return;
+            StatusManager.ApplyStatus(effect);
         }
         public void Reset()
         {

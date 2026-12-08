@@ -26,18 +26,18 @@ namespace SurvivorsGame
         [Export(PropertyHint.Range, "0, 5, 1")] private int StartingButtons { get; set; } = 3;
 
         [ExportGroup("Scenes")]
-        [Export] private XpBar xpBar { get; set; }
-        [Export] private PackedScene button { get; set; }
+        [Export] private XpBar XpBar { get; set; }
+        [Export] private PackedScene Button { get; set; }
 
-        private List<CustomButton> _activeButtons { get; set; } = new();
-        private List<UpgradeChoiceData> _activeUpgrades { get; set; } = new();
+        private List<CustomButton> ActiveButtons { get; set; } = new();
+        private List<UpgradeChoiceData> ActiveUpgrades { get; set; } = new();
 
-        private InventoryManager inventory;
+        private InventoryManager _inventory;
         private HBoxContainer _upgradeButtonsContainer;
         private Button _rerollButton;
         private Button _skipButton;
         private int _rerollCount;
-        public Resource currentConfig { get; set; }
+        public Resource CurrentConfig { get; set; }
         private bool _gameactive = true;
 
         private struct UpgradeChoiceData
@@ -51,14 +51,14 @@ namespace SurvivorsGame
             var player = this.GetPlayer();
             if (player != null)
             {
-                inventory = player.inventoryManager;
+                _inventory = player.InventoryManager;
             }
 
             _upgradeButtonsContainer = GetNodeOrNull<HBoxContainer>("UpgradeButtonContainer");
             _rerollButton = GetNodeOrNull<Button>("UpgradeMenuContainer/RerollButton");
             _skipButton = GetNodeOrNull<Button>("UpgradeMenuContainer/SkipButton");
 
-            if (xpBar == null || _upgradeButtonsContainer == null || _rerollButton == null || _skipButton == null)
+            if (XpBar == null || _upgradeButtonsContainer == null || _rerollButton == null || _skipButton == null)
             {
                 GD.PrintErr("Missing critical node references in UpgradeMenu.");
                 return;
@@ -68,7 +68,7 @@ namespace SurvivorsGame
             _skipButton.Pressed += SkipButton;
             GameScene.GameOverEvent += OnGameOver;
             VisibilityChanged += SetReroll;
-            xpBar.LevelUpEvent += DisplayUpgrades;
+            XpBar.LevelUpEvent += DisplayUpgrades;
             EventBus.ShopUpgrade += OnUpgrade;
 
             SetReroll();
@@ -84,7 +84,7 @@ namespace SurvivorsGame
             if (_skipButton != null) _skipButton.Pressed -= SkipButton;
             GameScene.GameOverEvent -= OnGameOver;
             VisibilityChanged -= SetReroll;
-            if (xpBar != null) xpBar.LevelUpEvent -= DisplayUpgrades;
+            if (XpBar != null) XpBar.LevelUpEvent -= DisplayUpgrades;
             EventBus.ShopUpgrade -= OnUpgrade;
             UnbindButtonEvents();
         }
@@ -102,13 +102,13 @@ namespace SurvivorsGame
 
         public void AddButton()
         {
-            if (_activeButtons.Count >= MaxUpgradeButtons)
+            if (ActiveButtons.Count >= MaxUpgradeButtons)
             {
                 GD.Print("Max Buttons reached");
                 return;
             }
 
-            CustomButton buttonInstance = button.Instantiate<CustomButton>();
+            CustomButton buttonInstance = Button.Instantiate<CustomButton>();
             if (buttonInstance == null)
             {
                 GD.PrintErr("Button instance is not of type CustomButton");
@@ -117,7 +117,7 @@ namespace SurvivorsGame
 
             buttonInstance.Visible = true;
             _upgradeButtonsContainer.AddChild(buttonInstance);
-            _activeButtons.Add(buttonInstance);
+            ActiveButtons.Add(buttonInstance);
             buttonInstance.Material = buttonInstance.Material?.Duplicate() as Material;
 
             buttonInstance.CustomButtonPressed += ButtonPressed;
@@ -127,7 +127,7 @@ namespace SurvivorsGame
 
         private void UnbindButtonEvents()
         {
-            foreach (CustomButton btn in _activeButtons)
+            foreach (CustomButton btn in ActiveButtons)
             {
                 if (IsInstanceValid(btn))
                 {
@@ -140,8 +140,8 @@ namespace SurvivorsGame
 
         private void ButtonPressed(CustomButton btn)
         {
-            int buttonIndex = _activeButtons.IndexOf(btn);
-            if (buttonIndex >= 0 && buttonIndex < _activeUpgrades.Count)
+            int buttonIndex = ActiveButtons.IndexOf(btn);
+            if (buttonIndex >= 0 && buttonIndex < ActiveUpgrades.Count)
             {
                 AddUpgrade(buttonIndex);
                 Visible = false;
@@ -174,13 +174,13 @@ namespace SurvivorsGame
         }
         public void RandUpgrade()
         {
-            _activeUpgrades.Clear();
+            ActiveUpgrades.Clear();
             float totalWeight = CommonWeight + RareWeight + EpicWeight + LegendaryWeight;
             HashSet<Strategy> pickedThisRoll = new();
 
-            for (int i = 0; i < _activeButtons.Count; i++)
+            for (int i = 0; i < ActiveButtons.Count; i++)
             {
-                CustomButton btn = _activeButtons[i];
+                CustomButton btn = ActiveButtons[i];
                 Array<Strategy> table;
                 Rarity rarity = Rarity.Common;
                 Strategy randStrategy = null;
@@ -260,7 +260,7 @@ namespace SurvivorsGame
                     RarityType = rarity,
                     SelectedStrategy = randStrategy
                 };
-                _activeUpgrades.Add(choice);
+                ActiveUpgrades.Add(choice);
 
                 btn.Icon = randStrategy.ItemIcon;
                 btn.Text = $"{randStrategy.ItemName}\n{randStrategy.GetDescription()}\n{randStrategy.Count}/{randStrategy.MaxStackSize}";
@@ -269,19 +269,19 @@ namespace SurvivorsGame
 
         private void AddUpgrade(int i)
         {
-            if (i < 0 || i >= _activeUpgrades.Count) return;
+            if (i < 0 || i >= ActiveUpgrades.Count) return;
 
-            Strategy chosenUpgrade = _activeUpgrades[i].SelectedStrategy;
+            Strategy chosenUpgrade = ActiveUpgrades[i].SelectedStrategy;
             chosenUpgrade.Count++;
 
-            if (inventory != null)
+            if (_inventory != null)
             {
-                inventory.AddItem(chosenUpgrade);
+                _inventory.AddItem(chosenUpgrade);
             }
 
             if (chosenUpgrade.Count >= chosenUpgrade.MaxStackSize)
             {
-                Array<Strategy> table = _activeUpgrades[i].RarityType switch
+                Array<Strategy> table = ActiveUpgrades[i].RarityType switch
                 {
                     Rarity.Common => CommonTable,
                     Rarity.Rare => RareTable,
@@ -316,7 +316,7 @@ namespace SurvivorsGame
         private void OnHover(CustomButton btn)
         {
             btn.AnimateButtonScale(new Vector2(1.1f, 1.1f));
-            foreach (CustomButton child in _activeButtons)
+            foreach (CustomButton child in ActiveButtons)
             {
                 if (child == btn) continue;
                 child.AnimateButtonScale(new Vector2(0.95f, 0.95f));
@@ -324,7 +324,7 @@ namespace SurvivorsGame
         }
         private void ResetScale()
         {
-            foreach (CustomButton child in _activeButtons)
+            foreach (CustomButton child in ActiveButtons)
             {
                 child.AnimateButtonScale(new Vector2(1f, 1f), 0.12f);
             }

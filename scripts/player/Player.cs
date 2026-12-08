@@ -5,125 +5,125 @@ namespace SurvivorsGame
 
 	public partial class Player : Area2D, IUpgradable, IHasHurtbox
 	{
-		[Export] public float playerXP { get; set; } = 0.0f;
-		public AnimatedSprite2D animatedSprite;
-		public AnimationPlayer animationPlayer;
-		public InventoryManager inventoryManager;
-		public UpgradeManager upgradeManager;
-		public HealthComponent healthComponent;
-		public VelocityComponent velocityComponent;
-		public HurtboxComponent hurtbox;
-		public HurtboxComponent Hurtbox => hurtbox;
-		public Roll rollState;
+		[Export] public float PlayerXP { get; set; } = 0.0f;
+		[Export] public PlayerStatsData BaseConfig { get; set; }
+		public AnimatedSprite2D AnimatedSprite;
+		public AnimationPlayer AnimationPlayer;
+		public InventoryManager InventoryManager;
+		public UpgradeManager UpgradeManager;
+		public HealthComponent HealthComponent;
+		public VelocityComponent VelocityComponent;
+		public HurtboxComponent HurtboxComponent;
+		public HurtboxComponent Hurtbox => HurtboxComponent;
+		public Roll RollState;
 		public event Action PlayerDead;
-		private bool DeathGuard = false;
-		public PlayerStatsData baseConfig;
-		public Resource currentConfig { get; set; }
+		private bool _deathGuard = false;
+		public Resource CurrentConfig { get; set; }
 		public override void _Ready()
 		{
-			animatedSprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
-			animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
-			inventoryManager = GetNodeOrNull<InventoryManager>("InventoryManager");
-			upgradeManager = GetNodeOrNull<UpgradeManager>("UpgradeManager");
-			healthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
-			velocityComponent = GetNodeOrNull<VelocityComponent>("VelocityComponent");
-			rollState = GetNodeOrNull<Roll>("StateMachine/roll");
-			hurtbox = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
-			if (animatedSprite == null)
+			AnimatedSprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
+			AnimationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
+			InventoryManager = GetNodeOrNull<InventoryManager>("InventoryManager");
+			UpgradeManager = GetNodeOrNull<UpgradeManager>("UpgradeManager");
+			HealthComponent = GetNodeOrNull<HealthComponent>("HealthComponent");
+			VelocityComponent = GetNodeOrNull<VelocityComponent>("VelocityComponent");
+			RollState = GetNodeOrNull<Roll>("StateMachine/roll");
+			HurtboxComponent = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
+			if (AnimatedSprite == null)
 			{
 				GD.PrintErr("AnimatedSprite2D node not found in Player");
 			}
-			if (animationPlayer == null)
+			if (AnimationPlayer == null)
 			{
 				GD.PrintErr("AnimationPlayer node not found in Player");
 			}
-			if (inventoryManager == null)
+			if (InventoryManager == null)
 			{
 				GD.PrintErr("InventoryManager node not found in Player");
 			}
-			if (upgradeManager == null)
+			if (UpgradeManager == null)
 			{
 				GD.PrintErr("UpgradeManager node not found in Player");
 			}
-			if (healthComponent == null)
+			if (HealthComponent == null)
 			{
 				GD.PrintErr("HealthComponent node not found in Player");
 			}
-			if (velocityComponent == null)
+			if (VelocityComponent == null)
 			{
 				GD.PrintErr("VelocityComponent node not found in Player");
 			}
-			if (rollState == null)
+			if (RollState == null)
 			{
 				GD.PrintErr("Roll State node not found in Player");
 			}
 
-			baseConfig = new PlayerStatsData
+			BaseConfig = new PlayerStatsData
 			{
-				MaxHealthBase = healthComponent.maxHealth,
-				MoveSpeedBase = velocityComponent.maxSpeed
+				MaxHealthBase = HealthComponent.MaxHealth,
+				MoveSpeedBase = VelocityComponent.MaxSpeed
 			};
 
-			upgradeManager.inventoryManager = inventoryManager;
+			UpgradeManager.InventoryManager = InventoryManager;
 
-			healthComponent.FinalDamageEvent += TrackDamage;
+			HealthComponent.FinalDamageEvent += TrackDamage;
 			EventBus.PlayerUpgrade += CalculateStats;
 		}
 
 		public override void _ExitTree()
 		{
-			if (IsInstanceValid(healthComponent))
+			if (IsInstanceValid(HealthComponent))
 			{
-				healthComponent.FinalDamageEvent -= TrackDamage;
+				HealthComponent.FinalDamageEvent -= TrackDamage;
 			}
-			if (IsInstanceValid(inventoryManager))
+			if (IsInstanceValid(InventoryManager))
 			{
 				EventBus.PlayerUpgrade -= CalculateStats;
 			}
 		}
 		private void CalculateStats()
 		{
-			currentConfig = baseConfig.Duplicate();
-			upgradeManager.ApplyUpgrades(this, UpgradeType.Player);
+			CurrentConfig = BaseConfig.Duplicate();
+			UpgradeManager.ApplyUpgrades(this, UpgradeType.Player);
 
-			if (currentConfig is not PlayerStatsData config)
+			if (CurrentConfig is not PlayerStatsData config)
 			{
 				return;
 			}
 
-			float previousMaxHealth = healthComponent.maxHealth;
+			float previousMaxHealth = HealthComponent.MaxHealth;
 			float newMaxHealth = config.GetStat("MaxHealth").CalculateFinal();
 			float newMoveSpeed = config.GetStat("MoveSpeed").CalculateFinal();
 
-			healthComponent.maxHealth = newMaxHealth;
+			HealthComponent.MaxHealth = newMaxHealth;
 			GD.Print($"MaxHp: {(int)newMaxHealth} Speed: {(int)newMoveSpeed}");
 
-			if (healthComponent.currentHealth > 0)
+			if (HealthComponent.CurrentHealth > 0)
 			{
 				float heal = Mathf.Max(0f, newMaxHealth - previousMaxHealth);
-				healthComponent.currentHealth = Mathf.Clamp(healthComponent.currentHealth + heal, 0f, newMaxHealth);
+				HealthComponent.CurrentHealth = Mathf.Clamp(HealthComponent.CurrentHealth + heal, 0f, newMaxHealth);
 			}
 
-			velocityComponent.maxSpeed = newMoveSpeed;
+			VelocityComponent.MaxSpeed = newMoveSpeed;
 		}
 
 		private void TrackDamage(Attack attack)
 		{
 			if (attack.Damage > 0)
 			{
-				Stats.data.DamageTaken += attack.Damage;
+				Stats.CurrentData.DamageTaken += attack.Damage;
 			}
 			if (attack.Damage < 0)
 			{
-				Stats.data.HealthHealed -= attack.Damage;
+				Stats.CurrentData.HealthHealed -= attack.Damage;
 			}
-			if (healthComponent.currentHealth <= 0)
+			if (HealthComponent.CurrentHealth <= 0)
 			{
-				if (!DeathGuard)
+				if (!_deathGuard)
 				{
 					PlayerDead?.Invoke();
 				}
-				DeathGuard = true;
+				_deathGuard = true;
 			}
 		}
 	}

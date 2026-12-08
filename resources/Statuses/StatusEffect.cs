@@ -9,30 +9,30 @@ namespace SurvivorsGame
         [Export] public virtual float TickInterval { get; set; } = 0f;
         [Export] public virtual bool IsStackable { get; set; } = false;
         public virtual string StatusName { get; set; }
-        public double timer;
-        public double tickTimer;
+        public double Timer;
+        public double TickTimer;
 
         public void Initialize()
         {
-            timer = Duration;
-            tickTimer = TickInterval;
+            Timer = Duration;
+            TickTimer = TickInterval;
         }
 
         public bool Update(double delta, Node target)
         {
-            timer -= delta;
+            Timer -= delta;
 
             if (TickInterval > 0)
             {
-                tickTimer -= delta;
-                if (tickTimer < -0)
+                TickTimer -= delta;
+                if (TickTimer < -0)
                 {
-                    tickTimer += TickInterval;
+                    TickTimer += TickInterval;
                     OnTick(target);
                 }
             }
 
-            return timer <= 0f;
+            return Timer <= 0f;
         }
 
         public virtual void OnInflict(Node target) { }
