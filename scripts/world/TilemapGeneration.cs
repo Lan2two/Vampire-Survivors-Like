@@ -7,7 +7,7 @@ namespace SurvivorsGame
     {
         [Export] public PackedScene ChunkScene { get; set; }
         [Export] public Node2D Target { get; set; }
-        [Export] public Vector2 ChunkSize { get; set; } = new Vector2(4384, 2240);
+        [Export] public Vector2 ChunkSize { get; set; } = new Vector2(4416, 2272);
 
         private readonly Node2D[,] _chunks = new Node2D[3, 3];
         private Vector2I _currentCenterCell = new(int.MaxValue, int.MaxValue);
@@ -31,8 +31,8 @@ namespace SurvivorsGame
             if (Target == null) return;
 
             Vector2I playerCell = new(
-                Mathf.FloorToInt(Target.GlobalPosition.X / ChunkSize.X),
-                Mathf.FloorToInt(Target.GlobalPosition.Y / ChunkSize.Y)
+                Mathf.RoundToInt(Target.GlobalPosition.X / ChunkSize.X),
+                Mathf.RoundToInt(Target.GlobalPosition.Y / ChunkSize.Y)
             );
 
             if (playerCell != _currentCenterCell)

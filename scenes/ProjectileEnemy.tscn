@@ -18,7 +18,9 @@
 [ext_resource type="PackedScene" uid="uid://b2hdv4s8cdj6u" path="res://scenes/Hp_orb.tscn" id="17_p4gxn"]
 [ext_resource type="PackedScene" uid="uid://w4av11tswr7n" path="res://scenes/Coin.tscn" id="18_yfhle"]
 [ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="19_ipwmv"]
+[ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="20_iyja1"]
 [ext_resource type="PackedScene" uid="uid://cwdcoscao12ve" path="res://scenes/gun.tscn" id="20_lpsxh"]
+[ext_resource type="Resource" uid="uid://dq835kitpxak" path="res://resources/SavedProjectiles/EnemyProjectiles.tres" id="21_lpsxh"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qclf"]
 radius = 4.0
@@ -87,6 +89,11 @@ animations = [{
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s1ycm"]
 radius = 5.0
+
+[sub_resource type="Resource" id="Resource_trkcg"]
+script = ExtResource("20_iyja1")
+Type = 7
+metadata/_custom_type_script = "uid://dleiur78lum64"
 
 [node name="Enemy" type="Area2D" unique_id=1258204707 groups=["enemies"]]
 collision_layer = 2
@@ -185,3 +192,5 @@ Root = NodePath("..")
 metadata/_custom_type_script = "uid://drfg2ice1evhj"
 
 [node name="Gun" parent="." unique_id=1673118753 instance=ExtResource("20_lpsxh")]
+UpgradeBinding = SubResource("Resource_trkcg")
+StartingConfig = ExtResource("21_lpsxh")
