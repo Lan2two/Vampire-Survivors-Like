@@ -12,7 +12,7 @@ namespace SurvivorsGame
         [Export] private double SpawnInterval { get; set; } = 1;
         [Export] private int MaxEnemies { get; set; } = 300;
         [Export] private int InitialPoolSizePerScene { get; set; } = 50;
-        [Export] private float MinSpawnInterval { get; set; } = 0.1f; //The Cap; 10/s
+        [Export] private float MinSpawnInterval { get; set; } = 0.1f; //The Cap; 10 enemy per second
         [Export] private float RampUpMinutes { get; set; } = 10.0f;
         [Export] private float CurveSteepness { get; set; } = 2.0f;
         [Export(PropertyHint.Range, "0.0,1.0")] private float _velocityBias = 0.7f;

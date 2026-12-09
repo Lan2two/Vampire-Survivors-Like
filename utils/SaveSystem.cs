@@ -20,6 +20,8 @@ namespace SurvivorsGame
         }
         private JavaScriptObject _onWebExitCallback;
         private bool _sceneChangePending;
+        private Timer _autosaveTimer;
+        private const double AutosaveInterval = 15.0f;
 
         public override void _Ready()
         {
@@ -30,6 +32,7 @@ namespace SurvivorsGame
                 SetupWebExitHooks();
             }
 
+            SetupAutosave();
             LoadAndApplyKeybinds();
         }
 
@@ -61,6 +64,19 @@ namespace SurvivorsGame
             {
                 document.Call("addEventListener", "visibilitychange", _onWebExitCallback);
             }
+        }
+
+        private void SetupAutosave()
+        {
+            _autosaveTimer = new Timer
+            {
+                WaitTime = AutosaveInterval,
+                OneShot = false,
+                Autostart = true,
+                ProcessMode = ProcessModeEnum.Always
+            };
+            _autosaveTimer.Timeout += Stats.FlushToSave;
+            AddChild(_autosaveTimer);
         }
 
         private void OnBrowserExit(Godot.Collections.Array args)

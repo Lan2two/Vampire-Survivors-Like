@@ -1,6 +1,8 @@
 namespace SurvivorsGame
 {
     using System;
+    using System.Diagnostics;
+
     using Godot;
 
     public partial class EventBus
@@ -14,18 +16,19 @@ namespace SurvivorsGame
         public static event Action AbsorbableUpgrade;
         public static event Action ShopUpgrade;
 
-        private static readonly bool PrintInvocation = false;
+        [Conditional("DEBUG")]
+        private static void Log(string message) => GD.Print(message);
 
         public static void InvokeInflictStatus(StatusEffect status)
         {
             InflictStatusEvent?.Invoke(status);
-            GD.Print("Global status infliction event invoked");
+            Log("Global status infliction event invoked");
         }
 
         public static void InvokeSlash()
         {
             WorldSlashEvent?.Invoke();
-            GD.Print("World Slash event invoked");
+            Log("World Slash event invoked");
         }
 
         public static void InvokeUpgrades(Strategy strategy)
@@ -34,39 +37,37 @@ namespace SurvivorsGame
             {
                 return;
             }
-            string print = "";
+
             UpgradeType type = strategy.UpgradeType;
             switch (type)
             {
                 case UpgradeType.Player:
                     PlayerUpgrade?.Invoke();
-                    print = "Player upgrades invoked";
+                    Log("Player upgrades invoked");
                     break;
                 case UpgradeType.Melee:
                     MeleeUpgrade?.Invoke();
-                    print = "Melee upgrades invoked";
+                    Log("Melee upgrades invoked");
                     break;
                 case UpgradeType.Gun:
                     GunUpgrade?.Invoke();
-                    print = "Gun upgrades invoked";
+                    Log("Gun upgrades invoked");
                     break;
                 case UpgradeType.Knives:
                     KnivesUpgrade?.Invoke();
-                    print = "Knives upgrades invoked";
+                    Log("Knives upgrades invoked");
                     break;
                 case UpgradeType.Absorbable:
                     AbsorbableUpgrade?.Invoke();
-                    print = "Absorbable upgrades invoked";
+                    Log("Absorbable upgrades invoked");
                     break;
                 case UpgradeType.Shop:
                     ShopUpgrade?.Invoke();
-                    print = "Shop upgrades invoked";
+                    Log("Shop upgrades invoked");
                     break;
                 default:
                     break;
             }
-            if (PrintInvocation)
-                GD.Print(print);
         }
     }
 }
