@@ -13,6 +13,11 @@ namespace SurvivorsGame
         private int _hitCount = 0;
         public bool Redirect;
 
+        private float _speed;
+        private float _maxTravelDistance;
+        private float _pierceCount;
+        private float _bounceCount;
+
         public Action<Bullet> ReturnToPool { get; set; }
 
         public override void _Ready()
@@ -60,20 +65,22 @@ namespace SurvivorsGame
             SetAreaActive(AttackComponent, true);
 
             CallDeferred(Weapon.MethodName.UpdateDamage, Config, AttackComponent);
-            if (Config.GetStat("Bounce").CalculateFinal() > 0)
-            {
-                Redirect = true;
-            }
+            _speed = Config.GetStat("Speed").CalculateFinal();
+            _maxTravelDistance = Config.GetStat("MaxTravelDistance").CalculateFinal();
+            _pierceCount = Config.GetStat("PierceCount").CalculateFinal();
+            _bounceCount = Config.GetStat("Bounce").CalculateFinal();
+            Redirect = _bounceCount > 0;
         }
 
 
         public override void _PhysicsProcess(double delta)
         {
             Vector2 direction = Vector2.Right.Rotated(Rotation).Normalized();
-            Position += direction * Config.GetStat("Speed").CalculateFinal() * (float)delta;
-            _traveledDistance += Config.GetStat("Speed").CalculateFinal() * (float)delta;
+            float step = _speed * (float)delta;
+            Position += direction * step;
+            _traveledDistance += step;
 
-            if (Config.GetStat("MaxTravelDistance").CalculateFinal() < _traveledDistance || AttackComponent.GetHurtBoxEntered() > Config.GetStat("PierceCount").CalculateFinal())
+            if (_maxTravelDistance < _traveledDistance || AttackComponent.GetHurtBoxEntered() > _pierceCount)
             {
                 ReturnToPool?.Invoke(this);
             }
@@ -96,6 +103,7 @@ namespace SurvivorsGame
             if (area == null) return;
             area.SetDeferred(Area2D.PropertyName.Monitoring, active);
         }
+
         private void OnDamageApplied(HurtboxComponent hurtbox)
         {
             Redirection();
@@ -109,7 +117,7 @@ namespace SurvivorsGame
         private void Redirection()
         {
             if (!Redirect) return;
-            if (Config.GetStat("Bounce").CalculateFinal() < AttackComponent.GetHurtBoxEntered())
+            if (_bounceCount < AttackComponent.GetHurtBoxEntered())
             {
                 Redirect = false;
                 return;
