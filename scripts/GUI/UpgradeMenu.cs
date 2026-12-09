@@ -22,7 +22,7 @@ namespace SurvivorsGame
         [Export] private float LegendaryWeight { get; set; } = 3;
 
         [ExportGroup("Settings")]
-        [Export] public int Rerolls { get; set; } = 0;
+        [Export] public int StartingRerolls { get; set; } = 0;
         [Export(PropertyHint.Range, "0, 5, 1")] private int StartingButtons { get; set; } = 3;
 
         [ExportGroup("Scenes")]
@@ -39,6 +39,9 @@ namespace SurvivorsGame
         private int _rerollCount;
         public Resource CurrentConfig { get; set; }
         private bool _gameactive = true;
+
+        public int AdditionalRerolls;
+        private int _rerolls;
 
         private struct UpgradeChoiceData
         {
@@ -97,6 +100,7 @@ namespace SurvivorsGame
 
         public void OnUpgrade()
         {
+            AdditionalRerolls = 0;
             UpgradeManager.Instance.ApplyUpgrades(this, UpgradeType.Shop);
         }
 
@@ -166,7 +170,7 @@ namespace SurvivorsGame
                 .SetEase(Tween.EaseType.InOut);
 
 
-            if (Rerolls > 0)
+            if (_rerolls > 0)
             {
                 _rerollButton.Visible = true;
             }
@@ -295,10 +299,11 @@ namespace SurvivorsGame
         }
         private void SetReroll()
         {
-            _rerollCount = Rerolls;
+            _rerolls = StartingRerolls + AdditionalRerolls;
+            _rerollCount = _rerolls;
             if (_rerollButton != null)
             {
-                _rerollButton.Text = $"Reroll {_rerollCount}/{Rerolls}";
+                _rerollButton.Text = $"Reroll {_rerollCount}/{_rerolls}";
             }
         }
         private void RerollButton()
@@ -306,7 +311,7 @@ namespace SurvivorsGame
             if (_rerollCount <= 0) return;
             RandUpgrade();
             _rerollCount--;
-            _rerollButton.Text = $"Reroll {_rerollCount}/{Rerolls}";
+            _rerollButton.Text = $"Reroll {_rerollCount}/{_rerolls}";
         }
         private void SkipButton()
         {
