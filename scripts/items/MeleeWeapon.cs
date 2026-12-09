@@ -13,6 +13,9 @@ namespace SurvivorsGame
         private bool _swingForward = true;
         public Resource CurrentConfig { get; set; }
 
+        private float _swingSpeed;
+        private float _swingCooldown;
+
         public override void _Ready()
         {
             _animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
@@ -62,6 +65,9 @@ namespace SurvivorsGame
             {
                 _upgradeManager.ApplyUpgrades(this, UpgradeType.Melee);
             }
+            if (CurrentConfig is not MeleeWeaponBase activeConfig) return;
+            _swingSpeed = activeConfig.GetStat("SwingSpeed").CalculateFinal();
+            _swingCooldown = activeConfig.GetStat("SwingCooldown").CalculateFinal();
         }
 
         public void Use()
@@ -72,7 +78,7 @@ namespace SurvivorsGame
             }
 
             UpdateDamage(activeConfig, AttackComponent);
-            Swing(activeConfig);
+            Swing();
         }
 
         public void Configure(WeaponBase weaponData)
@@ -92,16 +98,15 @@ namespace SurvivorsGame
             _timer -= delta;
         }
 
-        private void Swing(MeleeWeaponBase activeConfig)
+        private void Swing()
         {
             if (_timer > 0 || _animationPlayer == null)
             {
                 return;
             }
 
-            float speedMultiplier = activeConfig.GetStat("SwingSpeed").CalculateFinal();
-            _timer = activeConfig.GetStat("SwingCooldown").CalculateFinal() / speedMultiplier;
-            _animationPlayer.SpeedScale = speedMultiplier;
+            _timer = _swingCooldown / _swingSpeed;
+            _animationPlayer.SpeedScale = _swingSpeed;
 
             if (SwingVariant)
             {
