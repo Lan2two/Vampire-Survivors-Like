@@ -101,8 +101,9 @@ position = Vector2(0, -1)
 sprite_frames = SubResource("SpriteFrames_nenq2")
 animation = &"die"
 
-[node name="StateMachine" type="Node" parent="." unique_id=1689479484]
+[node name="StateMachine" type="Node" parent="." unique_id=1689479484 node_paths=PackedStringArray("StartingState")]
 script = ExtResource("3_kb078")
+StartingState = NodePath("Chase")
 metadata/_custom_type_script = "uid://g80o8hshrv1n"
 
 [node name="Chase" type="Node" parent="StateMachine" unique_id=202117626 node_paths=PackedStringArray("Sprite", "PathfindComponent")]

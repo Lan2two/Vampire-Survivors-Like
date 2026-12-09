@@ -35,13 +35,11 @@ ItemDescription = "Adds Node to Upgradable"
 script = ExtResource("7_7cls8")
 BurstTime = 5.0
 CalculationMode = 1
-upgradeType = 2
 metadata/_custom_type_script = "uid://dvgounn1leqxm"
 
 [sub_resource type="Resource" id="Resource_nvp4l"]
 script = ExtResource("8_4gd0c")
 BurstAmount = 2
-upgradeType = 2
 metadata/_custom_type_script = "uid://bbhbxariivqbp"
 
 [sub_resource type="Resource" id="Resource_d5rnw"]
@@ -52,14 +50,12 @@ metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 [sub_resource type="Resource" id="Resource_3eva0"]
 script = ExtResource("11_5o2ms")
 UpgradeCritRate = 7.0
-upgradeType = 2
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_0cbad"]
 script = ExtResource("12_ku635")
 UpgradeRange = 7.0
 CalculationMode = 1
-upgradeType = 2
 metadata/_custom_type_script = "uid://dogcuttfq7cgw"
 
 [resource]

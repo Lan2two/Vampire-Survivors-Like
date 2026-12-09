@@ -113,7 +113,7 @@ metadata/_custom_type_script = "uid://77fm1np7g5nw"
 
 [node name="Death" type="Node" parent="StateMachine" unique_id=925956279 node_paths=PackedStringArray("CharacterBody", "Hurtbox", "HealthComponent", "VelocityComponent", "AttackComponent", "Sprite")]
 script = ExtResource("7_ile5s")
-CharacterBody = NodePath("../../AttackComponent")
+CharacterBody = NodePath("../..")
 Hurtbox = NodePath("../../HurtboxComponent")
 HealthComponent = NodePath("../../HealthComponent")
 VelocityComponent = NodePath("../../VelocityComponent")
@@ -132,7 +132,7 @@ HealthComponent = NodePath("../HealthComponent")
 
 [node name="VelocityComponent" type="Node" parent="." unique_id=931346710 node_paths=PackedStringArray("Area2D", "CollisionShape", "AnimatedSprite2D")]
 script = ExtResource("11_w8i8w")
-Area2D = NodePath("../AttackComponent")
+Area2D = NodePath("..")
 CollisionShape = NodePath("../CollisionShape2D")
 AnimatedSprite2D = NodePath("../AnimatedSprite2D")
 SpeedVariation = true

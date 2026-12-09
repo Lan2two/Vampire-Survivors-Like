@@ -64,6 +64,12 @@ namespace SurvivorsGame
             }
         }
 
+        public void SetMaxSpeed(float maxSpeed)
+        {
+            MaxSpeed = maxSpeed;
+            RecalculateStats();
+        }
+
         private void RecalculateStats()
         {
             float totalSpeedMult = 1f;

@@ -368,8 +368,9 @@ script = ExtResource("3_qhqgy")
 script = ExtResource("4_qlg0r")
 Velocity = NodePath("../../VelocityComponent")
 
-[node name="roll" type="Node" parent="StateMachine" unique_id=2059469671]
+[node name="roll" type="Node" parent="StateMachine" unique_id=2059469671 node_paths=PackedStringArray("VelocityComponent")]
 script = ExtResource("8_3v2ag")
+VelocityComponent = NodePath("../../VelocityComponent")
 metadata/_custom_type_script = "uid://77fm1np7g5nw"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1660121276]

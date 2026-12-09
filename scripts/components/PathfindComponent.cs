@@ -9,7 +9,7 @@ namespace SurvivorsGame
         [Export] private VelocityComponent VelocityComponent { get; set; }
         [Export] private float Threshold { get; set; } = 3.0f;
         [Export] private float PathUpdateInterval { get; set; } = 0.2f;
-        [Export] private bool UseNavigation { get; set; } = true;
+        [Export] private bool UseNavigation { get; set; } = false;
 
         private float _distanceToTarget;
         private bool _targetReached = false;

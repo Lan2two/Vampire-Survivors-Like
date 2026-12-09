@@ -7,12 +7,15 @@ namespace SurvivorsGame
     {
         public event Action<CustomButton> CustomButtonPressed;
         public event Action<CustomButton> CustomButtonHovered;
-        private Tween _tween;
+
+        private Tween _scaleTween;
+        private Tween _rotationTween;
 
         public override void _Ready()
         {
             Pressed += OnButtonPressed;
             MouseEntered += OnMouseEntered;
+            FocusEntered += OnFocusEntered;
         }
 
         private void OnButtonPressed()
@@ -26,6 +29,11 @@ namespace SurvivorsGame
             CustomButtonHovered?.Invoke(this);
         }
 
+        private void OnFocusEntered()
+        {
+            AnimateButtonRotation(Rotation + .1f, 1);
+        }
+
         public void SetShader(Color targetColor, Color replacementColor, float threshold, bool enable = false)
         {
             ShaderMaterial shader = (ShaderMaterial)Material;
@@ -35,27 +43,45 @@ namespace SurvivorsGame
             shader.SetShaderParameter("Enable", enable);
         }
 
+        public void AnimateButtonRotation(float targetRotation, double duration = 0.085f)
+        {
+            if (_rotationTween != null && IsInstanceValid(_rotationTween))
+            {
+                _rotationTween.Kill();
+            }
+
+            float initialRotation = Rotation;
+            Rotation = targetRotation;
+            _rotationTween = CreateTween();
+
+            _rotationTween.TweenProperty(this, new NodePath(Control.PropertyName.Rotation.ToString()), initialRotation, duration)
+            .SetTrans(Tween.TransitionType.Elastic)
+            .SetEase(Tween.EaseType.Out);
+
+            _rotationTween.Finished += () => _rotationTween = null;
+        }
+
         public void AnimateButtonScale(Vector2 targetScale, double duration = 0.085f)
         {
-            if (_tween != null)
+            if (_scaleTween != null)
             {
-                _tween.Kill();
-                _tween = null;
+                _scaleTween.Kill();
+                _scaleTween = null;
             }
-            _tween = CreateTween();
+            _scaleTween = CreateTween();
             Vector2 initialScale = Scale;
-            _tween.TweenMethod(
+            _scaleTween.TweenMethod(
                 Callable.From<Vector2>((currentScale) => Scale = currentScale),
                 initialScale,
                 targetScale,
                 duration
             ).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);
-            _tween.Finished += () =>
+            _scaleTween.Finished += () =>
             {
-                if (_tween != null)
+                if (_scaleTween != null)
                 {
-                    _tween.Dispose();
-                    _tween = null;
+                    _scaleTween.Dispose();
+                    _scaleTween = null;
                 }
             };
         }

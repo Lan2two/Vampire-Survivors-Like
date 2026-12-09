@@ -15,14 +15,12 @@ metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 [sub_resource type="Resource" id="Resource_0vg32"]
 script = ExtResource("4_pcaov")
 UpgradePierce = 5
-upgradeType = 1
 metadata/_custom_type_script = "uid://cbifaria4lqs3"
 
 [sub_resource type="Resource" id="Resource_bryno"]
 script = ExtResource("5_pcaov")
 UpgradeSpeed = 5.0
 CalculationMode = 1
-upgradeType = 1
 metadata/_custom_type_script = "uid://dw7ks12r5a3ff"
 
 [resource]

@@ -151,7 +151,7 @@ namespace SurvivorsGame
             HealthComponent.MaxHealth = hp;
             HealthComponent.CurrentHealth = hp;
             HealthComponent.Defense = defense;
-            VelocityComponent.MaxSpeed = maxSpeed;
+            VelocityComponent.SetMaxSpeed(maxSpeed);
             Modulate = color == default ? Colors.White : color;
             CoinAmount = coinAmount;
             XpAmount = xpAmount;
