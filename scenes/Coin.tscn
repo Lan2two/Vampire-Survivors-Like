@@ -31,6 +31,8 @@ texture = SubResource("AtlasTexture_r2og0")
 script = ExtResource("4_7om06")
 Area2D = NodePath("..")
 CollisionShape = NodePath("../CollisionShape2D")
+MaxSpeed = 300.0
+Acceleration = 100.0
 
 [node name="PathfindComponent" type="NavigationAgent2D" parent="." unique_id=799893242 node_paths=PackedStringArray("CharacterBody", "VelocityComponent")]
 script = ExtResource("5_e4cfa")

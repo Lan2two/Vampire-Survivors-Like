@@ -50,6 +50,8 @@ texture = SubResource("GradientTexture2D_x08h0")
 script = ExtResource("4_homb0")
 Area2D = NodePath("..")
 CollisionShape = NodePath("../CollisionShape2D")
+MaxSpeed = 300.0
+Acceleration = 100.0
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=828657392]
 texture = SubResource("GradientTexture2D_d33pk")
