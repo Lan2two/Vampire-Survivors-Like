@@ -642,7 +642,13 @@ shadow_offset = Vector2(6, 6)
 
 [sub_resource type="Theme" id="Theme_m7x51"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_fbjtm"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_trkcg"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hntex"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mroui"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u4qax"]
 content_margin_left = 30.0
@@ -688,6 +694,8 @@ shadow_offset = Vector2(6, 6)
 [sub_resource type="AtlasTexture" id="AtlasTexture_egh8s"]
 atlas = ExtResource("10_apowk")
 region = Rect2(3, 3, 10, 10)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0lulb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hntex"]
 content_margin_bottom = 30.0
@@ -1100,6 +1108,7 @@ theme_override_font_sizes/font_size = 75
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_fbjtm")
 text = "Back
 "
 script = ExtResource("4_h61rw")
@@ -1291,6 +1300,7 @@ theme_override_font_sizes/font_size = 75
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_hntex")
 text = "Back
 "
 script = ExtResource("4_h61rw")
@@ -1384,6 +1394,7 @@ theme_override_font_sizes/font_size = 75
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_mroui")
 text = "Back
 "
 script = ExtResource("4_h61rw")
@@ -1727,6 +1738,7 @@ theme_override_font_sizes/font_size = 75
 theme_override_styles/normal = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_thu50")
 theme_override_styles/hover = SubResource("StyleBoxFlat_h61rw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_0lulb")
 text = "Back
 "
 script = ExtResource("4_h61rw")
