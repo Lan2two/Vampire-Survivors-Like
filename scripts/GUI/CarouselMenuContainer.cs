@@ -84,7 +84,7 @@ namespace SurvivorsGame
 
             ResetMouseHoverSuppression();
 
-            if (GodotObject.IsInstanceValid(previous))
+            if (IsInstanceValid(previous))
             {
                 previous.ClearChildFocus();
             }

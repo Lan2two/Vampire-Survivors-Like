@@ -27,6 +27,7 @@ namespace SurvivorsGame
         private void OnMouseEntered()
         {
             CustomButtonHovered?.Invoke(this);
+            GrabFocus();
         }
 
         private void OnFocusEntered()
@@ -51,10 +52,10 @@ namespace SurvivorsGame
             }
 
             float initialRotation = Rotation;
-            Rotation = targetRotation;
             _rotationTween = CreateTween();
 
             _rotationTween.TweenProperty(this, new NodePath(Control.PropertyName.Rotation.ToString()), initialRotation, duration)
+            .From(targetRotation)
             .SetTrans(Tween.TransitionType.Elastic)
             .SetEase(Tween.EaseType.Out);
 
