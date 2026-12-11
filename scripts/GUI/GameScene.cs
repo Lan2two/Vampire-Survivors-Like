@@ -16,6 +16,7 @@ namespace SurvivorsGame
         private ColorRect _dim;
         private bool _isChangingScene = false;
         private int _currentInterval = 1;
+        private Tween _tween;
 
         public static event Action GameOverEvent;
 
@@ -106,7 +107,7 @@ namespace SurvivorsGame
             }
             if (_gameOverNode != null)
             {
-                _gameOverNode.Visible = true;
+                _gameOverNode.PopTween(ref _tween);
                 SaveData();
             }
             GD.Print("GameOver");
