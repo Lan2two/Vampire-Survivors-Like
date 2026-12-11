@@ -17,7 +17,7 @@ namespace SurvivorsGame
             if (upgradable is UpgradeMenu menu)
             {
                 Count++;
-                menu.AddButton();
+                menu.StartingButtons++;
             }
         }
     }

@@ -23,7 +23,7 @@ namespace SurvivorsGame
 
         [ExportGroup("Settings")]
         [Export] public int StartingRerolls { get; set; } = 0;
-        [Export(PropertyHint.Range, "0, 5, 1")] private int StartingButtons { get; set; } = 3;
+        [Export(PropertyHint.Range, "0, 5, 1")] public int StartingButtons { get; set; } = 3;
 
         [ExportGroup("Scenes")]
         [Export] private XpBar XpBar { get; set; }
@@ -39,6 +39,9 @@ namespace SurvivorsGame
         private int _rerollCount;
         public Resource CurrentConfig { get; set; }
         private bool _gameactive = true;
+        private Tween _popTween;
+
+        private int _currentButtons;
 
         public int AdditionalRerolls;
         private int _rerolls;
@@ -119,6 +122,7 @@ namespace SurvivorsGame
                 return;
             }
 
+            _currentButtons++;
             buttonInstance.Visible = true;
             _upgradeButtonsContainer.AddChild(buttonInstance);
             ActiveButtons.Add(buttonInstance);
@@ -148,7 +152,7 @@ namespace SurvivorsGame
             if (buttonIndex >= 0 && buttonIndex < ActiveUpgrades.Count)
             {
                 AddUpgrade(buttonIndex);
-                Visible = false;
+                PopTween(false);
                 GetTree().Paused = false;
             }
             else
@@ -159,22 +163,54 @@ namespace SurvivorsGame
         private void DisplayUpgrades()
         {
             if (!_gameactive) return;
+
+            if (_currentButtons < StartingButtons)
+            {
+                AddButton();
+            }
+
             RandUpgrade();
 
-            //Pop in
-            Scale = new Vector2(.95f, .95f);
-            Visible = true;
-            Tween tween = CreateTween();
-            tween.TweenProperty(this, "scale", new Vector2(1, 1), .12f)
-                .SetTrans(Tween.TransitionType.Sine)
-                .SetEase(Tween.EaseType.InOut);
-
+            PopTween();
 
             if (_rerolls > 0)
             {
                 _rerollButton.Visible = true;
             }
             GetTree().Paused = true;
+        }
+
+        private void PopTween(bool state = true)
+        {
+            if (_popTween != null && IsInstanceValid(_popTween))
+            {
+                _popTween.Kill();
+            }
+
+            float duration = 0.085f;
+            _popTween = CreateTween().SetParallel(true);
+
+            if (state)
+            {
+                Visible = true;
+                _popTween.TweenProperty(this, new NodePath(Control.PropertyName.Scale.ToString()), Vector2.One, duration)
+                    .From(new Vector2(0.90f, 0.90f))
+                    .SetTrans(Tween.TransitionType.Back)
+                    .SetEase(Tween.EaseType.Out);
+                _popTween.TweenProperty(this, new NodePath(CanvasItem.PropertyName.Modulate.ToString()), Colors.White, duration * 0.95f)
+                    .From(new Color(Modulate, 0f));
+            }
+            else
+            {
+                _popTween.TweenProperty(this, new NodePath(Control.PropertyName.Scale.ToString()), new Vector2(0.9f, 0.9f), duration)
+                    .From(new Vector2(1f, 1f))
+                    .SetTrans(Tween.TransitionType.Cubic)
+                    .SetEase(Tween.EaseType.In);
+                _popTween.TweenProperty(this, new NodePath(CanvasItem.PropertyName.Modulate.ToString()), new Color(Modulate, 0f), duration * 0.95f)
+                    .From(Colors.White);
+
+                _popTween.Chain().TweenCallback(Callable.From(() => Visible = false));
+            }
         }
         public void RandUpgrade()
         {
@@ -185,6 +221,7 @@ namespace SurvivorsGame
             for (int i = 0; i < ActiveButtons.Count; i++)
             {
                 CustomButton btn = ActiveButtons[i];
+                btn.GrabFocus();
                 Array<Strategy> table;
                 Rarity rarity = Rarity.Common;
                 Strategy randStrategy = null;
@@ -315,7 +352,7 @@ namespace SurvivorsGame
         }
         private void SkipButton()
         {
-            Visible = false;
+            PopTween(false);
             GetTree().Paused = false;
         }
         private void OnHover(CustomButton btn)
