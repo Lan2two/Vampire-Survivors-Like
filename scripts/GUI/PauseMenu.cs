@@ -9,6 +9,7 @@ namespace SurvivorsGame
         private Button _mainMenuButton;
         private Label _pauseLabel;
         private bool _paused;
+        private Tween _tween;
 
         public override void _Ready()
         {
@@ -49,6 +50,7 @@ namespace SurvivorsGame
         }
 
 
+
         public override void _Input(InputEvent @event)
         {
             if (Input.IsActionJustPressed("pause"))
@@ -78,7 +80,7 @@ namespace SurvivorsGame
         private void PauseGame(bool state)
         {
             GetTree().Paused = state;
-            Visible = state;
+            this.PopTween(ref _tween, state);
             if (state)
             {
                 ProcessMode = ProcessModeEnum.Always;

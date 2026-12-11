@@ -4,7 +4,13 @@ namespace SurvivorsGame
     using Godot.Collections;
     using System.Collections.Generic;
 
-    public enum Rarity { Common, Rare, Epic, Legendary }
+    public enum Rarity
+    {
+        Common,
+        Rare,
+        Epic,
+        Legendary
+    }
 
     public partial class UpgradeMenu : Control, IUpgradable
     {
@@ -152,7 +158,7 @@ namespace SurvivorsGame
             if (buttonIndex >= 0 && buttonIndex < ActiveUpgrades.Count)
             {
                 AddUpgrade(buttonIndex);
-                PopTween(false);
+                this.PopTween(ref _popTween, false);
                 GetTree().Paused = false;
             }
             else
@@ -171,7 +177,7 @@ namespace SurvivorsGame
 
             RandUpgrade();
 
-            PopTween();
+            this.PopTween(ref _popTween);
 
             if (_rerolls > 0)
             {
@@ -180,38 +186,6 @@ namespace SurvivorsGame
             GetTree().Paused = true;
         }
 
-        private void PopTween(bool state = true)
-        {
-            if (_popTween != null && IsInstanceValid(_popTween))
-            {
-                _popTween.Kill();
-            }
-
-            float duration = 0.085f;
-            _popTween = CreateTween().SetParallel(true);
-
-            if (state)
-            {
-                Visible = true;
-                _popTween.TweenProperty(this, new NodePath(Control.PropertyName.Scale.ToString()), Vector2.One, duration)
-                    .From(new Vector2(0.90f, 0.90f))
-                    .SetTrans(Tween.TransitionType.Back)
-                    .SetEase(Tween.EaseType.Out);
-                _popTween.TweenProperty(this, new NodePath(CanvasItem.PropertyName.Modulate.ToString()), Colors.White, duration * 0.95f)
-                    .From(new Color(Modulate, 0f));
-            }
-            else
-            {
-                _popTween.TweenProperty(this, new NodePath(Control.PropertyName.Scale.ToString()), new Vector2(0.9f, 0.9f), duration)
-                    .From(new Vector2(1f, 1f))
-                    .SetTrans(Tween.TransitionType.Cubic)
-                    .SetEase(Tween.EaseType.In);
-                _popTween.TweenProperty(this, new NodePath(CanvasItem.PropertyName.Modulate.ToString()), new Color(Modulate, 0f), duration * 0.95f)
-                    .From(Colors.White);
-
-                _popTween.Chain().TweenCallback(Callable.From(() => Visible = false));
-            }
-        }
         public void RandUpgrade()
         {
             ActiveUpgrades.Clear();
@@ -352,7 +326,7 @@ namespace SurvivorsGame
         }
         private void SkipButton()
         {
-            PopTween(false);
+            this.PopTween(ref _popTween, false);
             GetTree().Paused = false;
         }
         private void OnHover(CustomButton btn)
