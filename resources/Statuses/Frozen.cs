@@ -3,7 +3,7 @@ namespace SurvivorsGame
     using Godot;
 
     [GlobalClass]
-    public partial class Freeze : StatusEffect
+    public partial class Frozen : StatusEffect
     {
         [Export] private float Damage { get; set; } = 5f;
         [Export] private float SpeedMultiplier { get; set; } = 0.1f;

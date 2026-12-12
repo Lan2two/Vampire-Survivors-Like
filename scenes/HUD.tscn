@@ -28,12 +28,15 @@
 [ext_resource type="Resource" uid="uid://bbee636i8roee" path="res://resources/CompositeUpgrades/HeavyRounds.tres" id="23_h5tib"]
 [ext_resource type="Script" uid="uid://dhp8m7anvq1lh" path="res://utils/strategy/CompositeStrategy.cs" id="23_qxvih"]
 [ext_resource type="Resource" uid="uid://be0heed8e2y54" path="res://resources/CompositeUpgrades/BouncyRounds.tres" id="24_ahuxd"]
+[ext_resource type="Script" uid="uid://wx2mmotn2vcr" path="res://resources/Statuses/Moratorium.cs" id="25_7tmnl"]
 [ext_resource type="Resource" uid="uid://druojo5qxunbl" path="res://resources/CompositeUpgrades/SniperRounds.tres" id="25_mmorv"]
 [ext_resource type="Resource" uid="uid://b6uud03qfm4ro" path="res://resources/CompositeUpgrades/MachineGun.tres" id="26_7tmnl"]
 [ext_resource type="Script" uid="uid://4rlryks4rd2l" path="res://utils/strategy/InflictStatusStrategy.cs" id="26_qxvih"]
 [ext_resource type="Script" uid="uid://pnm0lgg85gka" path="res://utils/strategy/ShopUpgradesStrategy.cs" id="26_yy1yx"]
 [ext_resource type="Resource" uid="uid://d0r0j8cmvk6rq" path="res://resources/CompositeUpgrades/FMJ.tres" id="27_du5ok"]
 [ext_resource type="Script" uid="uid://dd4asm4opckmw" path="res://utils/strategy/SlashStrategy.cs" id="27_h5tib"]
+[ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Frozen.cs" id="28_7tmnl"]
+[ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="29_27n0u"]
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="29_fuvlu"]
 [ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="33_7tmnl"]
 [ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="35_mmorv"]
@@ -79,8 +82,14 @@ metadata/_custom_type_script = "uid://bvmqx1qgbu7qg"
 script = ExtResource("20_n7bdd")
 metadata/_custom_type_script = "uid://c511gf8c34x2u"
 
+[sub_resource type="Resource" id="Resource_7v7o0"]
+script = ExtResource("25_7tmnl")
+metadata/_custom_type_script = "uid://wx2mmotn2vcr"
+
 [sub_resource type="Resource" id="Resource_du5ok"]
 script = ExtResource("26_qxvih")
+Status = SubResource("Resource_7v7o0")
+UpgradeType = 7
 ItemName = "Moratorium"
 ItemDescription = "Applies Moratorium to all enemies on screen"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
@@ -89,13 +98,26 @@ metadata/_custom_type_script = "uid://4rlryks4rd2l"
 script = ExtResource("26_yy1yx")
 metadata/_custom_type_script = "uid://pnm0lgg85gka"
 
+[sub_resource type="Resource" id="Resource_7p3oe"]
+script = ExtResource("28_7tmnl")
+metadata/_custom_type_script = "uid://dt3is5b3yowgv"
+
 [sub_resource type="Resource" id="Resource_d5rnw"]
 script = ExtResource("26_qxvih")
+Status = SubResource("Resource_7p3oe")
+UpgradeType = 7
 ItemName = "Freeze"
+ItemDescription = "Applies the frozen status to all enemies on screen"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
+
+[sub_resource type="Resource" id="Resource_tho67"]
+script = ExtResource("29_27n0u")
+metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
 
 [sub_resource type="Resource" id="Resource_4q0sy"]
 script = ExtResource("26_qxvih")
+Status = SubResource("Resource_tho67")
+UpgradeType = 7
 ItemName = "Lightning"
 ItemDescription = "Applies the shocked status to all enemies on screen"
 metadata/_custom_type_script = "uid://4rlryks4rd2l"
