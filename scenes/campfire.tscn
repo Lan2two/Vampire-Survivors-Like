@@ -101,10 +101,6 @@ fill_from = Vector2(0.5017361, 0.4982639)
 radius = 75.0
 height = 196.0
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m6xh0"]
-radius = 6.0
-height = 28.0
-
 [node name="Campfire" type="StaticBody2D" unique_id=1670016202 groups=["nav_geometry"]]
 y_sort_enabled = true
 collision_mask = 0
@@ -160,10 +156,8 @@ one_shot = true
 [node name="DurationTimer" type="Timer" parent="." unique_id=773725102]
 one_shot = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1827930665]
-position = Vector2(0, -1)
-rotation = -1.5707964
-shape = SubResource("CapsuleShape2D_m6xh0")
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=583557619]
+polygon = PackedVector2Array(0, -7, -8, -6, -13, -3, -8, 0, 0, 1, 8, 0, 13, -3, 8, -6)
 
 [node name="Label" type="Label" parent="." unique_id=1711740116]
 visible = false

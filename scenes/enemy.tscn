@@ -20,7 +20,7 @@
 [ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="19_1x4g4"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qclf"]
-radius = 4.0
+radius = 4.5
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_mmfm4"]
 atlas = ExtResource("1_7p1mj")
