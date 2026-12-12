@@ -6,12 +6,35 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class HealthComponent : Node
     {
-        [Export] public float MaxHealth { get; set; } = 100f;
+        private float _maxHealth = 100f;
+        [Export]
+        public float MaxHealth
+        {
+            get => _maxHealth; set
+            {
+                if (Mathf.IsEqualApprox(_maxHealth, value)) return;
+                _maxHealth = value;
+                HealthChange?.Invoke(CurrentHealth, _maxHealth);
+            }
+        }
         [Export] public float Defense { get; set; } = 0;
 
         public event Action<Attack> FinalDamageEvent;
         public event Action<Attack> InitalDamageEvent;
-        public float CurrentHealth;
+        public event Action<float, float> HealthChange;
+
+        private float _currentHealth;
+        public float CurrentHealth
+        {
+            get => _currentHealth;
+            set
+            {
+                if (Mathf.IsEqualApprox(_currentHealth, value)) return;
+                _currentHealth = value;
+                HealthChange?.Invoke(_currentHealth, MaxHealth);
+            }
+        }
+
         private int _k = 100;
 
         public override void _Ready()

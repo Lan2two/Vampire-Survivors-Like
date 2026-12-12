@@ -7,35 +7,62 @@ namespace SurvivorsGame
         [Export] private float BaseSpeed { get; set; } = 5.0f;
         [Export] private float _differenceMultiplier = 0.25f;
 
-        private Player _player;
+        private double _targetHealth;
+        private HealthComponent _healthComponent;
 
         public override void _Ready()
         {
-            _player = this.GetPlayer();
-            if (_player?.HealthComponent != null)
+            SetProcess(false);
+
+            Player player = this.GetPlayer();
+            if (player?.HealthComponent == null) return;
+            _healthComponent = player.HealthComponent;
+
+            MaxValue = _healthComponent.MaxHealth;
+            Value = _healthComponent.CurrentHealth;
+
+            _healthComponent.HealthChange += OnHealthChange;
+        }
+
+        public override void _ExitTree()
+        {
+            if (_healthComponent != null)
             {
-                MaxValue = _player.HealthComponent.MaxHealth;
-                Value = _player.HealthComponent.CurrentHealth;
+                _healthComponent.HealthChange -= OnHealthChange;
             }
+        }
+
+
+        private void OnHealthChange(float currentHealth, float maxHealth)
+        {
+            MaxValue = maxHealth;
+            _targetHealth = currentHealth;
+
+            if (_targetHealth <= 0)
+            {
+                Value = 0;
+                return;
+            }
+
+            SetProcess(true);
         }
 
         public override void _Process(double delta)
         {
-            if (_player?.HealthComponent == null) return;
+            if (_healthComponent == null) return;
 
-            if (_player.HealthComponent.CurrentHealth <= 0)
+            double difference = Mathf.Abs(_targetHealth - Value);
+
+            if (difference < 0.05)
             {
-                Value = 0;
+                Value = _targetHealth;
+                SetProcess(false);
+                return;
             }
-
-            MaxValue = _player.HealthComponent.MaxHealth;
-            double targetHealth = _player.HealthComponent.CurrentHealth;
-            double difference = Mathf.Abs(targetHealth - Value);
 
             double speed = BaseSpeed + (difference * _differenceMultiplier);
             double weight = Mathf.Clamp(delta * speed, 0.0, 1.0);
-
-            Value = Mathf.Lerp(Value, targetHealth, weight);
+            Value = Mathf.Lerp(Value, _targetHealth, weight);
         }
     }
 }

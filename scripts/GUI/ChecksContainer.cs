@@ -6,9 +6,6 @@ namespace SurvivorsGame
     public partial class ChecksContainer : HBoxContainer
     {
         private Array<CheckBox> _checkBoxes = new();
-        public override void _Ready()
-        {
-        }
 
         public void AddChecks(int count)
         {

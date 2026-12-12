@@ -20,6 +20,15 @@ namespace SurvivorsGame
             _roll.OnCooldown += SetProcess;
         }
 
+        public override void _ExitTree()
+        {
+            if (_roll != null)
+            {
+                _roll.OnCooldown -= SetProcess;
+            }
+        }
+
+
         public override void _Process(double delta)
         {
             if (_roll == null)
