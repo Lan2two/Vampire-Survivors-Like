@@ -6,9 +6,10 @@ namespace SurvivorsGame
     {
         public override void _Ready()
         {
-            Text = $"Enemies: {Enemy.Alive}";
+            UpdateLabel();
+            Enemy.AliveUpdate += UpdateLabel;
         }
-        public override void _Process(double delta)
+        private void UpdateLabel()
         {
             Text = $"Enemies: {Enemy.Alive}";
         }

@@ -532,7 +532,6 @@ color = Color(0.08833324, 0, 0.53, 0.16862746)
 metadata/_edit_use_anchors_ = true
 
 [node name="RollDisplay" type="TextureProgressBar" parent="." unique_id=937364242]
-visible = false
 anchors_preset = -1
 anchor_top = 0.82222223
 anchor_right = 0.1
@@ -577,8 +576,6 @@ vertical_alignment = 1
 autostart = true
 
 [node name="EnemyCounter" type="Label" parent="." unique_id=65933947]
-process_mode = 4
-visible = false
 offset_left = 227.0
 offset_top = 166.0
 offset_right = 267.0

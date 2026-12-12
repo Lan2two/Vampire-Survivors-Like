@@ -22,11 +22,22 @@ namespace SurvivorsGame
         public HurtboxComponent HurtboxComponent;
         public HurtboxComponent Hurtbox => HurtboxComponent;
 
-        public static int Alive = 0;
+        private static int _alive = 0;
+        public static int Alive
+        {
+            get => _alive;
+            set
+            {
+                if (_alive == value) return;
+                _alive = value;
+                AliveUpdate?.Invoke();
+            }
+        }
         public static int DespawnCounter = 0;
 
         public bool IsActive { get; private set; }
         public Action<Enemy> ReturnToPool { get; set; }
+        public static Action AliveUpdate { get; set; }
 
         private uint _defaultLayer;
         private uint _defaultMask;

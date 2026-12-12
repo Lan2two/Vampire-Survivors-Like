@@ -1,6 +1,7 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using System;
 
     public partial class Roll : States
     {
@@ -8,7 +9,25 @@ namespace SurvivorsGame
         [Export] private VelocityComponent VelocityComponent { get; set; }
         [Export] public double RollCooldown { get; private set; } = 3f;
         [Export] public float RollSpeed { get; private set; } = 1.5f;
-        public double Timer = 0;
+        private double _timer = 0;
+        public double Timer
+        {
+            get => _timer;
+            set
+            {
+                if (_timer == value) return;
+                _timer = value;
+                if (_timer == RollCooldown)
+                {
+                    OnCooldown?.Invoke(true);
+                }
+                if (_timer <= 0)
+                {
+                    OnCooldown?.Invoke(false);
+                }
+            }
+        }
+        public Action<bool> OnCooldown;
 
         public override void Enter()
         {

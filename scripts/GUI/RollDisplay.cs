@@ -14,9 +14,10 @@ namespace SurvivorsGame
                 SetProcess(false);
                 return;
             }
-            Visible = true;
             Step = 0.01;
             MaxValue = _roll.RollCooldown;
+
+            _roll.OnCooldown += SetProcess;
         }
 
         public override void _Process(double delta)
