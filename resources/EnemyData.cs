@@ -19,5 +19,7 @@ namespace SurvivorsGame
             set => _enemyScene = value;
         }
         [Export] public int SpawnCount { get; set; } = 1;
+        [Export(PropertyHint.Range, "0.0,100.0,0.1,or_greater")]
+        public float SpawnWeight { get; set; } = 1.0f;
     }
 }
