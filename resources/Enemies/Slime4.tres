@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://b7s05b25avs11"]
+
+[ext_resource type="Script" uid="uid://di7fvafw6ssl6" path="res://resources/EnemyData.cs" id="1_pqdt1"]
+
+[resource]
+script = ExtResource("1_pqdt1")
+Health = 5.0
+Speed = 40.0
+CoinAmount = 1.0
+XpAmount = 1.0
+Modulate = Color(1, 0, 0, 1)
+SpawnCount = 3
+metadata/_custom_type_script = "uid://di7fvafw6ssl6"

@@ -18,5 +18,6 @@ namespace SurvivorsGame
             get => _enemyScene ??= ResourceLoader.Load<PackedScene>("res://scenes/enemy.tscn");
             set => _enemyScene = value;
         }
+        [Export] public int SpawnCount { get; set; } = 1;
     }
 }

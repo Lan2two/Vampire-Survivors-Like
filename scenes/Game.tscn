@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://u3i2pnm8ccrf" path="res://scenes/MeleeWeapon.tscn" id="8_45i86"]
 [ext_resource type="Resource" uid="uid://ck8yjrt1hxfyu" path="res://resources/Enemies/BigSlime1.tres" id="8_kyk2p"]
 [ext_resource type="Resource" uid="uid://doh2x2q7n5xxn" path="res://resources/Enemies/Slime2.tres" id="9_45i86"]
+[ext_resource type="Resource" uid="uid://b7s05b25avs11" path="res://resources/Enemies/Slime4.tres" id="9_jbgew"]
 [ext_resource type="Script" uid="uid://dywixrbgtp314" path="res://resources/MeleeWeaponBase.cs" id="9_sv1m6"]
 [ext_resource type="Resource" uid="uid://cwb78b13m34d" path="res://resources/Enemies/Slime3.tres" id="10_sv1m6"]
 [ext_resource type="Resource" uid="uid://78wobfus0rnc" path="res://resources/Enemies/BigSlime2.tres" id="11_a8wo8"]
@@ -30,6 +31,11 @@ script = ExtResource("6_y5y3l")
 Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("7_45i86")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
+[sub_resource type="Resource" id="Resource_ocgqw"]
+script = ExtResource("6_y5y3l")
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_jbgew"), ExtResource("9_45i86")])
+metadata/_custom_type_script = "uid://5t4llywdgy6s"
+
 [sub_resource type="Resource" id="Resource_a8wo8"]
 script = ExtResource("6_y5y3l")
 Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_45i86"), ExtResource("7_45i86")])
@@ -42,17 +48,17 @@ metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_45i86"]
 script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")])
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8"), ExtResource("9_jbgew")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
-[sub_resource type="Resource" id="Resource_ocgqw"]
+[sub_resource type="Resource" id="Resource_jbgew"]
 script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("11_a8wo8"), ExtResource("14_ocgqw")])
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("11_a8wo8"), ExtResource("14_ocgqw"), ExtResource("9_jbgew")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_2rtq1"]
 script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("13_a8wo8"), ExtResource("14_ocgqw"), ExtResource("10_sv1m6")])
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("13_a8wo8"), ExtResource("14_ocgqw"), ExtResource("10_sv1m6"), ExtResource("9_jbgew")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Gradient" id="Gradient_mcffj"]
@@ -294,7 +300,7 @@ position_smoothing_enabled = true
 position_smoothing_speed = 10.0
 
 [node name="Node2D" parent="Player" unique_id=423383647 instance=ExtResource("4_r7sob")]
-EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86"), SubResource("Resource_ocgqw"), SubResource("Resource_2rtq1")])
+EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_ocgqw"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86"), SubResource("Resource_jbgew"), SubResource("Resource_2rtq1")])
 PatternTime = 60.0
 MaxEnemies = 500
 

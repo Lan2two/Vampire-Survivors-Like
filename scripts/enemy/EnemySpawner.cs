@@ -164,17 +164,22 @@ namespace SurvivorsGame
                 _enemyPools[targetData.EnemyScene] = pool;
             }
 
-            Enemy enemyInstance = pool.Get();
-            if (enemyInstance == null)
+            for (int i = 0; i < targetData.SpawnCount; i++)
             {
-                GD.PrintErr("EnemySpawner could not get an Enemy from the pool.");
-                return;
-            }
+                Enemy enemyInstance = pool.Get();
+                if (enemyInstance == null)
+                {
+                    GD.PrintErr("EnemySpawner could not get an Enemy from the pool.");
+                    return;
+                }
 
-            enemyInstance.GlobalPosition = _pathFollow.GlobalPosition;
-            enemyInstance.SetStats(targetData.Health, targetData.Defense, targetData.Speed, targetData.CoinAmount, targetData.XpAmount, targetData.Scale, targetData.Modulate);
-            enemyInstance.ReturnToPool = pool.Return;
-            enemyInstance.OnSpawn();
+                int randOffset = GD.RandRange(-10 * i, 10 * i);
+
+                enemyInstance.GlobalPosition = _pathFollow.GlobalPosition + new Vector2(randOffset, randOffset);
+                enemyInstance.SetStats(targetData.Health, targetData.Defense, targetData.Speed, targetData.CoinAmount, targetData.XpAmount, targetData.Scale, targetData.Modulate);
+                enemyInstance.ReturnToPool = pool.Return;
+                enemyInstance.OnSpawn();
+            }
         }
 
         private float GetBiasedProgressRatio()
