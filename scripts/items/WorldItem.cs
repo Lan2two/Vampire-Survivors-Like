@@ -24,7 +24,14 @@ namespace SurvivorsGame
                 GD.PrintErr("Sprite2D not found in WorldItem");
             }
             _interactableComponent.Interact += OnInteract;
-            _sprite2D.Texture = ItemData.ItemIcon;
+            if (_sprite2D != null)
+            {
+                _sprite2D.Texture = ItemData.ItemIcon;
+            }
+            else
+            {
+                GD.PrintErr("Sprite2D not found in WorldItem");
+            }
             string keyName = this.GetActionKeyName("interact");
             _interactableComponent.InteractName = $"Pick up {ItemData.ItemName} [{keyName}]";
 

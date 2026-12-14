@@ -11,7 +11,12 @@ namespace SurvivorsGame
         private Sprite2D _sprite2D;
         private float _traveledDistance = 0f;
         private int _hitCount = 0;
+        private bool _crit;
+        private float _finalDamage;
         public bool Redirect;
+
+        private AnimationPlayer _animationPlayer;
+        private bool _animated;
 
         private float _speed;
         private float _maxTravelDistance;
@@ -24,10 +29,17 @@ namespace SurvivorsGame
         {
             base._Ready();
             Trail = GetNodeOrNull<Line2D>("Sprite2D/Trail");
+            _animationPlayer = GetNodeOrNull<AnimationPlayer>("AnimationPlayer");
             _sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
             if (_sprite2D == null)
             {
                 GD.PrintErr("Sprite2D not found in Bullet");
+            }
+
+            _animated = _animationPlayer != null && _animationPlayer.HasAnimation("attack");
+            if (_animated)
+            {
+                _animationPlayer.AnimationFinished += OnAnimationFinished;
             }
             AttackComponent.DamageApplied += OnDamageApplied;
         }
@@ -35,8 +47,11 @@ namespace SurvivorsGame
         public override void _ExitTree()
         {
             AttackComponent.DamageApplied -= OnDamageApplied;
+            if (_animated && IsInstanceValid(_animationPlayer))
+            {
+                _animationPlayer.AnimationFinished -= OnAnimationFinished;
+            }
         }
-
 
         public void OnSpawn()
         {
@@ -70,11 +85,26 @@ namespace SurvivorsGame
             _pierceCount = Config.GetStat("PierceCount").CalculateFinal();
             _bounceCount = Config.GetStat("Bounce").CalculateFinal();
             Redirect = _bounceCount > 0;
+
+            if (_animated)
+            {
+                _animationPlayer.SpeedScale = Config.GetStat("AttackSpeed").CalculateFinal();
+                _animationPlayer.Play("attack");
+            }
         }
 
+        private void OnAnimationFinished(StringName animName)
+        {
+            if (animName == "attack")
+            {
+                ReturnToPool?.Invoke(this);
+            }
+        }
 
         public override void _PhysicsProcess(double delta)
         {
+            if (_animated) return;
+
             Vector2 direction = Vector2.Right.Rotated(Rotation).Normalized();
             float step = _speed * (float)delta;
             Position += direction * step;

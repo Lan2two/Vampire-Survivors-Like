@@ -20,6 +20,9 @@ namespace SurvivorsGame
                 case UpgradeType.Knives:
                     EventBus.AbsorbableUpgrade += callback;
                     break;
+                case UpgradeType.Melee:
+                    EventBus.MeleeUpgrade += callback;
+                    break;
             }
         }
 
@@ -34,6 +37,9 @@ namespace SurvivorsGame
                     break;
                 case UpgradeType.Knives:
                     EventBus.AbsorbableUpgrade -= callback;
+                    break;
+                case UpgradeType.Melee:
+                    EventBus.MeleeUpgrade -= callback;
                     break;
             }
         }

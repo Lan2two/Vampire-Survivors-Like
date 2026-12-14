@@ -6,35 +6,24 @@
 [ext_resource type="Script" uid="uid://c46vgav8y6fqm" path="res://scripts/world/TilemapGeneration.cs" id="2_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://5e3ppus31h8n" path="res://scenes/TileChunk.tscn" id="3_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://x47ntiqsehf0" path="res://scenes/enemy_spawner.tscn" id="4_r7sob"]
-[ext_resource type="Script" uid="uid://b8ea1a67o3pbf" path="res://scripts/world/Camera2d.cs" id="5_a85ww"]
 [ext_resource type="PackedScene" uid="uid://d1t24gaxw444e" path="res://scenes/item.tscn" id="6_vjgi4"]
 [ext_resource type="Script" uid="uid://5t4llywdgy6s" path="res://resources/EnemyRow.cs" id="6_y5y3l"]
 [ext_resource type="Resource" uid="uid://b71xfsntxlrnj" path="res://resources/Enemies/Slime1.tres" id="7_45i86"]
-[ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="7_kyk2p"]
 [ext_resource type="Script" uid="uid://di7fvafw6ssl6" path="res://resources/EnemyData.cs" id="7_vjgi4"]
-[ext_resource type="PackedScene" uid="uid://u3i2pnm8ccrf" path="res://scenes/MeleeWeapon.tscn" id="8_45i86"]
 [ext_resource type="Resource" uid="uid://ck8yjrt1hxfyu" path="res://resources/Enemies/BigSlime1.tres" id="8_kyk2p"]
 [ext_resource type="Resource" uid="uid://doh2x2q7n5xxn" path="res://resources/Enemies/Slime2.tres" id="9_45i86"]
-[ext_resource type="Resource" uid="uid://b7s05b25avs11" path="res://resources/Enemies/Slime4.tres" id="9_jbgew"]
-[ext_resource type="Script" uid="uid://dywixrbgtp314" path="res://resources/MeleeWeaponBase.cs" id="9_sv1m6"]
 [ext_resource type="Resource" uid="uid://cwb78b13m34d" path="res://resources/Enemies/Slime3.tres" id="10_sv1m6"]
 [ext_resource type="Resource" uid="uid://78wobfus0rnc" path="res://resources/Enemies/BigSlime2.tres" id="11_a8wo8"]
 [ext_resource type="Script" uid="uid://bjelyacmd4fh2" path="res://scripts/world/Cycle.cs" id="12_2rd6h"]
 [ext_resource type="PackedScene" uid="uid://bqjqkebgwfpcu" path="res://scenes/HUD.tscn" id="12_mcffj"]
 [ext_resource type="Resource" uid="uid://ql3avflkmke" path="res://resources/Enemies/ProjectileEnemy.tres" id="13_a8wo8"]
-[ext_resource type="Resource" uid="uid://cctvovncql51f" path="res://resources/Enemies/BigSlime3.tres" id="14_ocgqw"]
 [ext_resource type="Shader" uid="uid://cn13yye1bxaus" path="res://shaders/Game.gdshader" id="15_r7sob"]
-[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="16_attvq"]
+[ext_resource type="Resource" uid="uid://ct1fon861ls6j" path="res://resources/SavedProjectiles/Sword.tres" id="15_sv1m6"]
 [ext_resource type="Script" uid="uid://cf10a2vwxcd52" path="res://scripts/effects/ImpactController.cs" id="16_y5y3l"]
 
 [sub_resource type="Resource" id="Resource_vjgi4"]
 script = ExtResource("6_y5y3l")
 Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("7_45i86")])
-metadata/_custom_type_script = "uid://5t4llywdgy6s"
-
-[sub_resource type="Resource" id="Resource_ocgqw"]
-script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_jbgew"), ExtResource("9_45i86")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_a8wo8"]
@@ -49,17 +38,7 @@ metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_45i86"]
 script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8"), ExtResource("9_jbgew")])
-metadata/_custom_type_script = "uid://5t4llywdgy6s"
-
-[sub_resource type="Resource" id="Resource_jbgew"]
-script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("11_a8wo8"), ExtResource("14_ocgqw"), ExtResource("9_jbgew")])
-metadata/_custom_type_script = "uid://5t4llywdgy6s"
-
-[sub_resource type="Resource" id="Resource_2rtq1"]
-script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("13_a8wo8"), ExtResource("14_ocgqw"), ExtResource("10_sv1m6"), ExtResource("9_jbgew")])
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Gradient" id="Gradient_mcffj"]
@@ -73,18 +52,6 @@ width = 20
 height = 15
 fill = 1
 fill_from = Vector2(0.5017361, 0.4982639)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_mcffj"]
-atlas = ExtResource("7_kyk2p")
-region = Rect2(0, 0, 16.60905, 16)
-
-[sub_resource type="Resource" id="Resource_choun"]
-script = ExtResource("9_sv1m6")
-WeaponVisualScene = ExtResource("8_45i86")
-KnockbackBase = 75.0
-ItemName = "Coin"
-ItemIcon = SubResource("AtlasTexture_mcffj")
-metadata/_custom_type_script = "uid://dywixrbgtp314"
 
 [sub_resource type="Gradient" id="Gradient_00yst"]
 offsets = PackedFloat32Array(0, 0.12093023, 0.51627904, 0.74883723, 1)
@@ -299,10 +266,9 @@ position = Vector2(-86, -17)
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
 position_smoothing_speed = 10.0
-script = ExtResource("5_a85ww")
 
 [node name="Node2D" parent="Player" unique_id=423383647 instance=ExtResource("4_r7sob")]
-EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_ocgqw"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86"), SubResource("Resource_jbgew"), SubResource("Resource_2rtq1")])
+EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86")])
 PatternTime = 60.0
 MaxEnemies = 500
 
@@ -314,7 +280,7 @@ texture = SubResource("GradientTexture2D_2rd6h")
 
 [node name="Coin" parent="." unique_id=579653615 instance=ExtResource("6_vjgi4")]
 position = Vector2(-190, -19)
-ItemData = SubResource("Resource_choun")
+ItemData = ExtResource("15_sv1m6")
 
 [node name="HUD" parent="." unique_id=1447957346 instance=ExtResource("12_mcffj")]
 

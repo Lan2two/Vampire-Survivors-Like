@@ -42,10 +42,19 @@ namespace SurvivorsGame
         public int BounceAdditive;
         public float BouncePercent;
 
+        [Export] public float AttackSpeedBase { get; set; } = 1f;
+        public float AttackSpeedAdditive;
+        public float AttackSpeedPercent;
+
         [ExportGroup("Projectile Visuals")]
         [Export] public AtlasTexture LauncherTexture { get; set; }
         [Export] public AtlasTexture ProjectileTexture { get; set; }
         [Export] public Color BulletModulate { get; set; } = default;
+
+        [ExportGroup("Attack Scene")]
+        //For equippable launchers whose WeaponVisualScene is the launcher  
+        [Export] public PackedScene AttackScene { get; set; }
+        public PackedScene SpawnScene => AttackScene ?? WeaponVisualScene;
 
         [ExportGroup("Other")]
         [Export] public int MaskLayer { get; set; } = -1;
@@ -60,6 +69,7 @@ namespace SurvivorsGame
             "Burst" => new StatModifier(BurstBase, BurstAdditive, BurstPercent, 0, float.MaxValue),
             "BurstInterval" => new StatModifier(BurstIntervalBase, BurstIntervalAdditive, BurstIntervalPercent, 0, float.MaxValue),
             "Spread" => new StatModifier(SpreadBase, SpreadAdditive, SpreadPercent, CombatStatLimits.MinSpread, float.MaxValue),
+            "AttackSpeed" => new StatModifier(AttackSpeedBase, AttackSpeedAdditive, AttackSpeedPercent, CombatStatLimits.MinMeleeSwingSpeed, CombatStatLimits.MaxMeleeSwingSpeed),
             "Bounce" => new StatModifier(BounceBase, BounceAdditive, BouncePercent, 0, float.MaxValue),
             _ => base.GetStat(statName)
         };

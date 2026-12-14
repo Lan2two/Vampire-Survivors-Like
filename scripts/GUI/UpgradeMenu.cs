@@ -196,6 +196,7 @@ namespace SurvivorsGame
             {
                 CustomButton btn = ActiveButtons[i];
                 btn.GrabFocus();
+                btn.ReleaseFocus();
                 Array<Strategy> table;
                 Rarity rarity = Rarity.Common;
                 Strategy randStrategy = null;

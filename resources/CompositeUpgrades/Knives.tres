@@ -30,12 +30,6 @@ SubsceneData = {
 "UpgradeBinding": SubResource("Resource_eoqba")
 }
 PackedScene = ExtResource("3_0cbad")
-"Subscene Configuration/UpgradeBinding" = SubResource("Resource_eoqba")
-"Subscene Configuration/StartingConfig" = ExtResource("4_d17i0")
-"Subscene Configuration/ExtraShootPoints" = Array[float]([])
-"Subscene Configuration/LookAtEnemy" = true
-"Subscene Configuration/AlwaysFire" = false
-"Subscene Configuration/FollowParent" = false
 ResourceFile = "res://resources/CompositeUpgrades/Knives.tres::Resource_7tmnl"
 UpgradeType = 4
 ItemName = "Add Node"
