@@ -9,7 +9,6 @@ namespace SurvivorsGame
         public event Action<CustomButton> CustomButtonHovered;
 
         private float _initialRotation;
-        private Vector2 _initialScale;
 
         private Tween _scaleTween;
         private Tween _rotationTween;
@@ -17,7 +16,6 @@ namespace SurvivorsGame
         public override void _Ready()
         {
             _initialRotation = Rotation;
-            _initialScale = Scale;
 
             Pressed += OnButtonPressed;
             MouseEntered += OnMouseEntered;
@@ -75,9 +73,9 @@ namespace SurvivorsGame
                 _scaleTween = null;
             }
             _scaleTween = CreateTween();
-            _scaleTween.TweenMethod(
-                Callable.From<Vector2>((currentScale) => Scale = currentScale),
-                _initialScale,
+            _scaleTween.TweenProperty(
+                this,
+                new NodePath(Control.PropertyName.Scale.ToString()),
                 targetScale,
                 duration
             ).SetTrans(Tween.TransitionType.Quad).SetEase(Tween.EaseType.Out);

@@ -343,7 +343,7 @@ namespace SurvivorsGame
         {
             foreach (CustomButton child in ActiveButtons)
             {
-                child.AnimateButtonScale(new Vector2(1f, 1f), 0.12f);
+                child.AnimateButtonScale(new Vector2(1f, 1f));
             }
         }
     }
