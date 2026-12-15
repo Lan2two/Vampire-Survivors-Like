@@ -13,6 +13,8 @@ shader_parameter/ReplacementColor = Color(1, 1, 1, 1)
 shader_parameter/TargetColor = Color(0, 0, 0, 1)
 shader_parameter/Threshold = 0.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7dhoo"]
+
 [node name="Upgrade" type="Button" unique_id=767900202]
 material = SubResource("ShaderMaterial_ytwfe")
 custom_minimum_size = Vector2(228, 342)
@@ -32,6 +34,7 @@ theme_override_font_sizes/font_size = 28
 theme_override_styles/normal = ExtResource("2_fejdb")
 theme_override_styles/pressed = ExtResource("2_fejdb")
 theme_override_styles/hover = ExtResource("3_fejdb")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_7dhoo")
 autowrap_mode = 3
 icon_alignment = 1
 vertical_icon_alignment = 0

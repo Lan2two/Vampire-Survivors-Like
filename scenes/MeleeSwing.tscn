@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctimmj2y00cr4"]
 
-[ext_resource type="Script" uid="uid://iyr5qtuxsa2s" path="res://scripts/bullet/Bullet.cs" id="1_bullet"]
+[ext_resource type="Script" uid="uid://iyr5qtuxsa2s" path="res://scripts/projectiles/Projectile.cs" id="1_bullet"]
 [ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="2_coin"]
 [ext_resource type="Script" uid="uid://be1ra4a5fewk7" path="res://scripts/components/AttackComponent.cs" id="3_attack"]
 

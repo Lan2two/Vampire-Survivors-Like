@@ -17,7 +17,7 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is MeleeWeaponBase damageable)
+            if (config is ProjectileData damageable)
             {
                 damageable.CritRateAdditive += UpgradeCritRate;
             }

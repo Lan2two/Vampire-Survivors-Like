@@ -3,7 +3,7 @@ namespace SurvivorsGame
     using System;
     using Godot;
 
-    public partial class Bullet : Weapon, IPoolable
+    public partial class Projectile : Weapon, IPoolable
     {
         [Export] float RedirectRadius { get; set; } = 48;
         public ProjectileData Config;
@@ -23,7 +23,7 @@ namespace SurvivorsGame
         private float _pierceCount;
         private float _bounceCount;
 
-        public Action<Bullet> ReturnToPool { get; set; }
+        public Action<Projectile> ReturnToPool { get; set; }
 
         public override void _Ready()
         {
@@ -33,7 +33,7 @@ namespace SurvivorsGame
             _sprite2D = GetNodeOrNull<Sprite2D>("Sprite2D");
             if (_sprite2D == null)
             {
-                GD.PrintErr("Sprite2D not found in Bullet");
+                GD.PrintErr("Sprite2D not found in Projectile");
             }
 
             _animated = _animationPlayer != null && _animationPlayer.HasAnimation("attack");
@@ -57,7 +57,7 @@ namespace SurvivorsGame
         {
             if (Config == null || AttackComponent == null || _sprite2D == null)
             {
-                GD.PrintErr($"Cannot Use Bullet: config or attackComponent is null on {Name}!");
+                GD.PrintErr($"Cannot Use Projectile: config or attackComponent is null on {Name}!");
                 return;
             }
 

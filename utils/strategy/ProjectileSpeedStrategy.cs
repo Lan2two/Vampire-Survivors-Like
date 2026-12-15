@@ -12,7 +12,7 @@ namespace SurvivorsGame
         {
             UpgradeType = UpgradeType.Gun;
             ItemName = "Fast Shot";
-            ItemDescription = "Bullet travels faster";
+            ItemDescription = "Projectile travels faster";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)

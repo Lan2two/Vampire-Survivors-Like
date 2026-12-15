@@ -11,7 +11,7 @@ namespace SurvivorsGame
         {
             UpgradeType = UpgradeType.Gun;
             ItemName = "Crit Damage";
-            ItemDescription = "Increase Bullet Crit Damage";
+            ItemDescription = "Increase Projectile Crit Damage";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)

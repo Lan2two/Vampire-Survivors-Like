@@ -21,7 +21,6 @@ namespace SurvivorsGame
         [Export] private bool ManualFire { get; set; } = false;
         [Export] private bool HideDuringAttack { get; set; }
 
-
         public Timer Timer;
         private Sprite2D _sprite2D;
         public CircleShape2D DetectionRange;
@@ -29,8 +28,8 @@ namespace SurvivorsGame
         private Array<Marker2D> _shootPoints = new();
         private Array<Area2D> _enemiesInRange;
 
-        private ObjectPool<Bullet> _bulletPool;
-        private System.Action<Bullet> _returnAttack;
+        private ObjectPool<Projectile> _bulletPool;
+        private System.Action<Projectile> _returnAttack;
         public Resource CurrentConfig { get; set; }
         public UpgradeManager UpgradeManager;
         private bool _shooting = true;
@@ -90,14 +89,14 @@ namespace SurvivorsGame
             PackedScene attackScene = StartingConfig.SpawnScene;
             if (FollowParent)
             {
-                _bulletPool = new ObjectPool<Bullet>(attackScene, this, InitialPoolCount);
+                _bulletPool = new ObjectPool<Projectile>(attackScene, this, InitialPoolCount);
             }
             else
             {
                 Node currentScene = GetTree().CurrentScene;
                 _bulletPool = PoolManager.Instance != null
-                ? PoolManager.Instance.GetPool<Bullet>(attackScene, currentScene)
-                : new ObjectPool<Bullet>(attackScene, currentScene, 0);
+                ? PoolManager.Instance.GetPool<Projectile>(attackScene, currentScene)
+                : new ObjectPool<Projectile>(attackScene, currentScene, 0);
             }
 
             _returnAttack = OnAttackReturned;
@@ -278,7 +277,7 @@ namespace SurvivorsGame
 
             float spread = (float)GD.RandRange(0.0, halfSpread);
             //GD.Print($"{activeConfig.GetStat("Spread").CalculateFinal()}, {spread}");
-            Bullet attack = _bulletPool.Get();
+            Projectile attack = _bulletPool.Get();
             attack.Config = activeConfig;
             attack.GlobalPosition = shootPoint.GlobalPosition;
             attack.GlobalRotation = shootPoint.GlobalRotation + (spread * sign);
@@ -293,7 +292,7 @@ namespace SurvivorsGame
             attack.OnSpawn();
         }
 
-        private void OnAttackReturned(Bullet attack)
+        private void OnAttackReturned(Projectile attack)
         {
             if (HideDuringAttack)
             {

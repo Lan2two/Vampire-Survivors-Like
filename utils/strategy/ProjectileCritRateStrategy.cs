@@ -11,7 +11,7 @@ namespace SurvivorsGame
         {
             UpgradeType = UpgradeType.Gun;
             ItemName = "Luck of The Draw";
-            ItemDescription = "Increase Bullet Crit Rate";
+            ItemDescription = "Increase Projectile Crit Rate";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)

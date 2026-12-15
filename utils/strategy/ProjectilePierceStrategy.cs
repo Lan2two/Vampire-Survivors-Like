@@ -11,7 +11,7 @@ namespace SurvivorsGame
         {
             UpgradeType = UpgradeType.Gun;
             ItemName = "Piercing Rounds";
-            ItemDescription = "Bullet pierces";
+            ItemDescription = "Projectile pierces";
         }
 
         public override void ApplyUpgrade(IUpgradable upgradable)

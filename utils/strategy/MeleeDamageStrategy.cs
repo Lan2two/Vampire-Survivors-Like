@@ -18,7 +18,7 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is MeleeWeaponBase meleeWeapon)
+            if (config is ProjectileData meleeWeapon)
             {
                 if (CalculationMode == UpgradeCalculationMode.Percentage)
                 {
