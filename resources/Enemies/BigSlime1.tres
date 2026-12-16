@@ -10,4 +10,5 @@ Speed = 40.0
 CoinAmount = 3.0
 Scale = 1.5
 Modulate = Color(0.26666668, 0, 1, 1)
+SpawnCount = 2
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

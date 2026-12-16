@@ -14,8 +14,8 @@ namespace SurvivorsGame
         private Button _durationLeftButton;
         private Button _durationRightButton;
 
-        public static Array<int> DurationArray { get; private set; }
-        public static int DurationIndex { get; private set; } = 0;
+        private int _durationIndex = 0;
+        public static int GameDurationSeconds { get; private set; }
 
         public override void _Ready()
         {
@@ -50,6 +50,7 @@ namespace SurvivorsGame
             }
 
             SetupDurationLabels();
+            UpdateGameDuration();
 
             _leftButton.Pressed += OnMapLeftPressed;
             _rightButton.Pressed += OnMapRightPressed;
@@ -84,8 +85,7 @@ namespace SurvivorsGame
 
         private void SetupDurationLabels()
         {
-            DurationArray = GameMinutes;
-            DurationIndex = 0;
+            _durationIndex = 0;
 
             if (_gameDurationOffset == null || GameMinutes == null || GameMinutes.Count == 0) return;
 
@@ -113,6 +113,11 @@ namespace SurvivorsGame
             }
         }
 
+        private void UpdateGameDuration()
+        {
+            GameDurationSeconds = GameMinutes[_durationIndex] * 60;
+        }
+
         private void OnMapLeftPressed() => _mapSelect?.MoveLeft();
 
         private void OnMapRightPressed() => _mapSelect?.MoveRight();
@@ -121,7 +126,8 @@ namespace SurvivorsGame
         {
             if (GameMinutes == null || GameMinutes.Count == 0) return;
 
-            DurationIndex = Mathf.Clamp(DurationIndex - 1, 0, GameMinutes.Count - 1);
+            _durationIndex = Mathf.Clamp(_durationIndex - 1, 0, GameMinutes.Count - 1);
+            UpdateGameDuration();
             _gameDuration?.MoveLeft();
         }
 
@@ -129,7 +135,8 @@ namespace SurvivorsGame
         {
             if (GameMinutes == null || GameMinutes.Count == 0) return;
 
-            DurationIndex = Mathf.Clamp(DurationIndex + 1, 0, GameMinutes.Count - 1);
+            _durationIndex = Mathf.Clamp(_durationIndex + 1, 0, GameMinutes.Count - 1);
+            UpdateGameDuration();
             _gameDuration?.MoveRight();
         }
     }

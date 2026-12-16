@@ -10,7 +10,7 @@ namespace SurvivorsGame
     {
         [Export] private int AbsorbXpInterval { get; set; } = 100;
         private Control _gameOverNode;
-        private Label _gameOverLabel;
+        private Label _gameOverSubLabel;
         private CanvasLayer _hud;
         private Player _player;
         private ColorRect _dim;
@@ -32,7 +32,7 @@ namespace SurvivorsGame
             }
             if (_gameOverNode != null)
             {
-                _gameOverLabel = _gameOverNode.GetNodeOrNull<Label>("GameOverLabel");
+                _gameOverSubLabel = _gameOverNode.GetNodeOrNull<Label>("GameOverLabel/GameOverSubLabel");
             }
             if (_hud == null)
             {
@@ -44,9 +44,9 @@ namespace SurvivorsGame
                 GD.PrintErr("GameOverNode not found in HUD");
                 return;
             }
-            if (_gameOverLabel == null)
+            if (_gameOverSubLabel == null)
             {
-                GD.PrintErr("gameOverLabel not found in GameOverNode");
+                GD.PrintErr("GameOverSubLabel not found in GameOverNode");
                 return;
             }
             if (_dim == null)
@@ -62,6 +62,7 @@ namespace SurvivorsGame
             }
             _player.PlayerDead += PlayerDeath;
             EventBus.InflictStatusEvent += Status;
+            GameTime.GameDurationTimeout += GameOver;
         }
 
         public override void _ExitTree()
@@ -71,6 +72,7 @@ namespace SurvivorsGame
                 _player.PlayerDead -= PlayerDeath;
             }
             EventBus.InflictStatusEvent -= Status;
+            GameTime.GameDurationTimeout -= GameOver;
         }
 
         public override void _PhysicsProcess(double delta)
@@ -92,7 +94,7 @@ namespace SurvivorsGame
 
         private void PlayerDeath()
         {
-            CallDeferred(MethodName.GameOver, $"Game Over");
+            CallDeferred(MethodName.GameOver, $"You Died");
         }
 
         private void GameOver(string message)
@@ -100,10 +102,10 @@ namespace SurvivorsGame
 
             if (_isChangingScene || !IsInstanceValid(this) || !IsInsideTree()) return;
             _isChangingScene = true;
-            if (_gameOverLabel != null)
+            if (_gameOverSubLabel != null)
             {
                 _dim.Visible = true;
-                _gameOverLabel.Text = message;
+                _gameOverSubLabel.Text = message;
             }
             if (_gameOverNode != null)
             {

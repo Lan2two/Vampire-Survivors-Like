@@ -36,9 +36,14 @@ script = ExtResource("6_y5y3l")
 Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_45i86"), ExtResource("8_kyk2p")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
+[sub_resource type="Resource" id="Resource_sv1m6"]
+script = ExtResource("7_vjgi4")
+SpawnCount = 3
+metadata/_custom_type_script = "uid://di7fvafw6ssl6"
+
 [sub_resource type="Resource" id="Resource_45i86"]
 script = ExtResource("6_y5y3l")
-Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), ExtResource("9_45i86"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")])
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), SubResource("Resource_sv1m6"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Gradient" id="Gradient_mcffj"]

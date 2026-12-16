@@ -43,6 +43,18 @@
 [ext_resource type="Script" uid="uid://cmfbr08yiy67l" path="res://scripts/GUI/EnemyCounter.cs" id="38_qxvih"]
 [ext_resource type="Script" uid="uid://dirnjbnfvqra8" path="res://scripts/GUI/PauseMenu.cs" id="42_du5ok"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7tmnl"]
+content_margin_bottom = 8.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.23, 0.23, 0.23, 1)
+shadow_color = Color(0.09803922, 0.09803922, 0.09803922, 0.6)
+shadow_size = 1
+shadow_offset = Vector2(3, 3)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3xtru"]
 content_margin_bottom = 8.0
 bg_color = Color(0, 0, 0, 1)
@@ -226,7 +238,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="GameOverNode" type="Control" parent="." unique_id=1945052996]
 process_mode = 3
-visible = false
 z_index = 1
 layout_mode = 3
 anchors_preset = 15
@@ -234,6 +245,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0.5)
 mouse_filter = 1
 script = ExtResource("3_wi42t")
 metadata/_edit_use_anchors_ = true
@@ -248,12 +260,31 @@ anchor_bottom = 0.45347223
 offset_top = -1.5258789e-05
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 50
-theme_override_styles/normal = ExtResource("7_fuvlu")
+theme_override_fonts/font = ExtResource("1_5j4t3")
+theme_override_font_sizes/font_size = 100
+theme_override_styles/normal = SubResource("StyleBoxFlat_7tmnl")
 text = "Game Over"
 horizontal_alignment = 1
-vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="GameOverSubLabel" type="Label" parent="GameOverNode/GameOverLabel" unique_id=1846860]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -68.0
+offset_top = 6.5
+offset_right = 68.0
+offset_bottom = 41.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_5j4t3")
+theme_override_font_sizes/font_size = 50
+text = "Sub Text"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="GameOverContainer" type="VBoxContainer" parent="GameOverNode" unique_id=1401898499]
 layout_mode = 1

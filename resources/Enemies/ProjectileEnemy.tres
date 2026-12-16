@@ -9,4 +9,6 @@ Health = 5.0
 Speed = 40.0
 Modulate = Color(0, 1, 0.51666665, 1)
 EnemyScene = ExtResource("1_vm7cu")
+SpawnCount = 3
+SpawnWeight = 0.2
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

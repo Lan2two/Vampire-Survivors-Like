@@ -1,11 +1,15 @@
 namespace SurvivorsGame
 {
+    using System;
+
     using Godot;
 
     public partial class GameTime : Control
     {
         private Label _timeLabel;
         private Timer _gameTimer;
+
+        public static Action<string> GameDurationTimeout;
 
         public override void _Ready()
         {
@@ -33,11 +37,14 @@ namespace SurvivorsGame
             }
         }
 
-
         private void OnTimeOut()
         {
             Stats.CurrentData.Seconds++;
             UpdateLabel();
+            if (Stats.CurrentData.Seconds == GameContainer.GameDurationSeconds)
+            {
+                GameDurationTimeout?.Invoke("You Win!");
+            }
         }
 
         private void UpdateLabel()

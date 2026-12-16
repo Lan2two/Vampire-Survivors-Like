@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_fvfcb")
+SpawnCount = 2
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"
