@@ -8,6 +8,6 @@
 [resource]
 script = ExtResource("5_lyd7c")
 MaxTravelDistanceBase = 300.0
-ProjectileCooldownBase = 2.0
+ProjectileCooldownBase = 1.2
 WeaponVisualScene = ExtResource("4_6jka8")
 metadata/_custom_type_script = "uid://de57a3gqbkhhn"
