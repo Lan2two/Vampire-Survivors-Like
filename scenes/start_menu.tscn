@@ -697,6 +697,17 @@ region = Rect2(3, 3, 10, 10)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_0lulb"]
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mv8dw"]
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3aaur"]
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wsjq1"]
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6eo2u"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hntex"]
 content_margin_bottom = 30.0
 bg_color = Color(0.101960786, 0.101960786, 0.101960786, 0.6)
@@ -1777,21 +1788,82 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="SelectBorder" type="ColorRect" parent="GameContainer/Panel" unique_id=1681389775]
-unique_name_in_owner = true
-visible = false
+[node name="Control" type="Control" parent="GameContainer/Panel" unique_id=1110408248]
 layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="GameDurationSelect" type="Node2D" parent="GameContainer/Panel/Control" unique_id=940649871 node_paths=PackedStringArray("PositionOffsetNode")]
+unique_name_in_owner = true
+position = Vector2(572.99963, 524)
+scale = Vector2(0.5, 0.5)
+script = ExtResource("3_egh8s")
+IsHorizontal = true
+OpacityStrength = 5.0
+FollowButtonFocus = false
+FollowMouseHover = false
+UseMouseWheel = false
+FocusOnHover = false
+PositionOffsetNode = NodePath("GameDurationOffset")
+metadata/_custom_type_script = "uid://dm0ibj6ewsvk1"
+
+[node name="GameDurationOffset" type="Control" parent="GameContainer/Panel/Control/GameDurationSelect" unique_id=17207651]
+unique_name_in_owner = true
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -325.5
-offset_top = -180.0
-offset_right = 325.5
-offset_bottom = 192.0
+offset_left = -88.0
+offset_right = -88.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
+
+[node name="DurationLeftButton" type="Button" parent="GameContainer/Panel/Control" unique_id=825038645]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 459.0
+offset_top = 172.0
+offset_right = 540.0
+offset_bottom = 294.0
+grow_vertical = 2
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_m7x51")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mv8dw")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_3aaur")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_wsjq1")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6eo2u")
+text = "<"
+
+[node name="DurationRightButton" type="Button" parent="GameContainer/Panel/Control" unique_id=1447276533]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 608.0
+offset_top = 172.0
+offset_right = 689.0
+offset_bottom = 294.0
+grow_vertical = 2
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_m7x51")
+theme_override_font_sizes/font_size = 128
+theme_override_styles/normal = SubResource("StyleBoxEmpty_mv8dw")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_mv8dw")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_mv8dw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_6eo2u")
+text = ">"
 
 [node name="MapMask" type="Control" parent="GameContainer/Panel" unique_id=559649689]
 custom_minimum_size = Vector2(670, 412)

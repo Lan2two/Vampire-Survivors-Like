@@ -15,8 +15,18 @@ namespace SurvivorsGame
             _menuAnimation = GetNodeOrNull<AnimationPlayer>("%MainMenu");
             _optionAnimations = GetNodeOrNull<AnimationPlayer>("%Menus");
             _mainMenuContainer = GetNode<CarouselMenuContainer>("%CarouselMenu");
-            BackButton.Pressed += OnBackButton;
+
+            BackButton?.Pressed += OnBackButton;
         }
+
+        public override void _ExitTree()
+        {
+            if (BackButton != null)
+            {
+                BackButton.Pressed -= OnBackButton;
+            }
+        }
+
 
         public virtual void OnBackButton()
         {

@@ -5,6 +5,7 @@ namespace SurvivorsGame
 #if !GODOT_WEB
     [Tool]
 #endif
+    [GlobalClass]
     public partial class CarouselMenuContainer : Node2D
     {
         public static CarouselMenuContainer CurrentFocused { get; private set; }
