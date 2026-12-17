@@ -4,11 +4,13 @@
 
 [resource]
 script = ExtResource("1_k751x")
-Health = 20.0
+Health = 200.0
 Defense = 20.0
-Speed = 20.0
+Speed = 40.0
 CoinAmount = 6.0
 XpAmount = 5.0
 Scale = 1.5
 Modulate = Color(0, 0.9647059, 0.77254903, 1)
+SpawnCount = 3
+SpawnWeight = 0.8
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

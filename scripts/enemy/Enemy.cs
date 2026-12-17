@@ -127,6 +127,8 @@ namespace SurvivorsGame
             }
             else
             {
+                AttackLauncher attackLauncher = this.GetComponent<AttackLauncher>();
+                attackLauncher?.QueueFree();
                 StatusManager?.ActiveStatuses.Clear();
                 RemoveFromGroup("enemies");
                 ActiveEnemies.Remove(this);

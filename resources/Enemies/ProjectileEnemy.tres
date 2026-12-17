@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://ql3avflkmke"]
 
-[ext_resource type="PackedScene" uid="uid://66vb8epimhbl" path="res://scenes/ProjectileEnemy.tscn" id="1_vm7cu"]
+[ext_resource type="Resource" uid="uid://dq835kitpxak" path="res://resources/SavedProjectiles/EnemyProjectiles.tres" id="1_6vivq"]
 [ext_resource type="Script" uid="uid://di7fvafw6ssl6" path="res://resources/EnemyData.cs" id="2_i87m3"]
 
 [resource]
@@ -8,7 +8,7 @@ script = ExtResource("2_i87m3")
 Health = 5.0
 Speed = 40.0
 Modulate = Color(0, 1, 0.51666665, 1)
-EnemyScene = ExtResource("1_vm7cu")
 SpawnCount = 3
-SpawnWeight = 0.2
+SpawnWeight = 0.3
+AttackLauncherData = ExtResource("1_6vivq")
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

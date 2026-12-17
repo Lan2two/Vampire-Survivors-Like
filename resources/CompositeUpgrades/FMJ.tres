@@ -1,6 +1,5 @@
 [gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://d0r0j8cmvk6rq"]
 
-[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_i1t4p"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_pcaov"]
 [ext_resource type="Script" uid="uid://cy8djt3fj5e0h" path="res://utils/strategy/ProjectileDamageStrategy.cs" id="3_i1t4p"]
 [ext_resource type="Script" uid="uid://cbifaria4lqs3" path="res://utils/strategy/ProjectilePierceStrategy.cs" id="4_pcaov"]
@@ -25,7 +24,7 @@ metadata/_custom_type_script = "uid://dw7ks12r5a3ff"
 
 [resource]
 script = ExtResource("5_bryno")
-Children = Array[ExtResource("1_i1t4p")]([SubResource("Resource_6l55s"), SubResource("Resource_0vg32"), SubResource("Resource_bryno")])
+Children = [SubResource("Resource_6l55s"), SubResource("Resource_0vg32"), SubResource("Resource_bryno")]
 ItemName = "FMJ"
 ItemDescription = "High amount of piercing"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"

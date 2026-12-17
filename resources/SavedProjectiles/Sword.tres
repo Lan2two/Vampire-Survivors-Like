@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="1_data"]
 [ext_resource type="PackedScene" uid="uid://u3i2pnm8ccrf" path="res://scenes/MeleeWeapon.tscn" id="2_launcher"]
-[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_n6cbt"]
 [ext_resource type="PackedScene" uid="uid://ctimmj2y00cr4" path="res://scenes/MeleeSwing.tscn" id="3_swing"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_wi6ic"]
 [ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="4_coin"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
@@ -13,6 +13,7 @@ region = Rect2(0, 0, 16.60905, 16)
 [resource]
 script = ExtResource("1_data")
 SpeedBase = 0.0
+PierceCountBase = 3.0
 AttackScene = ExtResource("3_swing")
 WeaponVisualScene = ExtResource("2_launcher")
 KnockbackBase = 75.0

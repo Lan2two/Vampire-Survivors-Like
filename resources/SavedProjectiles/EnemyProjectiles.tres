@@ -1,13 +1,15 @@
-[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://dq835kitpxak"]
+[gd_resource type="Resource" script_class="AttackLauncherData" format=3 uid="uid://dq835kitpxak"]
 
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="1_3rq0c"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_5hq72"]
 [ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="2_n5h4w"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_oqlmv"]
+[ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="5_oqlmv"]
+[ext_resource type="Script" uid="uid://by5nkrbsogqok" path="res://resources/AttackLauncherData.cs" id="6_4g0fu"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hy8r5"]
 
-[resource]
+[sub_resource type="Resource" id="Resource_nuatd"]
 script = ExtResource("1_3rq0c")
 SpeedBase = 100.0
 DetectionRangeBase = 50.0
@@ -20,3 +22,14 @@ WeaponVisualScene = ExtResource("3_oqlmv")
 DamageBase = 5.0
 KnockbackBase = 20.0
 metadata/_custom_type_script = "uid://de57a3gqbkhhn"
+
+[sub_resource type="Resource" id="Resource_4yp70"]
+script = ExtResource("5_oqlmv")
+Type = 7
+metadata/_custom_type_script = "uid://dleiur78lum64"
+
+[resource]
+script = ExtResource("6_4g0fu")
+UpgradeBinding = SubResource("Resource_4yp70")
+StartingConfig = SubResource("Resource_nuatd")
+metadata/_custom_type_script = "uid://by5nkrbsogqok"

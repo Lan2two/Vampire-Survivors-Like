@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_v7u5a")
-Health = 20.0
+Health = 40.0
 Defense = 20.0
 Speed = 20.0
 CoinAmount = 5.0

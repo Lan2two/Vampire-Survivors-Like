@@ -103,7 +103,7 @@ namespace SurvivorsGame
         {
             var properties = new Array<Dictionary>();
 
-            if (_packedScene == null) return properties;
+            if (!Engine.IsEditorHint() || _packedScene == null) return properties;
 
             Node tempInstance = _packedScene.Instantiate();
             if (tempInstance == null) return properties;

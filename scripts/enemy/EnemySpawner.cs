@@ -164,6 +164,13 @@ namespace SurvivorsGame
                     return;
                 }
 
+                if (targetData.AttackLauncherData != null)
+                {
+                    AttackLauncher attackLauncherInstance = targetData.AttackLauncherScene.Instantiate<AttackLauncher>();
+                    attackLauncherInstance.AttackLauncherData = (AttackLauncherData)targetData.AttackLauncherData.Duplicate(true);
+                    enemyInstance.AddChild(attackLauncherInstance);
+                }
+
                 int spread = 10 * i;
                 Vector2 offset = new(GD.RandRange(-spread, spread), GD.RandRange(-spread, spread));
                 enemyInstance.GlobalPosition = _pathFollow.GlobalPosition + offset;
