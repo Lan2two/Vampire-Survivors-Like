@@ -47,13 +47,19 @@ namespace SurvivorsGame
             {
                 _animationPlayer.AnimationFinished += OnAnimationFinished;
             }
-            AttackComponent.DamageApplied += OnDamageApplied;
+            if (AttackComponent != null)
+            {
+                AttackComponent.DamageApplied += OnDamageApplied;
+            }
             _defaultCollisionMask = AttackComponent?.CollisionMask ?? 0;
         }
 
         public override void _ExitTree()
         {
-            AttackComponent.DamageApplied -= OnDamageApplied;
+            if (AttackComponent != null)
+            {
+                AttackComponent.DamageApplied -= OnDamageApplied;
+            }
             if (_animated && IsInstanceValid(_animationPlayer))
             {
                 _animationPlayer.AnimationFinished -= OnAnimationFinished;
@@ -122,6 +128,10 @@ namespace SurvivorsGame
 
         public void OnDespawn()
         {
+            if (_animated)
+            {
+                _animationPlayer.Stop();
+            }
             Hide();
             ProcessMode = ProcessModeEnum.Disabled;
             SetAreaActive(AttackComponent, false);

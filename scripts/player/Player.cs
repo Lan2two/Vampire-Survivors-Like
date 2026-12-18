@@ -73,10 +73,7 @@ namespace SurvivorsGame
 			{
 				HealthComponent.FinalDamageEvent -= TrackDamage;
 			}
-			if (IsInstanceValid(InventoryManager))
-			{
-				EventBus.PlayerUpgrade -= CalculateStats;
-			}
+			EventBus.PlayerUpgrade -= CalculateStats;
 		}
 		private void CalculateStats()
 		{
@@ -93,7 +90,6 @@ namespace SurvivorsGame
 			float newMoveSpeed = config.GetStat("MoveSpeed").CalculateFinal();
 
 			HealthComponent.MaxHealth = newMaxHealth;
-			GD.Print($"MaxHp: {(int)newMaxHealth} Speed: {(int)newMoveSpeed}");
 
 			if (HealthComponent.CurrentHealth > 0)
 			{
