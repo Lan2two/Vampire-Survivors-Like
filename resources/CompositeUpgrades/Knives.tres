@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://47bdockur6jx"]
 
+[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_ahfqa"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_ku635"]
 [ext_resource type="PackedScene" uid="uid://ddryjghlaviy6" path="res://scenes/knives.tscn" id="3_0cbad"]
 [ext_resource type="Resource" uid="uid://chmpvk2u7ljht" path="res://resources/SavedProjectiles/Knives.tres" id="4_d17i0"]
@@ -58,7 +59,7 @@ metadata/_custom_type_script = "uid://dogcuttfq7cgw"
 
 [resource]
 script = ExtResource("12_thev7")
-Children = [SubResource("Resource_7tmnl"), SubResource("Resource_27n0u"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_3eva0"), SubResource("Resource_0cbad")]
+Children = Array[ExtResource("1_ahfqa")]([SubResource("Resource_7tmnl"), SubResource("Resource_27n0u"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_3eva0"), SubResource("Resource_0cbad")])
 MaxStackSize = 5
 ItemName = "Knives"
 ItemDescription = "Short ranged projectile with a crit damage bonus"

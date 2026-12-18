@@ -25,17 +25,17 @@
 
 [sub_resource type="Resource" id="Resource_vjgi4"]
 script = ExtResource("6_y5y3l")
-Enemies = [ExtResource("7_45i86"), ExtResource("13_a8wo8")]
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("7_45i86")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_a8wo8"]
 script = ExtResource("6_y5y3l")
-Enemies = [ExtResource("9_45i86"), ExtResource("7_45i86")]
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_45i86"), ExtResource("7_45i86")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_bneo8"]
 script = ExtResource("6_y5y3l")
-Enemies = [ExtResource("9_45i86"), ExtResource("8_kyk2p")]
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("9_45i86"), ExtResource("8_kyk2p")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_attvq"]
@@ -47,12 +47,12 @@ metadata/_custom_type_script = "uid://di7fvafw6ssl6"
 
 [sub_resource type="Resource" id="Resource_45i86"]
 script = ExtResource("6_y5y3l")
-Enemies = [ExtResource("10_sv1m6"), SubResource("Resource_attvq"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")]
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("10_sv1m6"), SubResource("Resource_attvq"), ExtResource("8_kyk2p"), ExtResource("11_a8wo8"), ExtResource("13_a8wo8")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_busqy"]
 script = ExtResource("6_y5y3l")
-Enemies = [ExtResource("14_a8wo8"), ExtResource("13_a8wo8"), ExtResource("11_a8wo8"), ExtResource("15_attvq")]
+Enemies = Array[ExtResource("7_vjgi4")]([ExtResource("14_a8wo8"), ExtResource("13_a8wo8"), ExtResource("11_a8wo8"), ExtResource("15_attvq")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Resource" id="Resource_ocgqw"]
@@ -66,7 +66,7 @@ metadata/_custom_type_script = "uid://di7fvafw6ssl6"
 
 [sub_resource type="Resource" id="Resource_jbgew"]
 script = ExtResource("6_y5y3l")
-Enemies = [SubResource("Resource_ocgqw"), ExtResource("15_attvq"), ExtResource("14_a8wo8")]
+Enemies = Array[ExtResource("7_vjgi4")]([SubResource("Resource_ocgqw"), ExtResource("15_attvq"), ExtResource("14_a8wo8")])
 metadata/_custom_type_script = "uid://5t4llywdgy6s"
 
 [sub_resource type="Gradient" id="Gradient_mcffj"]
