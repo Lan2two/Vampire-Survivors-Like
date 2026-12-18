@@ -19,6 +19,8 @@ metadata/_custom_type_script = "uid://dleiur78lum64"
 script = ExtResource("4_launcher_data")
 FirePattern = SubResource("Resource_77l1b")
 UpgradeBinding = SubResource("Resource_binding")
+FollowNode = true
+FollowNodePath = NodePath("../..")
 HideDuringAttack = true
 
 [node name="MeleeWeapon" type="Area2D" unique_id=1067951174]
