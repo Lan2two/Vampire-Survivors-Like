@@ -144,7 +144,7 @@ namespace SurvivorsGame
                     AttackLauncher.Monitoring = false;
                     AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
                 }
-                StatusManager?.ActiveStatuses.Clear();
+                StatusManager?.ClearAll();
                 RemoveFromGroup("enemies");
                 ActiveEnemies.Remove(this);
                 Monitorable = false;

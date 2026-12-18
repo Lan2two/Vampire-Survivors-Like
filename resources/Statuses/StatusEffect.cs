@@ -38,5 +38,6 @@ namespace SurvivorsGame
         public virtual void OnInflict(Node target) { }
         public virtual void OnTick(Node target) { }
         public virtual void OnExpire(Node target) { }
+        public virtual void OnClear(Node target) => OnExpire(target);
     }
 }

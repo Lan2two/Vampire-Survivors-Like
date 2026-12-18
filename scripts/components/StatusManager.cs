@@ -60,6 +60,17 @@ namespace SurvivorsGame
             instance.OnInflict(Root);
         }
 
+        public void ClearAll()
+        {
+            for (int i = ActiveStatuses.Count - 1; i >= 0; i--)
+            {
+                StatusEffect status = ActiveStatuses[i];
+                ActiveStatuses.RemoveAt(i);
+                status.OnClear(Root);
+            }
+            SetProcess(false);
+        }
+
         public void RemoveStatus(StatusEffect status)
         {
             if (ActiveStatuses.Remove(status))

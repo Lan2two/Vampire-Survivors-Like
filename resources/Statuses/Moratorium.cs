@@ -67,5 +67,19 @@ namespace SurvivorsGame
                 _healthComponent.InitalDamageEvent -= StoreDamage;
             }
         }
+
+        public override void OnClear(Node node)
+        {
+            _triggered = true;
+            _storedDamage.Clear();
+            if (IsInstanceValid(_healthComponent))
+            {
+                _healthComponent.InitalDamageEvent -= StoreDamage;
+            }
+            if (IsInstanceValid(_statusDisplay))
+            {
+                _statusDisplay.QueueFree();
+            }
+        }
     }
 }
