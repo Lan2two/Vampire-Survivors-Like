@@ -4,7 +4,7 @@ namespace SurvivorsGame
     using Godot;
 
     [GlobalClass]
-    public partial class EnemyData : Resource
+    public partial class EnemyData : Resource, IPoolPrewarmer
     {
         [ExportGroup("Enemy Data")]
         [Export] public float Health { get; set; } = 15;

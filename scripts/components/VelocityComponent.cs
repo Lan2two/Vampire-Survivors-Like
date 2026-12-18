@@ -97,7 +97,7 @@ namespace SurvivorsGame
             Velocity = Velocity.MoveToward(direction * CurrentMaxSpeed, step * CurrentMaxSpeed);
         }
 
-        public Vector2 GetMaxVelocity() => Velocity;
+        public Vector2 GetVelocity() => Velocity;
 
         public void Decelerate()
         {

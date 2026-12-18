@@ -134,7 +134,7 @@ namespace SurvivorsGame
 
             float progress = Mathf.Clamp(MinutesElapsed / RampUpMinutes, 0f, 1f);
             float exponent = CurveSteepness > 0f ? 1.0f / CurveSteepness : 1.0f;
-            _spawnTimer = Mathf.Lerp(SpawnInterval, MinSpawnInterval, Mathf.Pow(progress, exponent));
+            _spawnTimer += Mathf.Lerp(SpawnInterval, MinSpawnInterval, Mathf.Pow(progress, exponent));
 
             SpawnEnemy();
         }
@@ -164,7 +164,7 @@ namespace SurvivorsGame
                     return;
                 }
 
-                if (targetData.AttackLauncherData != null)
+                if (targetData.AttackLauncherData != null && enemyInstance.AttackLauncher != null)
                 {
                     enemyInstance.AttackLauncher.AttackLauncherData = targetData.AttackLauncherData;
                 }
@@ -207,7 +207,7 @@ namespace SurvivorsGame
 
             foreach (EnemyData data in enemies)
             {
-                if (data?.EnemyScene == null || data.SpawnWeight <= 0) return null;
+                if (data?.EnemyScene == null || data.SpawnWeight <= 0) continue;
 
                 cumulative += data.SpawnWeight;
                 if (roll <= cumulative)
@@ -226,7 +226,7 @@ namespace SurvivorsGame
             Vector2 playerVelocity = Vector2.Zero;
             if (_player.GetComponent<VelocityComponent>() is VelocityComponent velocity)
             {
-                playerVelocity = velocity.GetMaxVelocity();
+                playerVelocity = velocity.GetVelocity();
             }
 
             if (playerVelocity.LengthSquared() < 10f || GD.Randf() > _velocityBias)
@@ -260,7 +260,7 @@ namespace SurvivorsGame
         {
             if (EnemyTable == null) yield break;
 
-            HashSet<PackedScene> seenScenes = new HashSet<PackedScene>();
+            System.Collections.Generic.Dictionary<PackedScene, int> requirements = new System.Collections.Generic.Dictionary<PackedScene, int>();
 
             foreach (EnemyRow row in EnemyTable)
             {
@@ -268,14 +268,30 @@ namespace SurvivorsGame
 
                 foreach (EnemyData data in row.Enemies)
                 {
-                    if (data?.EnemyScene != null && seenScenes.Add(data.EnemyScene))
+                    if (data == null) continue;
+
+                    if (data?.EnemyScene != null)
                     {
-                        yield return (data.EnemyScene, InitialPoolSizePerScene);
+                        requirements[data.EnemyScene] = Mathf.Max
+                            (
+                            requirements.GetValueOrDefault(data.EnemyScene), InitialPoolSizePerScene
+                            );
+                    }
+
+                    foreach ((PackedScene scene, int count) in data.GetPoolRequirements())
+                    {
+                        if (scene != null)
+                        {
+                            requirements[scene] = Mathf.Max(requirements.GetValueOrDefault(scene), count);
+                        }
                     }
                 }
             }
+
+            foreach (KeyValuePair<PackedScene, int> kvp in requirements)
+            {
+                yield return (kvp.Key, kvp.Value);
+            }
         }
-
-
     }
 }
