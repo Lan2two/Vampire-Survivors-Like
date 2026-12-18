@@ -106,15 +106,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            WeaponBase droppedWeapon = CurrentWeapon;
-
-            if (IsInstanceValid(WeaponInstance) &&
-                WeaponInstance is IUpgradable { CurrentConfig: WeaponBase upgradedWeapon })
-            {
-                droppedWeapon = upgradedWeapon;
-            }
-
-            SpawnWorldItem(droppedWeapon);
+            SpawnWorldItem(CurrentWeapon);
 
             if (IsInstanceValid(WeaponInstance))
             {
