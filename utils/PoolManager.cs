@@ -107,6 +107,10 @@ namespace SurvivorsGame
 
         public void ClearAllPools()
         {
+            foreach (IPool pool in _pools.Values)
+            {
+                pool.Clear();
+            }
             _pools.Clear();
         }
     }

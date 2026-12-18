@@ -10,6 +10,7 @@ namespace SurvivorsGame
         int Available { get; }
         bool IsUsableFor(Node parent);
         Task PrewarmAsync(int targetCount, PrewarmBudget budget);
+        void Clear();
     }
 
     public class ObjectPool<T> : IPool where T : Node, IPoolable
