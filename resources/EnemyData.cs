@@ -32,7 +32,7 @@ namespace SurvivorsGame
 
         public IEnumerable<(PackedScene scene, int count)> GetPoolRequirements()
         {
-            if (AttackLauncherData == null || AttackLauncherData.FollowParent) yield break;
+            if (AttackLauncherData == null || AttackLauncherData.FollowNode) yield break;
 
             PackedScene attackScene = AttackLauncherData.StartingConfig?.SpawnScene;
             if (attackScene != null)

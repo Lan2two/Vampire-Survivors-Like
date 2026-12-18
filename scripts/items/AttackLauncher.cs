@@ -71,7 +71,7 @@ namespace SurvivorsGame
                 OnProjectileSpawned = HandleProjectileSpawned
             };
 
-            if (AttackLauncherData?.StartingConfig != null)
+            if (ResolveSourceConfig() != null)
             {
                 Initialize();
             }
@@ -91,7 +91,7 @@ namespace SurvivorsGame
             }
             if (_ownsPool)
             {
-                _ctx.BulletPool?.Clear();
+                _ctx?.BulletPool?.Clear();
             }
         }
 
@@ -134,7 +134,7 @@ namespace SurvivorsGame
                 Timer.Stop();
             }
 
-            if (IsNodeReady() && AttackLauncherData?.StartingConfig != null)
+            if (IsNodeReady() && ResolveSourceConfig() != null)
             {
                 Initialize();
             }
@@ -143,21 +143,20 @@ namespace SurvivorsGame
         private void Initialize()
         {
             ProjectileData source = ResolveSourceConfig();
-            if (source == null || !ValidateDependencies()) return;
+            if (source == null || !ValidateDependencies(source)) return;
 
             SyncShootPoints();
             ApplyStartingConfig(source);
             UpdateCooldown(_baseConfig);
             SyncUpgradeBinding();
-            EnsureBulletPool();
 
             UpgradeManager ??= this.GetPlayer()?.UpgradeManager;
             SetPhysicsProcess(true);
         }
 
-        private bool ValidateDependencies()
+        private bool ValidateDependencies(ProjectileData source)
         {
-            if (AttackLauncherData.StartingConfig?.SpawnScene == null)
+            if (source.SpawnScene == null)
             {
                 GD.PrintErr($"{Name}: Missing startingConfig or attack scene");
                 return false;
@@ -182,7 +181,7 @@ namespace SurvivorsGame
 
         private void TryShoot()
         {
-            if (!_shooting || _ctx.BulletPool == null || AttackLauncherData?.FirePattern == null) return;
+            if (!_shooting || AttackLauncherData?.FirePattern == null) return;
             if (!EnsureBulletPool()) return;
 
             _shooting = false;
@@ -219,7 +218,7 @@ namespace SurvivorsGame
             _activeShootPoints.Clear();
             _activeShootPoints.AddRange(_baseShootPoints);
 
-            Array<float> extra = AttackLauncherData.ExtraShootPoints;
+            Array<float> extra = AttackLauncherData?.ExtraShootPoints;
             if (extra == null || extra.Count == 0) return;
 
             while (_extraShootPointPool.Count < extra.Count)
@@ -266,7 +265,7 @@ namespace SurvivorsGame
 
         private void SyncUpgradeBinding()
         {
-            UpgradeBinding targetBinding = AttackLauncherData.UpgradeBinding;
+            UpgradeBinding targetBinding = AttackLauncherData?.UpgradeBinding;
 
             if (!ReferenceEquals(_subscribedBinding, targetBinding))
             {
@@ -283,8 +282,10 @@ namespace SurvivorsGame
 
         private bool EnsureBulletPool()
         {
-            PackedScene attackScene = _baseConfig.SpawnScene;
-            if (attackScene == null || !IsInsideTree()) return false;
+            PackedScene attackScene = _baseConfig?.SpawnScene;
+            if (attackScene == null) return false;
+
+            if (!IsInsideTree()) return false;
 
             if (AttackLauncherData.FollowNode)
             {
@@ -308,19 +309,20 @@ namespace SurvivorsGame
                 _currentPoolParent = null;
                 _ownsPool = false;
             }
+
             _currentPoolScene = attackScene;
             return _ctx.BulletPool != null;
         }
 
         private Node ResolveFollowNode()
         {
-            NodePath path = AttackLauncherData?.FollowNodePath;
+            NodePath path = AttackLauncherData.FollowNodePath;
             if (path == null || path.IsEmpty) return this;
 
             Node node = GetNodeOrNull(path);
             if (node == null)
             {
-                GD.PrintErr($"{Name}: FollowNodePath '{path}' not found, following launcher instead.");
+                GD.PushWarning($"{Name}: FollowNodePath '{path}' not found, attacks will follow the launcher instead.");
                 return this;
             }
             return node;
@@ -362,7 +364,7 @@ namespace SurvivorsGame
         {
             if (AttackLauncherData == null) yield break;
 
-            PackedScene attackScene = AttackLauncherData.StartingConfig?.SpawnScene;
+            PackedScene attackScene = ResolveSourceConfig()?.SpawnScene;
             if (!AttackLauncherData.FollowNode && attackScene != null)
             {
                 yield return (attackScene, AttackLauncherData.InitialPoolCount);
