@@ -18,7 +18,7 @@ namespace SurvivorsGame
                     EventBus.GunUpgrade += callback;
                     break;
                 case UpgradeType.Knives:
-                    EventBus.AbsorbableUpgrade += callback;
+                    EventBus.KnivesUpgrade += callback;
                     break;
                 case UpgradeType.Melee:
                     EventBus.MeleeUpgrade += callback;
@@ -36,7 +36,7 @@ namespace SurvivorsGame
                     EventBus.GunUpgrade -= callback;
                     break;
                 case UpgradeType.Knives:
-                    EventBus.AbsorbableUpgrade -= callback;
+                    EventBus.KnivesUpgrade -= callback;
                     break;
                 case UpgradeType.Melee:
                     EventBus.MeleeUpgrade -= callback;
