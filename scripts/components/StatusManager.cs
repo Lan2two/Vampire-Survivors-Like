@@ -46,7 +46,7 @@ namespace SurvivorsGame
             {
                 foreach (StatusEffect active in ActiveStatuses)
                 {
-                    if (!string.IsNullOrEmpty(status.ResourcePath) && active.ResourcePath == status.ResourcePath)
+                    if (active.GetType() == status.GetType())
                     {
                         return;
                     }

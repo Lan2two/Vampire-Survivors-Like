@@ -36,6 +36,7 @@ namespace SurvivorsGame
             if (_statusDisplay == null || _statusDisplay is not StatusDisplay) return;
             Callable.From(() =>
             {
+                if (!IsInstanceValid(_statusDisplay) || !IsInstanceValid(node)) return;
                 node.AddChild(_statusDisplay);
                 _statusDisplay.SetUp(this, node);
             }).CallDeferred();
@@ -61,8 +62,11 @@ namespace SurvivorsGame
                     _healthComponent.TakeDamage(attack);
                 };
             }
-            _statusDisplay.QueueFree();
-            if (_healthComponent != null)
+            if (IsInstanceValid(_statusDisplay))
+            {
+                _statusDisplay.QueueFree();
+            }
+            if (IsInstanceValid(_healthComponent))
             {
                 _healthComponent.InitalDamageEvent -= StoreDamage;
             }
