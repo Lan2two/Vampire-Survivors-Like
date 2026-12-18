@@ -12,7 +12,8 @@ namespace SurvivorsGame
         [Export] public FirePattern FirePattern { get; set; }
         [Export] public Array<float> ExtraShootPoints { get; set; } = new();
         [Export] public UpgradeBinding UpgradeBinding { get; set; }
-        [Export] public bool FollowParent { get; set; } = false;
+        [Export] public bool FollowNode { get; set; } = false;
+        [Export] public NodePath FollowNodePath { get; set; } = new NodePath();
         [Export] public int InitialPoolCount { get; set; } = 50;
         [Export] public bool HideDuringAttack { get; set; } = false;
     }
