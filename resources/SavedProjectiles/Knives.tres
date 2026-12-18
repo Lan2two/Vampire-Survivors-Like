@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="2_vrdyl"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_xj7sh"]
 [ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="5_xj7sh"]
-[ext_resource type="Script" uid="uid://by5nkrbsogqok" path="res://resources/AttackLauncherData.cs" id="6_xp5tm"]
+[ext_resource type="Script" uid="uid://bsycvhshmmbq1" path="res://resources/AttackLauncher/AttackLauncherData.cs" id="6_xp5tm"]
 
 [sub_resource type="Resource" id="Resource_cpxnh"]
 script = ExtResource("1_td8c0")
@@ -30,6 +30,6 @@ metadata/_custom_type_script = "uid://dleiur78lum64"
 
 [resource]
 script = ExtResource("6_xp5tm")
-UpgradeBinding = SubResource("Resource_6b133")
 StartingConfig = SubResource("Resource_cpxnh")
-metadata/_custom_type_script = "uid://by5nkrbsogqok"
+UpgradeBinding = SubResource("Resource_6b133")
+metadata/_custom_type_script = " "

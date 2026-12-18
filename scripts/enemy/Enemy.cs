@@ -21,6 +21,7 @@ namespace SurvivorsGame
         public StatusManager StatusManager;
         public HurtboxComponent HurtboxComponent;
         public HurtboxComponent Hurtbox => HurtboxComponent;
+        public AttackLauncher AttackLauncher;
 
         private static int _alive = 0;
         public static int Alive
@@ -61,6 +62,7 @@ namespace SurvivorsGame
             KnockbackComponent = GetNodeOrNull<KnockbackComponent>("KnockbackComponent");
             StatusManager = GetNodeOrNull<StatusManager>("StatusManager");
             HurtboxComponent = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
+            AttackLauncher = GetNodeOrNull<AttackLauncher>("AttackLauncher");
 
             if (Collisionbox?.Shape is CircleShape2D circle)
             {
@@ -71,6 +73,13 @@ namespace SurvivorsGame
             if (HealthComponent != null)
             {
                 HealthComponent.FinalDamageEvent += TrackDamage;
+            }
+
+            if (AttackLauncher != null)
+            {
+                AttackLauncher.Visible = false;
+                AttackLauncher.Monitoring = false;
+                AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
             }
         }
 
@@ -114,6 +123,7 @@ namespace SurvivorsGame
             if (active)
             {
                 AddToGroup("enemies");
+                Monitorable = true;
                 if (_defaultLayer != 0) CollisionLayer = _defaultLayer;
                 if (_defaultMask != 0) CollisionMask = _defaultMask;
                 EnemyDeath?.Reset();
@@ -127,17 +137,28 @@ namespace SurvivorsGame
             }
             else
             {
-                AttackLauncher attackLauncher = this.GetComponent<AttackLauncher>();
-                attackLauncher?.QueueFree();
+                if (AttackLauncher != null)
+                {
+                    AttackLauncher.Reset();
+                    AttackLauncher.Visible = false;
+                    AttackLauncher.Monitoring = false;
+                    AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
+                }
                 StatusManager?.ActiveStatuses.Clear();
                 RemoveFromGroup("enemies");
                 ActiveEnemies.Remove(this);
+                Monitorable = false;
                 CollisionLayer = 0;
                 CollisionMask = 0;
             }
 
             VelocityComponent?.Stop();
             ToggleColliders(this, active);
+
+            if (active && AttackLauncher != null)
+            {
+                AttackLauncher.Monitoring = false;
+            }
         }
 
 
@@ -146,17 +167,20 @@ namespace SurvivorsGame
         {
             foreach (Node child in root.GetChildren())
             {
-                if (child is CollisionShape2D shape) shape.SetDeferred(CollisionShape2D.PropertyName.Disabled, !active);
+                if (child is CollisionShape2D shape)
+                {
+                    shape.Disabled = !active;
+                }
                 else if (child is Area2D area)
                 {
-                    area.SetDeferred(Area2D.PropertyName.Monitoring, active);
-                    area.SetDeferred(Area2D.PropertyName.Monitorable, active);
+                    area.Monitoring = active;
+                    area.Monitorable = area is AttackComponent ? false : active;
                 }
                 if (child.GetChildCount() > 0) ToggleColliders(child, active);
             }
         }
 
-        public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f, float xpAmount = 2f, float scale = 1f, Color color = default)
+        public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f, float xpAmount = 2f, float scale = 1f, Color color = default, bool hasLauncher = false)
         {
             if (HealthComponent == null || VelocityComponent == null || AnimatedSprite == null) return;
 
@@ -170,6 +194,20 @@ namespace SurvivorsGame
             XpAmount = xpAmount;
 
             CurrentRadius = HurtboxRadius * safeScale;
+
+            if (hasLauncher)
+            {
+                AttackLauncher.Visible = true;
+                AttackLauncher.ProcessMode = ProcessModeEnum.Inherit;
+                AttackLauncher.Monitoring = true;
+                AttackLauncher.Reset();
+            }
+            else
+            {
+                AttackLauncher.Visible = false;
+                AttackLauncher.Monitoring = false;
+                AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
+            }
 
             foreach (Node child in GetChildren())
             {

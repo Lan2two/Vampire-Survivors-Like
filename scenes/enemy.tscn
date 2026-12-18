@@ -18,6 +18,8 @@
 [ext_resource type="PackedScene" uid="uid://w4av11tswr7n" path="res://scenes/Coin.tscn" id="18_1x4g4"]
 [ext_resource type="PackedScene" uid="uid://b2hdv4s8cdj6u" path="res://scenes/Hp_orb.tscn" id="18_ile5s"]
 [ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="19_1x4g4"]
+[ext_resource type="PackedScene" uid="uid://cwdcoscao12ve" path="res://scenes/gun.tscn" id="19_2pwtc"]
+[ext_resource type="Resource" uid="uid://dq835kitpxak" path="res://resources/SavedProjectiles/EnemyProjectiles.tres" id="20_2pwtc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8qclf"]
 radius = 4.5
@@ -182,3 +184,6 @@ CoinScene = ExtResource("18_1x4g4")
 script = ExtResource("19_1x4g4")
 Root = NodePath("..")
 metadata/_custom_type_script = "uid://drfg2ice1evhj"
+
+[node name="AttackLauncher" parent="." unique_id=1673118753 instance=ExtResource("19_2pwtc")]
+AttackLauncherData = ExtResource("20_2pwtc")

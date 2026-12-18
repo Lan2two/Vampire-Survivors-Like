@@ -92,8 +92,14 @@ namespace SurvivorsGame
         {
             Stats.CurrentData.EnemiesKilled++;
             Hurtbox.SetInvincibility(true);
-            AttackComponent?.SetDeferred(CollisionObject2D.PropertyName.CollisionMask, 0);
-            CharacterBody?.SetDeferred(CollisionObject2D.PropertyName.CollisionLayer, 0);
+            if (AttackComponent != null)
+            {
+                AttackComponent.CollisionMask = 0;
+            }
+            if (CharacterBody != null)
+            {
+                CharacterBody.CollisionLayer = 0;
+            }
             Sprite.Play("die");
         }
 

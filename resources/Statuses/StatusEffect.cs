@@ -2,7 +2,7 @@ namespace SurvivorsGame
 {
     using Godot;
     [GlobalClass]
-    public partial class StatusEffect : Resource
+    public abstract partial class StatusEffect : Resource
     {
         [Export] public virtual Texture2D StatusIcon { get; set; }
         [Export] public virtual double Duration { get; set; } = 5f;

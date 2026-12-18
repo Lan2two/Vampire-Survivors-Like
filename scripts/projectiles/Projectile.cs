@@ -22,6 +22,8 @@ namespace SurvivorsGame
         private float _maxTravelDistance;
         private float _pierceCount;
         private float _bounceCount;
+        private uint _defaultCollisionMask;
+        private Texture2D _defaultProjectileTexture;
 
         public Action<Projectile> ReturnToPool { get; set; }
 
@@ -35,6 +37,10 @@ namespace SurvivorsGame
             {
                 GD.PrintErr("Sprite2D not found in Projectile");
             }
+            else
+            {
+                _defaultProjectileTexture = _sprite2D.Texture;
+            }
 
             _animated = _animationPlayer != null && _animationPlayer.HasAnimation("attack");
             if (_animated)
@@ -42,6 +48,7 @@ namespace SurvivorsGame
                 _animationPlayer.AnimationFinished += OnAnimationFinished;
             }
             AttackComponent.DamageApplied += OnDamageApplied;
+            _defaultCollisionMask = AttackComponent?.CollisionMask ?? 0;
         }
 
         public override void _ExitTree()
@@ -61,17 +68,14 @@ namespace SurvivorsGame
                 return;
             }
 
-            if (Config.ProjectileTexture != null)
-            {
-                _sprite2D.Texture = Config.ProjectileTexture;
-            }
-            if (Config.BulletModulate != default)
-            {
-                _sprite2D.Modulate = Config.BulletModulate;
-            }
+            _sprite2D.Texture = Config.ProjectileTexture ?? _defaultProjectileTexture;
+            _sprite2D.Modulate = Config.BulletModulate == default ? Colors.White : Config.BulletModulate;
+
+            AttackComponent.CollisionMask = Config.MaskLayer == -1
+                ? _defaultCollisionMask
+                : 0;
             if (Config.MaskLayer != -1)
             {
-                AttackComponent.CollisionMask = 0;
                 AttackComponent.SetCollisionMaskValue(Config.MaskLayer, true);
             }
 

@@ -5,5 +5,4 @@
 [resource]
 script = ExtResource("1_fvfcb")
 Health = 25.0
-SpawnCount = 2
 metadata/_custom_type_script = "uid://di7fvafw6ssl6"

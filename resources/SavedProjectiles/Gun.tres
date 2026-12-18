@@ -1,11 +1,17 @@
 [gd_resource type="Resource" script_class="AttackLauncherData" format=3 uid="uid://cxm37v3p0vjcf"]
 
+[ext_resource type="Script" uid="uid://didq5tqipnsc" path="res://resources/AttackLauncher/FirePattern/BurstSpreadPattern.cs" id="1_6jka8"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_xtlfq"]
 [ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="2_irceq"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="4_6jka8"]
 [ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="5_irceq"]
+[ext_resource type="Script" uid="uid://dq1ie61t0r2iy" path="res://resources/AttackLauncher/TargetingBehavior/TargetClosest.cs" id="5_k5lyb"]
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="5_lyd7c"]
-[ext_resource type="Script" uid="uid://by5nkrbsogqok" path="res://resources/AttackLauncherData.cs" id="6_k5lyb"]
+[ext_resource type="Script" uid="uid://bsycvhshmmbq1" path="res://resources/AttackLauncher/AttackLauncherData.cs" id="6_k5lyb"]
+
+[sub_resource type="Resource" id="Resource_rudio"]
+script = ExtResource("1_6jka8")
+metadata/_custom_type_script = "uid://didq5tqipnsc"
 
 [sub_resource type="Resource" id="Resource_haq8l"]
 script = ExtResource("5_lyd7c")
@@ -14,6 +20,10 @@ ProjectileCooldownBase = 1.2
 WeaponVisualScene = ExtResource("4_6jka8")
 metadata/_custom_type_script = "uid://de57a3gqbkhhn"
 
+[sub_resource type="Resource" id="Resource_j1gjg"]
+script = ExtResource("5_k5lyb")
+metadata/_custom_type_script = "uid://dq1ie61t0r2iy"
+
 [sub_resource type="Resource" id="Resource_ch6ql"]
 script = ExtResource("5_irceq")
 Type = 1
@@ -21,6 +31,7 @@ metadata/_custom_type_script = "uid://dleiur78lum64"
 
 [resource]
 script = ExtResource("6_k5lyb")
-UpgradeBinding = SubResource("Resource_ch6ql")
 StartingConfig = SubResource("Resource_haq8l")
-metadata/_custom_type_script = "uid://by5nkrbsogqok"
+Targeting = SubResource("Resource_j1gjg")
+FirePattern = SubResource("Resource_rudio")
+UpgradeBinding = SubResource("Resource_ch6ql")

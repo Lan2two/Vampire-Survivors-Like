@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://kg8q360m1k27"]
+
+[ext_resource type="PackedScene" uid="uid://ctimmj2y00cr4" path="res://scenes/MeleeSwing.tscn" id="1_qdglf"]
+[ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="2_g48tn"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_mf8n1"]
+[ext_resource type="PackedScene" uid="uid://u3i2pnm8ccrf" path="res://scenes/MeleeWeapon.tscn" id="4_v61i2"]
+[ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="5_s86m3"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_icon"]
+atlas = ExtResource("2_g48tn")
+region = Rect2(0, 0, 16.60905, 16)
+
+[resource]
+script = ExtResource("5_s86m3")
+SpeedBase = 0.0
+PierceCountBase = 3.0
+AttackScene = ExtResource("1_qdglf")
+WeaponVisualScene = ExtResource("4_v61i2")
+KnockbackBase = 75.0
+ItemName = "Coin"
+ItemIcon = SubResource("AtlasTexture_icon")
+metadata/_custom_type_script = "uid://de57a3gqbkhhn"

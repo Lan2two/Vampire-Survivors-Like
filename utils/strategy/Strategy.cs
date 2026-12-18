@@ -15,7 +15,7 @@ namespace SurvivorsGame
     }
 
     [GlobalClass]
-    public partial class Strategy : ItemData
+    public abstract partial class Strategy : ItemData
     {
         public Strategy()
         {

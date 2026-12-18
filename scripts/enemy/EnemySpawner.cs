@@ -166,15 +166,15 @@ namespace SurvivorsGame
 
                 if (targetData.AttackLauncherData != null)
                 {
-                    AttackLauncher attackLauncherInstance = targetData.AttackLauncherScene.Instantiate<AttackLauncher>();
-                    attackLauncherInstance.AttackLauncherData = (AttackLauncherData)targetData.AttackLauncherData.Duplicate(true);
-                    enemyInstance.AddChild(attackLauncherInstance);
+                    enemyInstance.AttackLauncher.AttackLauncherData = targetData.AttackLauncherData;
                 }
 
                 int spread = 10 * i;
                 Vector2 offset = new(GD.RandRange(-spread, spread), GD.RandRange(-spread, spread));
                 enemyInstance.GlobalPosition = _pathFollow.GlobalPosition + offset;
 
+                enemyInstance.ReturnToPool = pool.Return;
+                enemyInstance.OnSpawn();
                 enemyInstance.SetStats(
                     targetData.Health,
                     targetData.Defense,
@@ -182,10 +182,9 @@ namespace SurvivorsGame
                     targetData.CoinAmount,
                     targetData.XpAmount,
                     targetData.Scale,
-                    targetData.Modulate
+                    targetData.Modulate,
+                    hasLauncher: targetData.AttackLauncherData != null
                     );
-                enemyInstance.ReturnToPool = pool.Return;
-                enemyInstance.OnSpawn();
             }
         }
 
