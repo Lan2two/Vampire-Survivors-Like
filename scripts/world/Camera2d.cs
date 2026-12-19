@@ -5,7 +5,7 @@ namespace SurvivorsGame
     {
         [ExportGroup("Shake")]
         [Export] public float Decay = 1.2f;
-        [Export] public Vector2 MaxOffset = new(14f, 10f);
+        [Export] public Vector2 MaxOffset = new(28f, 20f);
         [Export] public float MaxRoll = 0.0f;
         [Export] public float NoiseSpeed = 50f;
         [Export(PropertyHint.Range, "0,1,0.05")] public float MaxTrauma { get; set; } = 0.8f;
@@ -44,6 +44,7 @@ namespace SurvivorsGame
 
         public void AddTrauma(float amount)
         {
+            GD.Print(amount);
             if (ShakeScale < 0f || amount <= 0f) return;
 
             float target = Mathf.Min(_trauma + amount * ShakeScale, MaxTrauma);

@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://c46vgav8y6fqm" path="res://scripts/world/TilemapGeneration.cs" id="2_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://5e3ppus31h8n" path="res://scenes/TileChunk.tscn" id="3_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://x47ntiqsehf0" path="res://scenes/enemy_spawner.tscn" id="4_r7sob"]
+[ext_resource type="Script" uid="uid://b8ea1a67o3pbf" path="res://scripts/world/Camera2d.cs" id="5_ocgqw"]
 [ext_resource type="PackedScene" uid="uid://d1t24gaxw444e" path="res://scenes/item.tscn" id="6_vjgi4"]
 [ext_resource type="Script" uid="uid://5t4llywdgy6s" path="res://resources/EnemyRow.cs" id="6_y5y3l"]
 [ext_resource type="Resource" uid="uid://b71xfsntxlrnj" path="res://resources/Enemies/Slime1.tres" id="7_45i86"]
@@ -299,7 +300,9 @@ position = Vector2(-86, -17)
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1308932069]
 zoom = Vector2(2, 2)
 position_smoothing_enabled = true
-position_smoothing_speed = 10.0
+position_smoothing_speed = 8.0
+rotation_smoothing_enabled = true
+script = ExtResource("5_ocgqw")
 
 [node name="Node2D" parent="Player" unique_id=423383647 instance=ExtResource("4_r7sob")]
 EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86"), SubResource("Resource_busqy"), SubResource("Resource_jbgew"), SubResource("Resource_i4ail")])

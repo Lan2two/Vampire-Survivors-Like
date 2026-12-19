@@ -100,14 +100,38 @@ namespace SurvivorsGame
 			VelocityComponent.MaxSpeed = newMoveSpeed;
 		}
 
+		private const ulong HitShakeCooldownMsec = 350;
+		private const ulong HitShakeResetMsec = 1000;
+		private ulong _nextHitShakeMsec;
+		private ulong _lastHitMsec;
+		private float _damageSinceShake;
+
+		private void ShakeForDamage(float damage)
+		{
+			ulong now = Time.GetTicksMsec();
+
+			if (now - _lastHitMsec > HitShakeResetMsec)
+			{
+				_damageSinceShake = 0;
+			}
+			_lastHitMsec = now;
+			_damageSinceShake += damage;
+
+			if (now < _nextHitShakeMsec) return;
+
+			float damageRatio = _damageSinceShake / Mathf.Max(1f, HealthComponent.MaxHealth);
+			EventBus.InvokeCameraShake(Mathf.Clamp(0.15f + damageRatio * 2f, 0.15f, 0.65f));
+
+			_damageSinceShake = 0f;
+			_nextHitShakeMsec = now + HitShakeCooldownMsec;
+		}
+
 		private void TrackDamage(Attack attack)
 		{
 			if (attack.Damage > 0)
 			{
 				Stats.CurrentData.DamageTaken += attack.Damage;
-
-				float damageRatio = attack.Damage / Mathf.Max(1f, HealthComponent.MaxHealth);
-				EventBus.InvokeCameraShake(Mathf.Clamp(0.15f + damageRatio * 2f, 0.15f, 0.6f));
+				ShakeForDamage(attack.Damage);
 			}
 			if (attack.Damage < 0)
 			{
