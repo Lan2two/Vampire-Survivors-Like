@@ -11,7 +11,7 @@ namespace SurvivorsGame
         private bool _paused;
         private Tween _tween;
 
-        [Export] private bool PauseOnFocusLoss { get; set; } = true;
+        public static bool PauseOnFocusLoss { get; set; } = true;
 
         public override void _Ready()
         {

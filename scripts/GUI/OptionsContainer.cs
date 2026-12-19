@@ -6,6 +6,7 @@ namespace SurvivorsGame
     {
         private Button _defaultButton;
         private Button _saveButton;
+        private Button _autoPauseButton;
         private VBoxContainer _rebindContainer;
 
         private bool _saved = true;
@@ -21,6 +22,7 @@ namespace SurvivorsGame
             base._Ready();
             _defaultButton = GetNodeOrNull<Button>("%DefaultButton");
             _saveButton = GetNodeOrNull<Button>("%SaveButton");
+            _autoPauseButton = GetNodeOrNull<Button>("%AutoPause");
             _rebindContainer = GetNodeOrNull<VBoxContainer>("%RebindContainer");
 
             if (_rebindContainer == null)
@@ -32,9 +34,9 @@ namespace SurvivorsGame
 
             _defaultButton.Pressed += DefaultButton;
             _saveButton.Pressed += SaveButton;
+            _autoPauseButton.Toggled += OnAutoPauseButton;
         }
 
-        // Call this from RebindButton whenever a keybind is modified
         public void MarkUnsaved()
         {
             _saved = false;
@@ -53,7 +55,6 @@ namespace SurvivorsGame
                     return;
                 }
 
-                // Second click: revert InputMap to last saved file
                 SaveSystem.LoadAndApplyKeybinds();
                 RefreshAllButtons();
                 _saved = true;
@@ -81,6 +82,11 @@ namespace SurvivorsGame
             }
         }
 
+        private void OnAutoPauseButton(bool state)
+        {
+            PauseMenu.PauseOnFocusLoss = state;
+        }
+
         private void ResetBackButtonState()
         {
             _confirmDiscard = false;
@@ -101,8 +107,7 @@ namespace SurvivorsGame
 
         private bool IsConnectedToBackButton()
         {
-            // Prevents double-firing if base SubMenuContainer already wired up _backButton.Pressed
-            return BackButton.IsConnected(Button.SignalName.Pressed, new Callable(this, nameof(BackButton)));
+            return BackButton.IsConnected(BaseButton.SignalName.Pressed, new Callable(this, nameof(BackButton)));
         }
     }
 }
