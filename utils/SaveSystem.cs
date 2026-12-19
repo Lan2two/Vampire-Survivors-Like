@@ -18,20 +18,12 @@ namespace SurvivorsGame
                 _ => throw new InvalidOperationException("")
             };
         }
-        private JavaScriptObject _onWebExitCallback;
-        private bool _sceneChangePending;
         private Timer _autosaveTimer;
         private const double AutosaveInterval = 15.0f;
 
         public override void _Ready()
         {
             GetTree().AutoAcceptQuit = false;
-
-            if (OS.HasFeature("web"))
-            {
-                SetupWebExitHooks();
-            }
-
             SetupAutosave();
             LoadAndApplyKeybinds();
         }
@@ -42,27 +34,6 @@ namespace SurvivorsGame
             {
                 Stats.FlushToSave();
                 GetTree().Quit();
-            }
-        }
-
-        private void SetupWebExitHooks()
-        {
-            _onWebExitCallback = JavaScriptBridge.CreateCallback(
-                Callable.From<Godot.Collections.Array>(OnBrowserExit)
-            );
-
-            JavaScriptObject window = JavaScriptBridge.GetInterface("window");
-            JavaScriptObject document = JavaScriptBridge.GetInterface("document");
-
-            if (window != null)
-            {
-                window.Call("addEventListener", "beforeunload", _onWebExitCallback);
-                window.Call("addEventListener", "pagehide", _onWebExitCallback);
-            }
-
-            if (document != null)
-            {
-                document.Call("addEventListener", "visibilitychange", _onWebExitCallback);
             }
         }
 
@@ -77,11 +48,6 @@ namespace SurvivorsGame
             };
             _autosaveTimer.Timeout += Stats.FlushToSave;
             AddChild(_autosaveTimer);
-        }
-
-        private void OnBrowserExit(Godot.Collections.Array args)
-        {
-            Stats.FlushToSave();
         }
 
         public static bool Save<T>(T data)
@@ -102,40 +68,70 @@ namespace SurvivorsGame
 
         private static bool SaveToFile<T>(string path, T data, JsonTypeInfo<T> typeInfo)
         {
-            using FileAccess file = FileAccess.Open(path, FileAccess.ModeFlags.Write);
-            if (file == null)
+            byte[] jsonBytes = JsonSerializer.SerializeToUtf8Bytes(data, typeInfo);
+            string tempPath = path + ".tmp";
+
+            using (FileAccess file = FileAccess.Open(tempPath, FileAccess.ModeFlags.Write))
             {
-                GD.PrintErr($"SaveSystem: Failed to open file for writing at {path}. Error: {FileAccess.GetOpenError()}");
-                return false;
+                if (file == null)
+                {
+                    GD.PrintErr($"SaveSystem: Failed to open file for writing at {tempPath}. Error: {FileAccess.GetOpenError()}");
+                    return false;
+                }
+                file.StoreBuffer(jsonBytes);
             }
 
-            byte[] jsonBytes = JsonSerializer.SerializeToUtf8Bytes(data, typeInfo);
-            file.StoreBuffer(jsonBytes);
+            if (TryReadFile(path, typeInfo, out T _))
+            {
+                DirAccess.CopyAbsolute(path, path + ".bak");
+            }
+
+            Error renameError = DirAccess.RenameAbsolute(tempPath, path);
+            if (renameError != Error.Ok)
+            {
+                GD.PrintErr($"SaveSystem: Failed to replace {path}. Error: {renameError}");
+                return false;
+            }
             return true;
         }
 
         private static T LoadFromFile<T>(string path, JsonTypeInfo<T> typeInfo) where T : new()
         {
-            if (!FileAccess.FileExists(path)) return new T();
+            if (TryReadFile(path, typeInfo, out T value)) return value;
+
+            if (TryReadFile(path + ".bak", typeInfo, out value))
+            {
+                GD.PushWarning($"SaveSystem: {path} was unreadable, restored from backup.");
+                return value;
+            }
+
+            return new T();
+        }
+
+        private static bool TryReadFile<T>(string path, JsonTypeInfo<T> typeInfo, out T value)
+        {
+            value = default;
+            if (!FileAccess.FileExists(path)) return false;
 
             using FileAccess file = FileAccess.Open(path, FileAccess.ModeFlags.Read);
             if (file == null)
             {
                 GD.PrintErr($"SaveSystem: Failed to open file for reading at {path}. Error: {FileAccess.GetOpenError()}");
-                return new T();
+                return false;
             }
 
             byte[] jsonBytes = file.GetBuffer((long)file.GetLength());
-            if (jsonBytes.Length == 0) return new T();
+            if (jsonBytes.Length == 0) return false;
 
             try
             {
-                return JsonSerializer.Deserialize(jsonBytes, typeInfo) ?? new T();
+                value = JsonSerializer.Deserialize(jsonBytes, typeInfo);
+                return value != null;
             }
             catch (JsonException ex)
             {
-                GD.PrintErr($"SaveSystem: Failed to parse JSON at {path}. Returning default data. Details: {ex.Message}");
-                return new T();
+                GD.PrintErr($"SaveSystem: Failed to parse JSON at {path}. Details: {ex.Message}");
+                return false;
             }
         }
 
@@ -220,7 +216,6 @@ namespace SurvivorsGame
                     long keycode = saved.Keycode;
                     long physicalKeycode = saved.PhysicalKeycode;
 
-                    // Older saves stored either keycode or physical keycode in Code.
                     if (keycode == 0 && physicalKeycode == 0)
                     {
                         keycode = saved.Code;

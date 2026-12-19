@@ -79,11 +79,6 @@ namespace SurvivorsGame
 
         private void ExitButton()
         {
-            if (OS.HasFeature("web"))
-            {
-                GD.Print("Exit ignored on Web platform.");
-                return;
-            }
             GetTree().Quit();
         }
     }
