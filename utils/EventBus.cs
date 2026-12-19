@@ -9,6 +9,7 @@ namespace SurvivorsGame
     {
         public static event Action<StatusEffect> InflictStatusEvent;
         public static event Action WorldSlashEvent;
+        public static event Action<float> ShakeCameraEvent;
         public static event Action PlayerUpgrade;
         public static event Action MeleeUpgrade;
         public static event Action GunUpgrade;
@@ -23,6 +24,11 @@ namespace SurvivorsGame
         {
             InflictStatusEvent?.Invoke(status);
             Log("Global status infliction event invoked");
+        }
+
+        public static void InvokeCameraShake(float trauma)
+        {
+            ShakeCameraEvent?.Invoke(trauma);
         }
 
         public static void InvokeSlash()

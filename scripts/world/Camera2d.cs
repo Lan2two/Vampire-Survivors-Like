@@ -3,26 +3,54 @@ namespace SurvivorsGame
     using Godot;
     public partial class Camera2d : Camera2D
     {
-        [Export] public float Decay = 0.8f;
-        [Export] public Vector2 MaxOffset = new(32f, 24f);
-        [Export] public float MaxRoll = 0.05f;
+        [ExportGroup("Shake")]
+        [Export] public float Decay = 1.2f;
+        [Export] public Vector2 MaxOffset = new(14f, 10f);
+        [Export] public float MaxRoll = 0.0f;
         [Export] public float NoiseSpeed = 50f;
+        [Export(PropertyHint.Range, "0,1,0.05")] public float MaxTrauma { get; set; } = 0.8f;
+        [Export(PropertyHint.Range, "0,2,0.05")] public float ShakeScale { get; set; } = 1f;
+        [Export] public float WorldSlashTrauma { get; set; } = 0.8f;
 
         private float _trauma = 0f;
-        private float _traumaPower = 2;
+        private float _traumaPower = 2f;
         private float _noiseY = 0f;
         private readonly FastNoiseLite _noise = new();
 
+        public override void _EnterTree()
+        {
+            EventBus.ShakeCameraEvent += AddTrauma;
+            EventBus.WorldSlashEvent += OnWorldSlash;
+        }
+
+        public override void _ExitTree()
+        {
+            EventBus.ShakeCameraEvent -= AddTrauma;
+            EventBus.WorldSlashEvent -= OnWorldSlash;
+        }
+
         public override void _Ready()
         {
+            ProcessMode = ProcessModeEnum.Always;
+
             _noise.Seed = (int)GD.Randi();
             _noise.Frequency = 0.5f;
+
+            if (MaxRoll > 0f)
+            {
+                IgnoreRotation = false;
+            }
         }
 
         public void AddTrauma(float amount)
         {
-            _trauma = Mathf.Min(_trauma + amount, 1f);
+            if (ShakeScale < 0f || amount <= 0f) return;
+
+            float target = Mathf.Min(_trauma + amount * ShakeScale, MaxTrauma);
+            _trauma = Mathf.Max(_trauma, target);
         }
+
+        private void OnWorldSlash() => AddTrauma(WorldSlashTrauma);
 
         public override void _Process(double delta)
         {
@@ -41,13 +69,15 @@ namespace SurvivorsGame
         private void Shake(float delta)
         {
             float amount = Mathf.Pow(_trauma, _traumaPower);
-            _noiseY += delta * 100f;
+            _noiseY += delta * NoiseSpeed;
 
-            Rotation = MaxRoll * amount * _noise.GetNoise2D(_noise.Seed, _noiseY);
-            Offset = new Vector2(
-                MaxOffset.X * amount * _noise.GetNoise2D(_noise.Seed * 2, _noiseY),
-                MaxOffset.Y * amount * _noise.GetNoise2D(_noise.Seed * 3, _noiseY)
+            Vector2 offset = new Vector2(
+                MaxOffset.X * amount * _noise.GetNoise2D(0f, _noiseY),
+                MaxOffset.Y * amount * _noise.GetNoise2D(100f, _noiseY)
             );
+
+            Offset = offset.Round();
+            Rotation = MaxRoll * amount * _noise.GetNoise2D(200f, _noiseY);
         }
     }
 }

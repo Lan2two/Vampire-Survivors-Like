@@ -11,6 +11,8 @@ namespace SurvivorsGame
         private bool _paused;
         private Tween _tween;
 
+        [Export] private bool PauseOnFocusLoss { get; set; } = true;
+
         public override void _Ready()
         {
             _resumeButton = GetNodeOrNull<Button>("%ResumeButton");
@@ -49,15 +51,27 @@ namespace SurvivorsGame
             }
         }
 
-
-
         public override void _Input(InputEvent @event)
         {
             if (Input.IsActionJustPressed("pause"))
             {
-                _paused = !_paused;
-                PauseGame(_paused);
+                PauseGame(!_paused);
             }
+        }
+
+        public override void _Notification(int what)
+        {
+            if (!PauseOnFocusLoss) return;
+            if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut)
+            {
+                AutoPause();
+            }
+        }
+
+        private void AutoPause()
+        {
+            if (_paused || !IsInsideTree() || GetTree().Paused) return;
+            PauseGame(true);
         }
 
         private void ResumeButton()

@@ -105,6 +105,9 @@ namespace SurvivorsGame
 			if (attack.Damage > 0)
 			{
 				Stats.CurrentData.DamageTaken += attack.Damage;
+
+				float damageRatio = attack.Damage / Mathf.Max(1f, HealthComponent.MaxHealth);
+				EventBus.InvokeCameraShake(Mathf.Clamp(0.15f + damageRatio * 2f, 0.15f, 0.6f));
 			}
 			if (attack.Damage < 0)
 			{
