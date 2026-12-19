@@ -1,0 +1,62 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://csx2yq27dolrr"]
+
+[ext_resource type="Script" uid="uid://didq5tqipnsc" path="res://resources/AttackLauncher/FirePattern/BurstSpreadPattern.cs" id="1_eveij"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_a08f2"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_5cwj6"]
+[ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="4_rdoy6"]
+[ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="5_w0ee3"]
+[ext_resource type="Script" uid="uid://dq1ie61t0r2iy" path="res://resources/AttackLauncher/TargetingBehavior/TargetClosest.cs" id="6_gy5i2"]
+[ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="7_qxidc"]
+[ext_resource type="Script" uid="uid://bsycvhshmmbq1" path="res://resources/AttackLauncher/AttackLauncherData.cs" id="8_yafy4"]
+[ext_resource type="Script" uid="uid://di7fvafw6ssl6" path="res://resources/EnemyData.cs" id="9_rkq72"]
+
+[sub_resource type="Resource" id="Resource_wjec0"]
+script = ExtResource("1_eveij")
+metadata/_custom_type_script = "uid://didq5tqipnsc"
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hy8r5"]
+
+[sub_resource type="Resource" id="Resource_nuatd"]
+script = ExtResource("5_w0ee3")
+SpeedBase = 150.0
+DetectionRangeBase = 50.0
+ProjectileCooldownBase = 8.0
+BurstBase = 5
+BurstIntervalBase = 0.3
+LauncherTexture = SubResource("AtlasTexture_hy8r5")
+BulletModulate = Color(0.94, 0.0564, 0.07112644, 1)
+MaskLayer = 3
+WeaponVisualScene = ExtResource("4_rdoy6")
+DamageBase = 5.0
+KnockbackBase = 20.0
+metadata/_custom_type_script = "uid://de57a3gqbkhhn"
+
+[sub_resource type="Resource" id="Resource_wrm80"]
+script = ExtResource("6_gy5i2")
+RotateTowardsTarget = false
+FireWithoutTarget = true
+metadata/_custom_type_script = "uid://dq1ie61t0r2iy"
+
+[sub_resource type="Resource" id="Resource_4yp70"]
+script = ExtResource("7_qxidc")
+Type = 7
+metadata/_custom_type_script = "uid://dleiur78lum64"
+
+[sub_resource type="Resource" id="Resource_jhsr3"]
+script = ExtResource("8_yafy4")
+StartingConfig = SubResource("Resource_nuatd")
+Targeting = SubResource("Resource_wrm80")
+FirePattern = SubResource("Resource_wjec0")
+ExtraShootPoints = Array[float]([45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0])
+UpgradeBinding = SubResource("Resource_4yp70")
+
+[resource]
+script = ExtResource("9_rkq72")
+Health = 50.0
+Defense = 10.0
+Speed = 40.0
+Scale = 2.0
+Modulate = Color(1, 0, 1, 1)
+SpawnWeight = 0.1
+AttackLauncherData = SubResource("Resource_jhsr3")
+metadata/_custom_type_script = "uid://di7fvafw6ssl6"

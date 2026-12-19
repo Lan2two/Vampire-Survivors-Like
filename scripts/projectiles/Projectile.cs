@@ -85,6 +85,7 @@ namespace SurvivorsGame
                 AttackComponent.SetCollisionMaskValue(Config.MaskLayer, true);
             }
 
+            Trail?.ClearPoints();
             Show();
             ProcessMode = ProcessModeEnum.Inherit;
             SetAreaActive(AttackComponent, true);
@@ -95,6 +96,7 @@ namespace SurvivorsGame
             _pierceCount = Config.GetStat("PierceCount").CalculateFinal();
             _bounceCount = Config.GetStat("Bounce").CalculateFinal();
             Redirect = _bounceCount > 0;
+
 
             if (_animated)
             {

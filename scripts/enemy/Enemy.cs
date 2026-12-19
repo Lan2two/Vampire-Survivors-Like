@@ -217,7 +217,6 @@ namespace SurvivorsGame
                 }
             }
         }
-
         private void TrackDamage(Attack attack) => Stats.CurrentData.DamageDealt += attack.Damage;
     }
 }
