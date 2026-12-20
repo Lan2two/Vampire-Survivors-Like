@@ -1091,7 +1091,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2000.0
-offset_right = 1999.9998
+offset_right = 1999.9995
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -1145,9 +1145,9 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 12.000053
+offset_left = 9.000053
 offset_top = 12.999998
-offset_right = -5.9989014
+offset_right = -8.998901
 offset_bottom = -73.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -1158,6 +1158,23 @@ current_tab = 0
 layout_mode = 2
 script = ExtResource("99_general")
 metadata/_tab_index = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="OptionsContainer/Panel/TabContainer/General" unique_id=487429268]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 31.0
+offset_right = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_scroll_mode = 0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/Panel/TabContainer/General/ScrollContainer" unique_id=280731289]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 12
 
 [node name="Keybinds" type="Control" parent="OptionsContainer/Panel/TabContainer" unique_id=651551875]
 visible = false

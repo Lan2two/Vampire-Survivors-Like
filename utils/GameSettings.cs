@@ -9,7 +9,7 @@ namespace SurvivorsGame
         public bool ScreenShake { get; set; } = true;
         public bool DamageNumbers { get; set; } = true;
         public bool FullScreen { get; set; }
-        public bool Vsync { get; set; } = true;
+        public bool VSync { get; set; } = true;
 
         public SettingsValues Clone() => (SettingsValues)MemberwiseClone();
     }
@@ -18,18 +18,41 @@ namespace SurvivorsGame
     {
         public static event Action Changed;
 
-        public static SettingsValues Current { get; private set; } = new();
+        private static SettingsValues _current = new();
+        private static bool _loaded;
+
+        public static SettingsValues Current
+        {
+            get
+            {
+                EnsureLoaded();
+                return _current;
+            }
+            private set => _current = value;
+        }
 
         public static bool AutoPause => Current.AutoPause;
         public static bool ScreenShake => Current.ScreenShake;
         public static bool DamageNumbers => Current.DamageNumbers;
-        public static bool FullScreen => Current.FullScreen;
-        public static bool Vsync => Current.Vsync;
+        public static bool Fullscreen => Current.FullScreen;
+        public static bool VSync => Current.VSync;
 
-        public static SettingsValues Defaults() => new SettingsValues { FullScreen = false, Vsync = true };
+        public static SettingsValues Defaults() => new SettingsValues { FullScreen = false, VSync = true };
+
+        public static void EnsureLoaded()
+        {
+            if (!_loaded)
+            {
+                Load();
+            }
+        }
 
         public static void Load()
         {
+            _loaded = true;
+
+            string path = SaveSystem.GetSavePath<SettingsSaveData>();
+            bool fileFound = FileAccess.FileExists(path);
             SettingsSaveData data = SaveSystem.Load<SettingsSaveData>();
 
             Current = new SettingsValues
@@ -37,46 +60,49 @@ namespace SurvivorsGame
                 AutoPause = data.AutoPause,
                 ScreenShake = data.ScreenShake,
                 DamageNumbers = data.DamageNumbers,
-                FullScreen = data.FullScreen ?? IsFullScreenNow(),
-                Vsync = data.Vsync ?? (DisplayServer.WindowGetVsyncMode() != DisplayServer.VSyncMode.Disabled)
+                FullScreen = data.Fullscreen ?? IsFullscreenNow(),
+                VSync = data.VSync ?? (DisplayServer.WindowGetVsyncMode() != DisplayServer.VSyncMode.Disabled)
             };
 
             ApplyDisplay();
             Changed?.Invoke();
         }
 
+        public static void ReapplyDisplay() => ApplyDisplay();
+
         public static bool Apply(SettingsValues values)
         {
+            _loaded = true;
             Current = values.Clone();
             ApplyDisplay();
 
             bool saved = SaveSystem.Save(new SettingsSaveData
             {
-                AutoPause = AutoPause,
-                ScreenShake = ScreenShake,
-                DamageNumbers = DamageNumbers,
-                FullScreen = FullScreen,
-                Vsync = Vsync
+                AutoPause = Current.AutoPause,
+                ScreenShake = Current.ScreenShake,
+                DamageNumbers = Current.DamageNumbers,
+                Fullscreen = Current.FullScreen,
+                VSync = Current.VSync
             });
 
             Changed?.Invoke();
             return saved;
         }
 
-        public static bool IsFullScreenNow()
+        private static bool IsFullscreenNow()
         {
             DisplayServer.WindowMode mode = DisplayServer.WindowGetMode();
             return mode == DisplayServer.WindowMode.Fullscreen || mode == DisplayServer.WindowMode.ExclusiveFullscreen;
         }
 
-        public static void ApplyDisplay()
+        private static void ApplyDisplay()
         {
-            if (IsFullScreenNow() != FullScreen)
+            if (IsFullscreenNow() != Current.FullScreen)
             {
-                DisplayServer.WindowSetMode(FullScreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
+                DisplayServer.WindowSetMode(Current.FullScreen ? DisplayServer.WindowMode.Fullscreen : DisplayServer.WindowMode.Windowed);
             }
 
-            DisplayServer.VSyncMode wanted = Vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled;
+            DisplayServer.VSyncMode wanted = Current.VSync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled;
             if (DisplayServer.WindowGetVsyncMode() != wanted)
             {
                 DisplayServer.WindowSetVsyncMode(wanted);

@@ -10,35 +10,20 @@ namespace SurvivorsGame
 
         private VBoxContainer _list;
         private SettingsValues _pending;
+
         private readonly List<(CheckButton button, Func<SettingsValues, bool> read, BaseButton.ToggledEventHandler handler)> _toggles = new();
 
         public override void _Ready()
         {
+            _list = GetNodeOrNull<VBoxContainer>("ScrollContainer/VBoxContainer");
+
             _pending = GameSettings.Current.Clone();
-
-            ScrollContainer scroll = new()
-            {
-                HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
-            };
-            AddChild(scroll);
-            scroll.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-            scroll.OffsetLeft = 8;
-            scroll.OffsetRight = -8;
-            scroll.OffsetTop = 31;
-            scroll.OffsetBottom = 0;
-
-            _list = new VBoxContainer
-            {
-                SizeFlagsHorizontal = SizeFlags.ExpandFill
-            };
-            _list.AddThemeConstantOverride("separation", 12);
-            scroll.AddChild(_list);
 
             AddToggle("Auto Pause", v => v.AutoPause, (v, on) => v.AutoPause = on, "Pauses the game when it is out of focus.");
             AddToggle("Screen Shake", v => v.ScreenShake, (v, on) => v.ScreenShake = on, "Shake the camera when taking damage.");
             AddToggle("Damage Numbers", v => v.DamageNumbers, (v, on) => v.DamageNumbers = on, "Show damage numbers upon damage dealt or taken.");
             AddToggle("Fullscreen", v => v.FullScreen, (v, on) => v.FullScreen = on);
-            AddToggle("VSync", v => v.Vsync, (v, on) => v.Vsync = on, "Syncs framerate to your monitor. Turn off to uncap framerate.");
+            AddToggle("VSync", v => v.VSync, (v, on) => v.VSync = on, "Syncs framerate to your monitor. Turn off to uncap framerate.");
         }
 
         public override void _ExitTree()
@@ -77,7 +62,7 @@ namespace SurvivorsGame
                 Text = text,
                 ButtonPressed = read(_pending),
                 TooltipText = tooltip,
-                SizeFlagsHorizontal = SizeFlags.ShrinkBegin
+                SizeFlagsHorizontal = SizeFlags.ExpandFill
             };
             BaseButton.ToggledEventHandler handler = pressed =>
             {

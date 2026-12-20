@@ -8,6 +8,8 @@ namespace SurvivorsGame
     using Godot;
     public partial class SaveSystem : Node
     {
+        internal static string GetSavePath<T>() => GetPath<T>();
+
         private static string GetPath<T>()
         {
             return typeof(T) switch
@@ -25,8 +27,11 @@ namespace SurvivorsGame
         public override void _Ready()
         {
             GetTree().AutoAcceptQuit = false;
+
             SetupAutosave();
             LoadAndApplyKeybinds();
+            GameSettings.Load();
+            Callable.From(GameSettings.ReapplyDisplay).CallDeferred();
         }
 
         public override void _Notification(int what)
@@ -281,8 +286,8 @@ namespace SurvivorsGame
         public bool AutoPause { get; set; } = true;
         public bool ScreenShake { get; set; } = true;
         public bool DamageNumbers { get; set; } = true;
-        public bool? FullScreen { get; set; }
-        public bool? Vsync { get; set; }
+        public bool? Fullscreen { get; set; }
+        public bool? VSync { get; set; }
     }
 
     public class SavedInput
