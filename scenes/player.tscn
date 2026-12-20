@@ -21,6 +21,7 @@
 [ext_resource type="FontFile" uid="uid://k7tamnst2vur" path="res://assets/at01.ttf" id="19_4r5pv"]
 [ext_resource type="PackedScene" uid="uid://cwdcoscao12ve" path="res://scenes/gun.tscn" id="20_60mlk"]
 [ext_resource type="Script" uid="uid://drfg2ice1evhj" path="res://scripts/components/StatusManager.cs" id="20_i4ail"]
+[ext_resource type="Script" uid="uid://n73oq6hwkf6c" path="res://scripts/components/HitShakeComponent.cs" id="22_a38lo"]
 
 [sub_resource type="Resource" id="Resource_ocgqw"]
 script = ExtResource("2_a38lo")
@@ -448,3 +449,8 @@ vertical_alignment = 1
 script = ExtResource("20_i4ail")
 Root = NodePath("..")
 metadata/_custom_type_script = "uid://drfg2ice1evhj"
+
+[node name="HitShakeComponent" type="Node" parent="." unique_id=1135625679 node_paths=PackedStringArray("HealthComponent")]
+script = ExtResource("22_a38lo")
+HealthComponent = NodePath("../HealthComponent")
+metadata/_custom_type_script = "uid://n73oq6hwkf6c"

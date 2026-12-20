@@ -15,6 +15,7 @@ namespace SurvivorsGame
                 Type t when t == typeof(GameSaveData) => "user://savegame.json",
                 Type t when t == typeof(UpgradeSaveData) => "user://upgrades.json",
                 Type t when t == typeof(KeybindSaveData) => "user://keybinds.json",
+                Type t when t == typeof(SettingsSaveData) => "user://settings.json",
                 _ => throw new InvalidOperationException("")
             };
         }
@@ -275,6 +276,15 @@ namespace SurvivorsGame
         public Dictionary<string, SavedInput> Bindings { get; set; } = new();
     }
 
+    public class SettingsSaveData
+    {
+        public bool AutoPause { get; set; } = true;
+        public bool ScreenShake { get; set; } = true;
+        public bool DamageNumbers { get; set; } = true;
+        public bool? FullScreen { get; set; }
+        public bool? Vsync { get; set; }
+    }
+
     public class SavedInput
     {
         public bool IsMouse { get; set; }
@@ -290,6 +300,7 @@ namespace SurvivorsGame
     [JsonSerializable(typeof(GameSaveData))]
     [JsonSerializable(typeof(UpgradeSaveData))]
     [JsonSerializable(typeof(KeybindSaveData))]
+    [JsonSerializable(typeof(SettingsSaveData))]
     internal partial class SaveJsonContext : JsonSerializerContext
     {
     }

@@ -38,7 +38,8 @@ namespace SurvivorsGame
 
         private void DisplayDamage(Attack attackData)
         {
-            if (!IsInstanceValid(this)
+            if (!GameSettings.DamageNumbers
+                || !IsInstanceValid(this)
                 || _damageLabelScene == null
                 || GetTree().CurrentScene == null)
             {

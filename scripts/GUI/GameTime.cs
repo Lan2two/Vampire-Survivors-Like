@@ -9,7 +9,7 @@ namespace SurvivorsGame
         private Label _timeLabel;
         private Timer _gameTimer;
 
-        public static Action<string> GameDurationTimeout;
+        public static event Action<string> GameDurationTimeout;
 
         public override void _Ready()
         {

@@ -38,7 +38,7 @@ namespace SurvivorsGame
 
         public bool IsActive { get; private set; }
         public Action<Enemy> ReturnToPool { get; set; }
-        public static Action AliveUpdate { get; set; }
+        public static event Action AliveUpdate;
 
         private uint _defaultLayer;
         private uint _defaultMask;

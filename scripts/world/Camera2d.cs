@@ -44,8 +44,7 @@ namespace SurvivorsGame
 
         public void AddTrauma(float amount)
         {
-            GD.Print(amount);
-            if (ShakeScale < 0f || amount <= 0f) return;
+            if (!GameSettings.ScreenShake || ShakeScale <= 0f || amount <= 0f) return;
 
             float target = Mathf.Min(_trauma + amount * ShakeScale, MaxTrauma);
             _trauma = Mathf.Max(_trauma, target);

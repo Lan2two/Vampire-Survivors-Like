@@ -61,7 +61,7 @@ namespace SurvivorsGame
 
         public override void _Notification(int what)
         {
-            if (!PauseOnFocusLoss) return;
+            if (!PauseOnFocusLoss || !GameSettings.AutoPause) return;
             if (what == NotificationApplicationFocusOut || what == NotificationWMWindowFocusOut)
             {
                 AutoPause();
