@@ -1,6 +1,7 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using Godot.Collections;
 
     [GlobalClass]
     public partial class ProjectileData : WeaponBase, IDamageDealing
@@ -58,6 +59,7 @@ namespace SurvivorsGame
 
         [ExportGroup("Other")]
         [Export] public int MaskLayer { get; set; } = -1;
+        [Export] public Array<float> ExtraShootPoints { get; set; } = new();
 
         public override StatModifier GetStat(string statName) => statName switch
         {
@@ -76,7 +78,9 @@ namespace SurvivorsGame
 
         public ProjectileData Clone()
         {
-            return (ProjectileData)Duplicate(true);
+            ProjectileData clone = (ProjectileData)Duplicate(true);
+            clone.ExtraShootPoints = [.. ExtraShootPoints ?? new Array<float>()];
+            return clone;
         }
     }
 }

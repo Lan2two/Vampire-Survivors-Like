@@ -26,6 +26,7 @@ BurstIntervalBase = 0.3
 LauncherTexture = SubResource("AtlasTexture_hy8r5")
 BulletModulate = Color(0.94, 0.0564, 0.07112644, 1)
 MaskLayer = 3
+ExtraShootPoints = Array[float]([45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0])
 WeaponVisualScene = ExtResource("4_rdoy6")
 DamageBase = 5.0
 KnockbackBase = 20.0
@@ -47,7 +48,6 @@ script = ExtResource("8_yafy4")
 StartingConfig = SubResource("Resource_nuatd")
 Targeting = SubResource("Resource_wrm80")
 FirePattern = SubResource("Resource_wjec0")
-ExtraShootPoints = Array[float]([45.0, 90.0, 135.0, 180.0, 225.0, 270.0, 315.0])
 UpgradeBinding = SubResource("Resource_4yp70")
 
 [resource]

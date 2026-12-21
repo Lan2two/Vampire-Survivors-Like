@@ -145,8 +145,8 @@ namespace SurvivorsGame
             ProjectileData source = ResolveSourceConfig();
             if (source == null || !ValidateDependencies(source)) return;
 
-            SyncShootPoints();
             ApplyStartingConfig(source);
+            SyncShootPoints();
             UpdateCooldown(_baseConfig);
             SyncUpgradeBinding();
 
@@ -218,7 +218,7 @@ namespace SurvivorsGame
             _activeShootPoints.Clear();
             _activeShootPoints.AddRange(_baseShootPoints);
 
-            Array<float> extra = AttackLauncherData?.ExtraShootPoints;
+            Array<float> extra = _ctx.ActiveConfig?.ExtraShootPoints;
             if (extra == null || extra.Count == 0) return;
 
             while (_extraShootPointPool.Count < extra.Count)
@@ -231,7 +231,7 @@ namespace SurvivorsGame
             Vector2 origin = _baseShootPoints.Count > 0 ? _baseShootPoints[0].GlobalPosition : _weaponPivot.GlobalPosition;
             for (int i = 0; i < extra.Count; i++)
             {
-                _extraShootPointPool[i].Rotation = extra[i];
+                _extraShootPointPool[i].Rotation = Mathf.DegToRad(extra[i]);
                 _extraShootPointPool[i].GlobalPosition = origin;
                 _activeShootPoints.Add(_extraShootPointPool[i]);
             }
@@ -342,6 +342,7 @@ namespace SurvivorsGame
                     DetectionRange.Radius = _ctx.ActiveConfig.GetStat("DetectionRange").CalculateFinal();
                 }
                 UpdateCooldown(_ctx.ActiveConfig);
+                SyncShootPoints();
             }
         }
 
