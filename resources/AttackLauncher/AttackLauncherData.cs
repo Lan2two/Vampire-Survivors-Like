@@ -10,7 +10,6 @@ namespace SurvivorsGame
         [Export] public ProjectileData StartingConfig { get; set; }
         [Export] public TargetingBehavior Targeting { get; set; }
         [Export] public FirePattern FirePattern { get; set; }
-        [Export] public Array<float> ExtraShootPoints { get; set; } = new();
         [Export] public UpgradeBinding UpgradeBinding { get; set; }
         [Export] public bool FollowNode { get; set; } = false;
         [Export] public NodePath FollowNodePath { get; set; } = new NodePath();
