@@ -5,8 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileFireRateStrategy : Strategy
     {
-        [Export] private float UpgradeCooldown { get; set; } = 15f;
-        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
+        [Export] private float UpgradeCooldown { get; set; } = 5f;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Percentage;
 
         public ProjectileFireRateStrategy()
         {

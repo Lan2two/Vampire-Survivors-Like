@@ -38,9 +38,12 @@
 [ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Frozen.cs" id="28_7tmnl"]
 [ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="29_27n0u"]
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="29_fuvlu"]
+[ext_resource type="Resource" uid="uid://bvd2ur0wwgla7" path="res://resources/CompositeUpgrades/NimbleHands.tres" id="30_nvp4l"]
 [ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="33_7tmnl"]
 [ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="35_mmorv"]
+[ext_resource type="Script" uid="uid://b8i8o88nqd0gq" path="res://resources/Evolutions/EvolutionRecipe.cs" id="37_du5ok"]
 [ext_resource type="Script" uid="uid://cmfbr08yiy67l" path="res://scripts/GUI/EnemyCounter.cs" id="38_qxvih"]
+[ext_resource type="Resource" uid="uid://bqhdchowkykg6" path="res://resources/Evolutions/BladeStormRecipe.tres" id="39_nvp4l"]
 [ext_resource type="Script" uid="uid://dirnjbnfvqra8" path="res://scripts/GUI/PauseMenu.cs" id="42_du5ok"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7tmnl"]
@@ -155,7 +158,7 @@ TickDamage = 1.0
 AccelMultiplier = 0.8
 metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
 
-[sub_resource type="Resource" id="Resource_q1xwu"]
+[sub_resource type="Resource" id="Resource_chqyv"]
 script = ExtResource("33_7tmnl")
 Effect = SubResource("Resource_on3ir")
 ItemName = "Lightning Shot"
@@ -184,7 +187,7 @@ ItemName = "Luck"
 ItemDescription = "100% Crits"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"
 
-[sub_resource type="Resource" id="Resource_27n0u"]
+[sub_resource type="Resource" id="Resource_3eva0"]
 script = ExtResource("27_h5tib")
 MaxStackSize = 10
 metadata/_custom_type_script = "uid://dd4asm4opckmw"
@@ -506,13 +509,13 @@ scale = Vector2(0.5, 0.5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("4_shsct")
 CommonTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_n7bdd"), SubResource("Resource_yy1yx"), SubResource("Resource_qxvih"), SubResource("Resource_h5tib"), SubResource("Resource_ahuxd"), SubResource("Resource_mmorv"), SubResource("Resource_7tmnl")])
-RareTable = Array[ExtResource("11_pn61u")]([ExtResource("22_yy1yx"), ExtResource("23_h5tib"), ExtResource("24_ahuxd"), ExtResource("23_fuvlu"), SubResource("Resource_du5ok"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_4q0sy")])
-EpicTable = Array[ExtResource("11_pn61u")]([ExtResource("25_mmorv"), ExtResource("26_7tmnl"), ExtResource("27_du5ok"), SubResource("Resource_qhe36"), SubResource("Resource_q1xwu")])
-LegendaryTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_4xlrl"), SubResource("Resource_27n0u")])
-CommonWeight = 75.0
-RareWeight = 15.0
-EpicWeight = 5.0
-LegendaryWeight = 0.5
+RareTable = Array[ExtResource("11_pn61u")]([ExtResource("22_yy1yx"), ExtResource("23_h5tib"), ExtResource("24_ahuxd"), ExtResource("23_fuvlu"), SubResource("Resource_du5ok"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_4q0sy"), ExtResource("30_nvp4l")])
+EpicTable = Array[ExtResource("11_pn61u")]([ExtResource("25_mmorv"), ExtResource("26_7tmnl"), ExtResource("27_du5ok"), SubResource("Resource_qhe36"), SubResource("Resource_chqyv")])
+LegendaryTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_4xlrl"), SubResource("Resource_3eva0")])
+CommonWeight = 0.0
+EpicWeight = 0.0
+LegendaryWeight = 0.0
+EvolutionRecipes = Array[ExtResource("37_du5ok")]([ExtResource("39_nvp4l")])
 XpBar = NodePath("../XpBar")
 Button = ExtResource("29_fuvlu")
 metadata/_edit_use_anchors_ = true

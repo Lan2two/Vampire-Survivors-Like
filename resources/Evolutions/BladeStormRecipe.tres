@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="EvolutionRecipe" format=3 uid="uid://bqhdchowkykg6"]
+
+[ext_resource type="Resource" uid="uid://47bdockur6jx" path="res://resources/CompositeUpgrades/Knives.tres" id="1_by575"]
+[ext_resource type="Resource" uid="uid://bvd2ur0wwgla7" path="res://resources/CompositeUpgrades/NimbleHands.tres" id="2_f4cs2"]
+[ext_resource type="Resource" uid="uid://bmroxrrsxuoou" path="res://resources/Evolutions/BladeStorm.tres" id="4_o6ume"]
+[ext_resource type="Script" uid="uid://b8i8o88nqd0gq" path="res://resources/Evolutions/EvolutionRecipe.cs" id="5_bh5np"]
+
+[resource]
+script = ExtResource("5_bh5np")
+BaseUpgrade = ExtResource("1_by575")
+Catalyst = ExtResource("2_f4cs2")
+Result = ExtResource("4_o6ume")
+metadata/_custom_type_script = "uid://b8i8o88nqd0gq"

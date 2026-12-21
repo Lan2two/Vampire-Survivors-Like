@@ -22,10 +22,13 @@ namespace SurvivorsGame
         [Export] private Array<Strategy> EpicTable { get; set; } = new();
         [Export] private Array<Strategy> LegendaryTable { get; set; } = new();
 
-        [Export] private float CommonWeight { get; set; } = 60;
-        [Export] private float RareWeight { get; set; } = 25;
-        [Export] private float EpicWeight { get; set; } = 12;
-        [Export] private float LegendaryWeight { get; set; } = 3;
+        [Export] private float CommonWeight { get; set; } = 75;
+        [Export] private float RareWeight { get; set; } = 15;
+        [Export] private float EpicWeight { get; set; } = 5;
+        [Export] private float LegendaryWeight { get; set; } = 0.5f;
+
+        [ExportGroup("Evolutions")]
+        [Export] private Array<EvolutionRecipe> EvolutionRecipes { get; set; } = new();
 
         [ExportGroup("Settings")]
         [Export] public int StartingRerolls { get; set; } = 0;
@@ -56,11 +59,12 @@ namespace SurvivorsGame
         {
             public Rarity RarityType;
             public Strategy SelectedStrategy;
+            public bool IsEvolution;
         }
 
         public override void _Ready()
         {
-            var player = this.GetPlayer();
+            Player player = this.GetPlayer();
             if (player != null)
             {
                 _inventory = player.InventoryManager;
@@ -192,11 +196,38 @@ namespace SurvivorsGame
             float totalWeight = CommonWeight + RareWeight + EpicWeight + LegendaryWeight;
             HashSet<Strategy> pickedThisRoll = new();
 
+            List<EvolutionRecipe> readyEvolutions = new();
+            foreach (EvolutionRecipe recipe in EvolutionRecipes)
+            {
+                if (recipe != null && recipe.IsAvailable(_inventory))
+                {
+                    readyEvolutions.Add(recipe);
+                }
+            }
+            int nextEvolution = 0;
+
             for (int i = 0; i < ActiveButtons.Count; i++)
             {
                 CustomButton btn = ActiveButtons[i];
                 btn.GrabFocus();
                 btn.ReleaseFocus();
+
+                if (nextEvolution < readyEvolutions.Count && (ActiveButtons.Count == 1 || i < ActiveButtons.Count - 1))
+                {
+                    Strategy evolved = readyEvolutions[nextEvolution++].Result;
+                    btn.SetShader(Colors.Black, Colors.Goldenrod, 0.1f, true);
+                    btn.Visible = true;
+                    ActiveUpgrades.Add(new UpgradeChoiceData
+                    {
+                        RarityType = Rarity.Legendary,
+                        SelectedStrategy = evolved,
+                        IsEvolution = true
+                    });
+                    btn.Icon = evolved.ItemIcon;
+                    btn.Text = $"{evolved.ItemName}\n{evolved.GetDescription()}";
+                    continue;
+                }
+
                 Array<Strategy> table;
                 Rarity rarity = Rarity.Common;
                 Strategy randStrategy = null;
@@ -288,6 +319,13 @@ namespace SurvivorsGame
             if (i < 0 || i >= ActiveUpgrades.Count) return;
 
             Strategy chosenUpgrade = ActiveUpgrades[i].SelectedStrategy;
+
+            if (ActiveUpgrades[i].IsEvolution)
+            {
+                _inventory?.AddItem(chosenUpgrade);
+                return;
+            }
+
             chosenUpgrade.Count++;
 
             if (_inventory != null)
