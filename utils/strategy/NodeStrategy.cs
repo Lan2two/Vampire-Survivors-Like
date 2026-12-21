@@ -10,6 +10,7 @@ namespace SurvivorsGame
     {
         private PackedScene _packedScene;
         private readonly System.Collections.Generic.Dictionary<ulong, List<Node2D>> _sceneInstancesByNode = new();
+        private static readonly System.Collections.Generic.Dictionary<(ulong node, string scene), Node2D> SharedInstances = new();
 
         [Export] private Dictionary SubsceneData { get; set; } = new();
 
@@ -60,12 +61,62 @@ namespace SurvivorsGame
 
         private void ApplyUniqueStackScenes(Node node)
         {
-            EnsureSceneInstanceCount(node, Mathf.Max(1, Count));
+            EnsureSceneInstanceCount(node, 1);
         }
 
         private void ApplySingleScene(Node node)
         {
-            EnsureSceneInstanceCount(node, 1);
+            PruneSharedInstances();
+
+            (ulong, string) key = (node.GetInstanceId(), SceneKey());
+
+            if (SharedInstances.TryGetValue(key, out Node2D existing)
+                && IsInstanceValid(existing)
+                && existing.GetParent() == node)
+            {
+                return;
+            }
+
+            SharedInstances[key] = CreateSceneInstance(node);
+        }
+
+        private string SceneKey()
+        {
+            return string.IsNullOrEmpty(_packedScene.ResourcePath)
+                ? _packedScene.GetInstanceId().ToString()
+                : _packedScene.ResourcePath;
+        }
+
+        private static void PruneSharedInstances()
+        {
+            List<(ulong, string)> stale = null;
+            foreach (KeyValuePair<(ulong node, string scene), Node2D> entry in SharedInstances)
+            {
+                if (!IsInstanceValid(entry.Value))
+                {
+                    stale ??= new List<(ulong, string)>();
+                    stale.Add(entry.Key);
+                }
+            }
+
+            if (stale == null) return;
+            foreach ((ulong, string) key in stale)
+            {
+                SharedInstances.Remove(key);
+            }
+        }
+
+        private Node2D CreateSceneInstance(Node node)
+        {
+            Node2D sceneInstance = _packedScene.Instantiate<Node2D>();
+            foreach (Variant key in SubsceneData.Keys)
+            {
+                string propName = key.AsString();
+                sceneInstance.Set(propName, SubsceneData[propName]);
+            }
+
+            node.AddChild(sceneInstance);
+            return sceneInstance;
         }
 
         private void EnsureSceneInstanceCount(Node node, int desiredCount)
@@ -82,15 +133,7 @@ namespace SurvivorsGame
 
             while (sceneInstances.Count < desiredCount)
             {
-                Node2D sceneInstance = _packedScene.Instantiate<Node2D>();
-                foreach (var key in SubsceneData.Keys)
-                {
-                    string propName = key.AsString();
-                    sceneInstance.Set(propName, SubsceneData[propName]);
-                }
-
-                node.AddChild(sceneInstance);
-                sceneInstances.Add(sceneInstance);
+                sceneInstances.Add(CreateSceneInstance(node));
             }
         }
 
