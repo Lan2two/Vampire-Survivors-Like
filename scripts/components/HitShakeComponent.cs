@@ -8,7 +8,7 @@ namespace SurvivorsGame
         [Export] private HealthComponent HealthComponent { get; set; }
 
         [ExportGroup("Rate Limit")]
-        [Export] private float Cooldown { get; set; } = 0.6f;
+        [Export] private float Cooldown { get; set; } = 0.2f;
         [Export] private float ResetAfter { get; set; } = 0.8f;
 
         [ExportGroup("Strength")]
