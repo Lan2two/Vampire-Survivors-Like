@@ -1,8 +1,7 @@
-[gd_resource type="Resource" script_class="ProjectileData" format=3 uid="uid://kg8q360m1k27"]
+[gd_resource type="Resource" format=3 uid="uid://kg8q360m1k27"]
 
 [ext_resource type="PackedScene" uid="uid://ctimmj2y00cr4" path="res://scenes/MeleeSwing.tscn" id="1_qdglf"]
 [ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="2_g48tn"]
-[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_mf8n1"]
 [ext_resource type="PackedScene" uid="uid://u3i2pnm8ccrf" path="res://scenes/MeleeWeapon.tscn" id="4_v61i2"]
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="5_s86m3"]
 

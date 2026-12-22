@@ -1,7 +1,5 @@
-[gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://bvd2ur0wwgla7"]
+[gd_resource type="Resource" format=3 uid="uid://bvd2ur0wwgla7"]
 
-[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_sqm73"]
-[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_nqf8g"]
 [ext_resource type="Script" uid="uid://oqh36h4jc3jy" path="res://utils/strategy/ProjectileFireRateStrategy.cs" id="3_1n2fq"]
 [ext_resource type="Script" uid="uid://chck2eeaeerer" path="res://utils/strategy/MeleeSwingSpeedStrategy.cs" id="4_bxdo3"]
 [ext_resource type="Script" uid="uid://dhp8m7anvq1lh" path="res://utils/strategy/CompositeStrategy.cs" id="5_n6hsf"]
@@ -27,7 +25,7 @@ metadata/_custom_type_script = "uid://chck2eeaeerer"
 
 [resource]
 script = ExtResource("5_n6hsf")
-Children = Array[ExtResource("1_sqm73")]([SubResource("Resource_k52m1"), SubResource("Resource_2jdyx"), SubResource("Resource_q1xwu")])
+Children = [SubResource("Resource_k52m1"), SubResource("Resource_2jdyx"), SubResource("Resource_q1xwu")]
 ItemName = "Nimble Hands"
 ItemDescription = "All weapons attack 2% faster"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"
