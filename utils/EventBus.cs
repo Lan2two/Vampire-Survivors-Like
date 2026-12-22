@@ -16,6 +16,10 @@ namespace SurvivorsGame
         public static event Action KnivesUpgrade;
         public static event Action AbsorbableUpgrade;
         public static event Action ShopUpgrade;
+        public static event Action EntityDamaged;
+        public static event Action EntityDied;
+        public static event Action LootDropped;
+        public static event Action LevelUp;
 
         [Conditional("DEBUG")]
         private static void Log(string message) => GD.Print(message);
@@ -29,12 +33,37 @@ namespace SurvivorsGame
         public static void InvokeCameraShake(float trauma)
         {
             ShakeCameraEvent?.Invoke(trauma);
+            Log("Camera Shake event invoked");
         }
 
         public static void InvokeSlash()
         {
             WorldSlashEvent?.Invoke();
             Log("World Slash event invoked");
+        }
+
+        public static void InvokeEntityDamage()
+        {
+            EntityDamaged?.Invoke();
+            Log("Entity Damage event invoked");
+        }
+
+        public static void InvokeEntityDeath()
+        {
+            EntityDied?.Invoke();
+            Log("Entity Death event invoked");
+        }
+
+        public static void InvokeLootDropped()
+        {
+            LootDropped?.Invoke();
+            Log("Loot Drop event invoked");
+        }
+
+        public static void InvokeLevelUp()
+        {
+            LevelUp?.Invoke();
+            Log("Level Up event invoked");
         }
 
         public static void InvokeUpgrades(Strategy strategy)
