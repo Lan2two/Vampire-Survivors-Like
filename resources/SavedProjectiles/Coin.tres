@@ -13,7 +13,7 @@ region = Rect2(0, 0, 16.60905, 16)
 [resource]
 script = ExtResource("5_s86m3")
 SpeedBase = 0.0
-PierceCountBase = 3.0
+PierceCountBase = 10.0
 AttackScene = ExtResource("1_qdglf")
 WeaponVisualScene = ExtResource("4_v61i2")
 KnockbackBase = 75.0

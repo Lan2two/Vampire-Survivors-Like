@@ -31,7 +31,7 @@ shader_parameter/progress = 0.0
 shader_parameter/erosion = 0.150000007125
 shader_parameter/noise_tiling = Vector2(2, 2)
 shader_parameter/core_intensity = 3.0
-shader_parameter/core_threshold = 0.10000000475
+shader_parameter/core_threshold = 0.150000007125
 
 [sub_resource type="Gradient" id="Gradient_wnpim"]
 colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
@@ -39,9 +39,8 @@ colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_g48tn"]
 gradient = SubResource("Gradient_wnpim")
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_t7crx"]
-radius = 4.949748
-height = 25.60007
+[sub_resource type="CircleShape2D" id="CircleShape2D_dikwq"]
+radius = 12.474762
 
 [sub_resource type="Animation" id="Animation_26aoe"]
 length = 0.6333333
@@ -96,7 +95,7 @@ tracks/3/keys = {
 
 [sub_resource type="Animation" id="Animation_t7crx"]
 resource_name = "attack"
-length = 0.5
+length = 0.6
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -116,10 +115,10 @@ tracks/1/path = NodePath("Sprite2D:material:shader_parameter/erosion")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.1, 0.5),
+"times": PackedFloat32Array(0, 0.2, 0.6),
 "transitions": PackedFloat32Array(1, 1, 1),
 "update": 0,
-"values": [0.150000007125, 0.150000007125, 1.0]
+"values": [0.150000007125, 0.400000019, 1.0]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -140,7 +139,7 @@ tracks/3/path = NodePath("AttackComponent/CollisionShape2D:disabled")
 tracks/3/interp = 1
 tracks/3/loop_wrap = true
 tracks/3/keys = {
-"times": PackedFloat32Array(0, 0.32),
+"times": PackedFloat32Array(0, 0.33),
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [false, true]
@@ -170,7 +169,7 @@ DamageInterval = 0.2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackComponent" unique_id=1608435280]
 position = Vector2(0, -15)
-shape = SubResource("CapsuleShape2D_t7crx")
+shape = SubResource("CircleShape2D_dikwq")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=838574203]
 libraries/ = SubResource("AnimationLibrary_26aoe")
