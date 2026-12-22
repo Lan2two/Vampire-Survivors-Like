@@ -32,8 +32,9 @@ script = ExtResource("1_launcher")
 AttackLauncherData = SubResource("Resource_launcher_data")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=630171864]
-position = Vector2(8, -12)
-rotation = -0.7853982
+position = Vector2(0, -25)
+rotation = -1.5707964
+scale = Vector2(1.2, 1.2)
 texture = ExtResource("3_coin")
 hframes = 12
 

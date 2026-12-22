@@ -1,6 +1,8 @@
-[gd_resource type="Resource" format=3 uid="uid://csx2yq27dolrr"]
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://csx2yq27dolrr"]
 
 [ext_resource type="Script" uid="uid://didq5tqipnsc" path="res://resources/AttackLauncher/FirePattern/BurstSpreadPattern.cs" id="1_eveij"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_eveij"]
+[ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_a08f2"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="4_rdoy6"]
 [ext_resource type="Script" uid="uid://de57a3gqbkhhn" path="res://resources/ProjectileData.cs" id="5_w0ee3"]
 [ext_resource type="Script" uid="uid://dq1ie61t0r2iy" path="res://resources/AttackLauncher/TargetingBehavior/TargetClosest.cs" id="6_gy5i2"]

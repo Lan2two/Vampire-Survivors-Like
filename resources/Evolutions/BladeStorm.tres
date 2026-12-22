@@ -1,5 +1,7 @@
-[gd_resource type="Resource" format=3 uid="uid://bmroxrrsxuoou"]
+[gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://bmroxrrsxuoou"]
 
+[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_aqulc"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_bm064"]
 [ext_resource type="Script" uid="uid://cy8djt3fj5e0h" path="res://utils/strategy/ProjectileDamageStrategy.cs" id="3_aqulc"]
 [ext_resource type="Script" uid="uid://bbhbxariivqbp" path="res://utils/strategy/ProjectileBurstStrategy.cs" id="4_bm064"]
 [ext_resource type="Script" uid="uid://cbifaria4lqs3" path="res://utils/strategy/ProjectilePierceStrategy.cs" id="5_sdx4k"]
@@ -54,7 +56,7 @@ metadata/_custom_type_script = "uid://dvgounn1leqxm"
 
 [resource]
 script = ExtResource("8_kny8o")
-Children = [SubResource("Resource_k52m1"), SubResource("Resource_e837n"), SubResource("Resource_2jdyx"), SubResource("Resource_gpb48"), SubResource("Resource_chqyv"), SubResource("Resource_fdj7h"), SubResource("Resource_d8h7f")]
+Children = Array[ExtResource("1_aqulc")]([SubResource("Resource_k52m1"), SubResource("Resource_e837n"), SubResource("Resource_2jdyx"), SubResource("Resource_gpb48"), SubResource("Resource_chqyv"), SubResource("Resource_fdj7h"), SubResource("Resource_d8h7f")])
 ItemName = "Blade Storm"
 ItemDescription = "Knives evolved: More knives, damage, range, and faster throwing"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"

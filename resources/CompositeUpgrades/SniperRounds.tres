@@ -1,5 +1,7 @@
-[gd_resource type="Resource" format=3 uid="uid://druojo5qxunbl"]
+[gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://druojo5qxunbl"]
 
+[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_c3ste"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_c65qr"]
 [ext_resource type="Script" uid="uid://bsi06qlqgp2au" path="res://utils/strategy/ProjectileCritDamageStrategy.cs" id="3_51p4r"]
 [ext_resource type="Script" uid="uid://cy8djt3fj5e0h" path="res://utils/strategy/ProjectileDamageStrategy.cs" id="4_uvt5a"]
 [ext_resource type="Script" uid="uid://oqh36h4jc3jy" path="res://utils/strategy/ProjectileFireRateStrategy.cs" id="5_d2ptd"]
@@ -36,7 +38,7 @@ metadata/_custom_type_script = "uid://dw7ks12r5a3ff"
 
 [resource]
 script = ExtResource("8_u51sn")
-Children = [SubResource("Resource_uvt5a"), SubResource("Resource_d2ptd"), SubResource("Resource_seulx"), SubResource("Resource_c3ste"), SubResource("Resource_c65qr")]
+Children = Array[ExtResource("1_c3ste")]([SubResource("Resource_uvt5a"), SubResource("Resource_d2ptd"), SubResource("Resource_seulx"), SubResource("Resource_c3ste"), SubResource("Resource_c65qr")])
 MaxStackSize = 2
 ItemName = "Sniper Rounds"
 ItemDescription = "Big but slow gun"
