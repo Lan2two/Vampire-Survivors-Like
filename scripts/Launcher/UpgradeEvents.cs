@@ -1,16 +1,12 @@
 namespace SurvivorsGame
 {
-    using Godot;
     using System;
 
-    [GlobalClass]
-    public partial class UpgradeBinding : Resource
+    public static class UpgradeEvents
     {
-        [Export] public UpgradeType Type { get; set; }
-
-        public void Subscribe(Action callback)
+        public static void Subscribe(UpgradeType type, Action callback)
         {
-            switch (Type)
+            switch (type)
             {
                 case UpgradeType.None:
                     break;
@@ -26,9 +22,9 @@ namespace SurvivorsGame
             }
         }
 
-        public void Unsubscribe(Action callback)
+        public static void Unsubscribe(UpgradeType type, Action callback)
         {
-            switch (Type)
+            switch (type)
             {
                 case UpgradeType.None:
                     break;

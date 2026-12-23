@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ddryjghlaviy6"]
 
-[ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/items/AttackLauncher.cs" id="1_r6erp"]
+[ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/Launcher/AttackLauncher.cs" id="1_r6erp"]
 [ext_resource type="Resource" uid="uid://chmpvk2u7ljht" path="res://resources/SavedProjectiles/Knives.tres" id="2_r6erp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eb11s"]

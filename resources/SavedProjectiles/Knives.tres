@@ -5,7 +5,6 @@
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_qw1so"]
 [ext_resource type="Script" uid="uid://cqi17xta5jvpb" path="res://resources/Statuses/StatusEffect.cs" id="3_jlllq"]
 [ext_resource type="PackedScene" uid="uid://d1ufo1hep2ntf" path="res://scenes/bullet.tscn" id="3_xj7sh"]
-[ext_resource type="Script" uid="uid://dleiur78lum64" path="res://resources/UpgradeBinding.cs" id="5_xj7sh"]
 [ext_resource type="Script" uid="uid://dq1ie61t0r2iy" path="res://resources/AttackLauncher/TargetingBehavior/TargetClosest.cs" id="6_jlllq"]
 [ext_resource type="Script" uid="uid://bsycvhshmmbq1" path="res://resources/AttackLauncher/AttackLauncherData.cs" id="6_xp5tm"]
 
@@ -33,14 +32,9 @@ metadata/_custom_type_script = "uid://de57a3gqbkhhn"
 script = ExtResource("6_jlllq")
 metadata/_custom_type_script = "uid://dq1ie61t0r2iy"
 
-[sub_resource type="Resource" id="Resource_6b133"]
-script = ExtResource("5_xj7sh")
-Type = 2
-metadata/_custom_type_script = "uid://dleiur78lum64"
-
 [resource]
 script = ExtResource("6_xp5tm")
 StartingConfig = SubResource("Resource_cpxnh")
+UpgradeType = 2
 Targeting = SubResource("Resource_7p3oe")
 FirePattern = SubResource("Resource_d5rnw")
-UpgradeBinding = SubResource("Resource_6b133")

@@ -83,7 +83,6 @@ namespace SurvivorsGame
             _rerollButton.Pressed += RerollButton;
             _skipButton.Pressed += SkipButton;
             GameScene.GameOverEvent += OnGameOver;
-            VisibilityChanged += SetReroll;
             XpBar.LevelUpEvent += DisplayUpgrades;
             EventBus.ShopUpgrade += OnUpgrade;
 
@@ -99,7 +98,6 @@ namespace SurvivorsGame
             if (_rerollButton != null) _rerollButton.Pressed -= RerollButton;
             if (_skipButton != null) _skipButton.Pressed -= SkipButton;
             GameScene.GameOverEvent -= OnGameOver;
-            VisibilityChanged -= SetReroll;
             if (XpBar != null) XpBar.LevelUpEvent -= DisplayUpgrades;
             EventBus.ShopUpgrade -= OnUpgrade;
             UnbindButtonEvents();
@@ -179,6 +177,7 @@ namespace SurvivorsGame
                 AddButton();
             }
 
+            SetReroll();
             RandUpgrade();
 
             this.PopTween(ref _popTween);

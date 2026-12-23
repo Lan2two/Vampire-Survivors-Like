@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cwdcoscao12ve"]
 
-[ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/items/AttackLauncher.cs" id="1_x77fm"]
+[ext_resource type="Script" uid="uid://bmdmdnv7del8c" path="res://scripts/Launcher/AttackLauncher.cs" id="1_x77fm"]
 [ext_resource type="Resource" uid="uid://cxm37v3p0vjcf" path="res://resources/SavedProjectiles/Gun.tres" id="3_qd4js"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="4_bmp1f"]
 

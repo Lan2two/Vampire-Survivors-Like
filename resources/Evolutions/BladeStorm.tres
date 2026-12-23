@@ -10,6 +10,8 @@
 [ext_resource type="Script" uid="uid://c7qrmqhpwuu02" path="res://utils/strategy/ProjectileShootPointStrategy.cs" id="8_d8h7f"]
 [ext_resource type="Script" uid="uid://dhp8m7anvq1lh" path="res://utils/strategy/CompositeStrategy.cs" id="8_kny8o"]
 [ext_resource type="Script" uid="uid://dvgounn1leqxm" path="res://utils/strategy/ProjectileBurstIntervalStrategy.cs" id="9_aqulc"]
+[ext_resource type="Script" uid="uid://dso6a0mvhtl3o" path="res://utils/strategy/ProjectileDetectionRangeStrategy.cs" id="10_bm064"]
+[ext_resource type="Script" uid="uid://cxijbyd0qif3" path="res://utils/strategy/ProjectileSpreadStrategy.cs" id="11_sdx4k"]
 
 [sub_resource type="Resource" id="Resource_k52m1"]
 script = ExtResource("3_aqulc")
@@ -43,7 +45,7 @@ metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_fdj7h"]
 script = ExtResource("8_d8h7f")
-ShootPoints = Array[float]([15.0, -15.0, 45.0, -45.0])
+ShootPoints = Array[float]([10.0, -10.0, 20.0, -20.0])
 UpgradeType = 2
 metadata/_custom_type_script = "uid://c7qrmqhpwuu02"
 
@@ -54,9 +56,20 @@ CalculationMode = 1
 UpgradeType = 2
 metadata/_custom_type_script = "uid://dvgounn1leqxm"
 
+[sub_resource type="Resource" id="Resource_nvp4l"]
+script = ExtResource("10_bm064")
+UpgradeDetectionRange = 50.0
+metadata/_custom_type_script = "uid://dso6a0mvhtl3o"
+
+[sub_resource type="Resource" id="Resource_bm064"]
+script = ExtResource("11_sdx4k")
+AddSpread = 20.0
+CalculationMode = 1
+metadata/_custom_type_script = "uid://cxijbyd0qif3"
+
 [resource]
 script = ExtResource("8_kny8o")
-Children = Array[ExtResource("1_aqulc")]([SubResource("Resource_k52m1"), SubResource("Resource_e837n"), SubResource("Resource_2jdyx"), SubResource("Resource_gpb48"), SubResource("Resource_chqyv"), SubResource("Resource_fdj7h"), SubResource("Resource_d8h7f")])
+Children = Array[ExtResource("1_aqulc")]([SubResource("Resource_k52m1"), SubResource("Resource_e837n"), SubResource("Resource_2jdyx"), SubResource("Resource_gpb48"), SubResource("Resource_chqyv"), SubResource("Resource_fdj7h"), SubResource("Resource_d8h7f"), SubResource("Resource_nvp4l"), SubResource("Resource_bm064")])
 ItemName = "Blade Storm"
 ItemDescription = "Knives evolved: More knives, damage, range, and faster throwing"
 metadata/_custom_type_script = "uid://dhp8m7anvq1lh"
