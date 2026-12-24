@@ -18,7 +18,7 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-SaveSystem="*uid://bved6ir5bfyx2"
+SaveSystem="*res://utils/Save/SaveSystem.cs"
 SceneLoader="*uid://rv0wgkrhdcmd"
 PoolManager="*uid://bniga0o4uw12g"
 
