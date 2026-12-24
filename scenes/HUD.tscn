@@ -6,7 +6,7 @@
 [ext_resource type="Script" uid="uid://buj4yudf04fqf" path="res://scripts/GUI/GameOverNode.cs" id="3_wi42t"]
 [ext_resource type="Script" uid="uid://dltf54yhruejt" path="res://scripts/GUI/XpBar.cs" id="3_womn8"]
 [ext_resource type="Script" uid="uid://baai0rxjneanb" path="res://scripts/GUI/UpgradesDisplay.cs" id="4_pn61u"]
-[ext_resource type="Script" uid="uid://ct7frsulq8spk" path="res://scripts/GUI/UpgradeMenu.cs" id="4_shsct"]
+[ext_resource type="Script" uid="uid://ct7frsulq8spk" path="res://scripts/GUI/UpgradeMenu/UpgradeMenu.cs" id="4_shsct"]
 [ext_resource type="StyleBox" uid="uid://dj2n76ooq0fsw" path="res://resources/On_Hover.tres" id="5_3xtru"]
 [ext_resource type="PackedScene" uid="uid://byx3jd4wok6sx" path="res://scenes/UpgradeRect.tscn" id="5_fuvlu"]
 [ext_resource type="Script" uid="uid://bagnvtmnb34fr" path="res://scripts/GUI/StatsDisplay.cs" id="6_rvumk"]
