@@ -45,8 +45,14 @@ namespace SurvivorsGame
         private float _baseRadius;
 
         private double _timer;
+        private Player _player;
+
+        private readonly List<CollisionShape2D> _shapes = new();
+        private readonly List<Area2D> _areas = new();
+        private readonly List<Node2D> _scaledChildren = new();
 
         public static readonly List<Enemy> ActiveEnemies = new();
+        private int _activeIndex = -1;
 
         public override void _Ready()
         {
@@ -81,11 +87,33 @@ namespace SurvivorsGame
                 AttackLauncher.Monitoring = false;
                 AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
             }
+
+            CacheChildren(this);
+            foreach (Node child in GetChildren())
+            {
+                if (child is Node2D node2D) _scaledChildren.Add(node2D);
+            }
+        }
+
+        private void CacheChildren(Node root)
+        {
+            foreach (Node child in root.GetChildren())
+            {
+                if (child is CollisionShape2D shape)
+                {
+                    _shapes.Add(shape);
+                }
+                else if (child is Area2D area)
+                {
+                    _areas.Add(area);
+                }
+                if (child.GetChildCount() > 0) CacheChildren(child);
+            }
         }
 
         public override void _ExitTree()
         {
-            ActiveEnemies.Remove(this);
+            UnregisterActive();
             if (HealthComponent != null) HealthComponent.FinalDamageEvent -= TrackDamage;
             if (IsActive) Alive--;
         }
@@ -103,6 +131,9 @@ namespace SurvivorsGame
             _timer -= delta;
             if (_timer > 0) return;
             _timer = 1;
+            if (!IsInstanceValid(_player)) _player = this.GetPlayer();
+            if (_player == null) return;
+
             if (GlobalPosition.DistanceSquaredTo(this.GetPlayer().GlobalPosition) > DespawnRadius * DespawnRadius)
             {
                 DespawnCounter++;
@@ -130,10 +161,7 @@ namespace SurvivorsGame
                 StateMachine?.Reset();
                 KnockbackComponent?.Reset();
                 HurtboxComponent?.Reset();
-                if (!ActiveEnemies.Contains(this))
-                {
-                    ActiveEnemies.Add(this);
-                }
+                RegisterActive();
             }
             else
             {
@@ -146,14 +174,14 @@ namespace SurvivorsGame
                 }
                 StatusManager?.ClearAll();
                 RemoveFromGroup("enemies");
-                ActiveEnemies.Remove(this);
+                UnregisterActive();
                 Monitorable = false;
                 CollisionLayer = 0;
                 CollisionMask = 0;
             }
 
             VelocityComponent?.Stop();
-            ToggleColliders(this, active);
+            ToggleColliders(active);
 
             if (active && AttackLauncher != null)
             {
@@ -161,26 +189,42 @@ namespace SurvivorsGame
             }
         }
 
-
-
-        private static void ToggleColliders(Node root, bool active)
+        private void RegisterActive()
         {
-            foreach (Node child in root.GetChildren())
+            if (_activeIndex >= 0) return;
+
+            _activeIndex = ActiveEnemies.Count;
+            ActiveEnemies.Add(this);
+        }
+
+        private void UnregisterActive()
+        {
+            if (_activeIndex < 0) return;
+
+            int last = ActiveEnemies.Count - 1;
+            Enemy moved = ActiveEnemies[last];
+            ActiveEnemies[_activeIndex] = moved;
+            moved._activeIndex = _activeIndex;
+            ActiveEnemies.RemoveAt(last);
+            _activeIndex = -1;
+        }
+
+        private void ToggleColliders(bool active)
+        {
+            foreach (CollisionShape2D shape in _shapes)
             {
-                if (child is CollisionShape2D shape)
-                {
-                    shape.Disabled = !active;
-                }
-                else if (child is Area2D area)
-                {
-                    area.Monitoring = active;
-                    area.Monitorable = area is AttackComponent ? false : active;
-                }
-                if (child.GetChildCount() > 0) ToggleColliders(child, active);
+                shape.Disabled = !active;
+            }
+
+            foreach (Area2D area in _areas)
+            {
+                area.Monitoring = active;
+                area.Monitorable = area is AttackComponent ? false : active;
             }
         }
 
-        public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f, float xpAmount = 2f, float scale = 1f, Color color = default, bool hasLauncher = false)
+        public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f,
+        float xpAmount = 2f, float scale = 1f, Color color = default, bool hasLauncher = false)
         {
             if (HealthComponent == null || VelocityComponent == null || AnimatedSprite == null) return;
 
@@ -195,26 +239,18 @@ namespace SurvivorsGame
 
             CurrentRadius = HurtboxRadius * safeScale;
 
-            if (hasLauncher)
+            if (AttackLauncher != null)
             {
-                AttackLauncher.Visible = true;
-                AttackLauncher.ProcessMode = ProcessModeEnum.Inherit;
-                AttackLauncher.Monitoring = true;
-                AttackLauncher.Reset();
-            }
-            else
-            {
-                AttackLauncher.Visible = false;
-                AttackLauncher.Monitoring = false;
-                AttackLauncher.ProcessMode = ProcessModeEnum.Disabled;
+                AttackLauncher.Visible = hasLauncher;
+                AttackLauncher.Monitoring = hasLauncher;
+                AttackLauncher.ProcessMode = hasLauncher ? ProcessModeEnum.Inherit : ProcessModeEnum.Disabled;
+                if (hasLauncher) AttackLauncher.Reset();
             }
 
-            foreach (Node child in GetChildren())
+            Vector2 scaleVector = new(safeScale, safeScale);
+            foreach (Node2D node2D in _scaledChildren)
             {
-                if (child is Node2D node2D)
-                {
-                    node2D.Scale = new Vector2(safeScale, safeScale);
-                }
+                node2D.Scale = scaleVector;
             }
         }
         private void TrackDamage(Attack attack) => Stats.CurrentData.DamageDealt += attack.Damage;
