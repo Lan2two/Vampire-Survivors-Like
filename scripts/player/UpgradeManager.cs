@@ -135,7 +135,7 @@ namespace SurvivorsGame
         {
             List<Strategy> loadedStrategies = new();
 
-            foreach (KeyValuePair<string, int> pair in SaveSystem.Load<UpgradeSaveData>().PurchasedUpgrades)
+            foreach (KeyValuePair<string, int> pair in SaveFile.Load<UpgradeSaveData>().PurchasedUpgrades)
             {
                 if (pair.Value <= 0) continue;
 

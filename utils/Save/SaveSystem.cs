@@ -40,14 +40,6 @@ namespace SurvivorsGame
             _autosaveTimer.Timeout += Stats.FlushToSave;
             AddChild(_autosaveTimer);
         }
-
-        internal static string GetSavePath<T>() => SaveFile.PathFor<T>();
-        public static bool Save<T>(T data) => SaveFile.Save(data);
-        public static T Load<T>() where T : new() => SaveFile.Load<T>();
-
-        public static bool SaveKeybinds() => KeybindStore.Save();
-        public static void LoadAndApplyKeybinds() => KeybindStore.LoadAndApply();
-        public static void ResetKeybinds() => KeybindStore.Reset();
     }
 
     public class GameSaveData

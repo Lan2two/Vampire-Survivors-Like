@@ -28,7 +28,7 @@ namespace SurvivorsGame
             _refundButton = GetNodeOrNull<Button>("%RefundButton");
             _checksContainer = GetNodeOrNull<ChecksContainer>("%ChecksContainer");
 
-            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            _upgradeSaveData = SaveFile.Load<UpgradeSaveData>();
 
             foreach (ShopItem item in _gridContainer.GetChildren())
             {
@@ -62,7 +62,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            _gameSaveData = SaveSystem.Load<GameSaveData>();
+            _gameSaveData = SaveFile.Load<GameSaveData>();
 
             if (_gameSaveData.Coins < _currentItem.Cost)
             {
@@ -70,7 +70,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            _upgradeSaveData = SaveFile.Load<UpgradeSaveData>();
             string upgradeKey = _currentItem.Strategy.ResourceFile;
             GD.Print($"path: {upgradeKey}");
             _upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
@@ -87,8 +87,8 @@ namespace SurvivorsGame
 
             _gameSaveData.Coins -= _currentItem.Cost;
 
-            SaveSystem.Save(_gameSaveData);
-            SaveSystem.Save(_upgradeSaveData);
+            SaveFile.Save(_gameSaveData);
+            SaveFile.Save(_upgradeSaveData);
         }
 
 
@@ -99,8 +99,8 @@ namespace SurvivorsGame
                 GD.PrintErr("Refund failed: Current item or strategy is null.");
                 return;
             }
-            _gameSaveData = SaveSystem.Load<GameSaveData>();
-            _upgradeSaveData = SaveSystem.Load<UpgradeSaveData>();
+            _gameSaveData = SaveFile.Load<GameSaveData>();
+            _upgradeSaveData = SaveFile.Load<UpgradeSaveData>();
             string upgradeKey = _currentItem.Strategy.ResourceFile;
             GD.Print($"path: {upgradeKey}");
             _upgradeSaveData.PurchasedUpgrades.TryGetValue(upgradeKey, out int currentCount);
@@ -114,8 +114,8 @@ namespace SurvivorsGame
             _upgradeSaveData.PurchasedUpgrades[upgradeKey] = 0;
             _checksContainer.ToggleAllBoxes(false);
 
-            SaveSystem.Save(_gameSaveData);
-            SaveSystem.Save(_upgradeSaveData);
+            SaveFile.Save(_gameSaveData);
+            SaveFile.Save(_upgradeSaveData);
         }
 
     }

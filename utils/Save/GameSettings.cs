@@ -51,9 +51,9 @@ namespace SurvivorsGame
         {
             _loaded = true;
 
-            string path = SaveSystem.GetSavePath<SettingsSaveData>();
+            string path = SaveFile.PathFor<SettingsSaveData>();
             bool fileFound = FileAccess.FileExists(path);
-            SettingsSaveData data = SaveSystem.Load<SettingsSaveData>();
+            SettingsSaveData data = SaveFile.Load<SettingsSaveData>();
 
             Current = new SettingsValues
             {
@@ -76,7 +76,7 @@ namespace SurvivorsGame
             Current = values.Clone();
             ApplyDisplay();
 
-            bool saved = SaveSystem.Save(new SettingsSaveData
+            bool saved = SaveFile.Save(new SettingsSaveData
             {
                 AutoPause = Current.AutoPause,
                 ScreenShake = Current.ScreenShake,

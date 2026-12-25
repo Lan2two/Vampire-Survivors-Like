@@ -57,7 +57,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            GameSaveData save = SaveSystem.Load<GameSaveData>();
+            GameSaveData save = SaveFile.Load<GameSaveData>();
             save.TotalSeconds += deltaSeconds;
             save.TotalKills += deltaKills;
             save.TotalDamageDealt += deltaDamageDealt;
@@ -67,7 +67,7 @@ namespace SurvivorsGame
             save.TotalTotalXp += deltaTotalXp;
             save.Coins += deltaCoins;
             save.TotalCoins += deltaCoins;
-            SaveSystem.Save(save);
+            SaveFile.Save(save);
 
             SavedData.Seconds += deltaSeconds;
             SavedData.EnemiesKilled += deltaKills;

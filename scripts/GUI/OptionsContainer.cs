@@ -93,7 +93,7 @@ namespace SurvivorsGame
                     return;
                 }
 
-                SaveSystem.LoadAndApplyKeybinds();
+                KeybindStore.LoadAndApply();
                 RefreshAllButtons();
                 _general?.Revert();
                 _saved = true;
@@ -111,7 +111,7 @@ namespace SurvivorsGame
             }
             else
             {
-                SaveSystem.ResetKeybinds();
+                KeybindStore.Reset();
                 RefreshAllButtons();
             }
 
@@ -121,7 +121,7 @@ namespace SurvivorsGame
 
         private void SaveButton()
         {
-            bool saved = SaveSystem.SaveKeybinds();
+            bool saved = KeybindStore.Save();
             if (_general != null)
             {
                 saved &= _general.Save();
