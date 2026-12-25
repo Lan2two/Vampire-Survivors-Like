@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileBounceStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Bouncy Rounds";
             ItemDescription = "Adds +1 to the amount of times bullets may bounce";
         }

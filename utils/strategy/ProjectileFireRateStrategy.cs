@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileFireRateStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Faster Shooting";
             ItemDescription = "The gun fires more often";
         }

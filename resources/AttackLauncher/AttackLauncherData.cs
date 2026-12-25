@@ -2,6 +2,7 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using Godot.Collections;
 
     public enum TargetingMode
     {
@@ -20,7 +21,7 @@ namespace SurvivorsGame
     {
         [ExportGroup("Weapon")]
         [Export] public ProjectileData StartingConfig { get; set; }
-        [Export] public UpgradeType UpgradeType { get; set; } = UpgradeType.None;
+        [Export] public Array<UpgradeTag> Tags { get; set; } = new();
 
         [ExportGroup("Behavior")]
         [Export] public TargetingBehavior Targeting { get; set; }

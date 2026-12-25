@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public MeleeSwingSpeedStrategy()
         {
-            UpgradeType = UpgradeType.Melee;
+            Tag = UpgradeTag.Melee;
             ItemName = "Fast Attacks";
             ItemDescription = "Melee swings faster";
         }

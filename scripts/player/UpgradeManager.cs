@@ -9,12 +9,18 @@ namespace SurvivorsGame
         public static UpgradeManager Instance { get; private set; }
         public InventoryManager InventoryManager;
 
-        private readonly Dictionary<UpgradeType, List<Strategy>> _strategiesByType = new();
+        private readonly Dictionary<UpgradeTag, List<Strategy>> _strategiesByType = new();
         public override void _Ready()
         {
             Instance = this;
             CallDeferred(MethodName.CallUpgrades);
         }
+
+        public override void _ExitTree()
+        {
+            if (Instance == this) Instance = null;
+        }
+
 
         public void RegisterUpgrade(Strategy strategy)
         {
@@ -22,10 +28,10 @@ namespace SurvivorsGame
 
             foreach (Strategy leaf in FlattenStrategy(strategy))
             {
-                if (!_strategiesByType.TryGetValue(leaf.UpgradeType, out List<Strategy> list))
+                if (!_strategiesByType.TryGetValue(leaf.Tag, out List<Strategy> list))
                 {
                     list = new List<Strategy>();
-                    _strategiesByType[leaf.UpgradeType] = list;
+                    _strategiesByType[leaf.Tag] = list;
                 }
                 list.Add(leaf);
             }
@@ -37,14 +43,35 @@ namespace SurvivorsGame
 
             foreach (Strategy leaf in FlattenStrategy(strategy))
             {
-                if (_strategiesByType.TryGetValue(leaf.UpgradeType, out List<Strategy> list))
+                if (_strategiesByType.TryGetValue(leaf.Tag, out List<Strategy> list))
                 {
                     list.Remove(leaf);
                 }
             }
         }
 
-        public void ApplyUpgrades(IUpgradable upgradable, UpgradeType targetType)
+        public void ApplyUpgrades(IUpgradable upgradable)
+        {
+            IReadOnlyList<UpgradeTag> types = upgradable?.UpgradeTags;
+            if (types == null) return;
+
+            for (int i = 0; i < types.Count; i++)
+            {
+                bool duplicate = false;
+                for (int j = 0; j < i; j++)
+                {
+                    if (types[j] == types[i])
+                    {
+                        duplicate = true;
+                        break;
+                    }
+                }
+
+                if (!duplicate) ApplyUpgrades(upgradable, types[i]);
+            }
+        }
+
+        public void ApplyUpgrades(IUpgradable upgradable, UpgradeTag targetType)
         {
             if (!_strategiesByType.TryGetValue(targetType, out List<Strategy> strategies)) return;
 
@@ -68,7 +95,7 @@ namespace SurvivorsGame
 
             if (strategy is CompositeStrategy composite)
             {
-                HashSet<UpgradeType> invokedTypes = new();
+                HashSet<UpgradeTag> invokedTypes = new();
                 foreach (Strategy leaf in FlattenStrategy(composite))
                 {
                     if (leaf is IEventUpgrade eventUpgrade)
@@ -76,7 +103,7 @@ namespace SurvivorsGame
                         eventUpgrade.ApplyUpgrade();
                     }
 
-                    if (invokedTypes.Add(leaf.UpgradeType))
+                    if (invokedTypes.Add(leaf.Tag))
                     {
                         EventBus.InvokeUpgrades(leaf);
                     }
@@ -120,9 +147,9 @@ namespace SurvivorsGame
         private bool ApplyStrategy(
             Strategy strategy,
             IUpgradable upgradable,
-            UpgradeType targetType)
+            UpgradeTag targetType)
         {
-            if (strategy == null || strategy.UpgradeType != targetType)
+            if (strategy == null || strategy.Tag != targetType)
             {
                 return false;
             }

@@ -9,7 +9,7 @@ namespace SurvivorsGame
 
         public ProjectileCritRateStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Luck of The Draw";
             ItemDescription = "Increase Projectile Crit Rate";
         }

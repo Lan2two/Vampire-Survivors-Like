@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public PlayerDefenseStrategy()
         {
-            UpgradeType = UpgradeType.Player;
+            Tag = UpgradeTag.Player;
             ItemName = "Iron Skin";
             ItemDescription = "More Defense";
         }

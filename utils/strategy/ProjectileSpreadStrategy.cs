@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileSpreadStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Inaccuracy";
             ItemDescription = "Projectile Spread";
         }

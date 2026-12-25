@@ -9,7 +9,7 @@ namespace SurvivorsGame
 
         public ProjectilePierceStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Piercing Rounds";
             ItemDescription = "Projectile pierces";
         }

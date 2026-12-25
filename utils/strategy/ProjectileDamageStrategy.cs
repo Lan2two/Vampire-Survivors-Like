@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileDamageStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Better bullets";
             ItemDescription = "Projectile deals more damage";
         }

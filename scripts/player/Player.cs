@@ -1,12 +1,15 @@
 namespace SurvivorsGame
 {
 	using Godot;
+	using Godot.Collections;
 	using System;
+	using System.Collections.Generic;
 
 	public partial class Player : Area2D, IUpgradable, IHasHurtbox
 	{
 		[Export] public float PlayerXP { get; set; } = 0.0f;
 		[Export] public PlayerStatsData BaseConfig { get; set; }
+		[Export] private Array<UpgradeTag> Tags { get; set; } = new();
 		public AnimatedSprite2D AnimatedSprite;
 		public AnimationPlayer AnimationPlayer;
 		public InventoryManager InventoryManager;
@@ -19,6 +22,7 @@ namespace SurvivorsGame
 		public event Action PlayerDead;
 		private bool _deathGuard = false;
 		public Resource CurrentConfig { get; set; }
+		public IReadOnlyList<UpgradeTag> UpgradeTags => Tags;
 		public override void _Ready()
 		{
 			AnimatedSprite = GetNodeOrNull<AnimatedSprite2D>("AnimatedSprite2D");
@@ -78,7 +82,7 @@ namespace SurvivorsGame
 		private void CalculateStats()
 		{
 			CurrentConfig = BaseConfig.Duplicate();
-			UpgradeManager.ApplyUpgrades(this, UpgradeType.Player);
+			UpgradeManager.ApplyUpgrades(this);
 
 			if (CurrentConfig is not PlayerStatsData config)
 			{

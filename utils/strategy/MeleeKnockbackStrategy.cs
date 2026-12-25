@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public MeleeKnockbackStrategy()
         {
-            UpgradeType = UpgradeType.Melee;
+            Tag = UpgradeTag.Melee;
             ItemName = "Melee Knockback";
             ItemDescription = "Melee deals more knockback";
         }

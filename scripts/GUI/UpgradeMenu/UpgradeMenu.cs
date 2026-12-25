@@ -45,6 +45,7 @@ namespace SurvivorsGame
         private int _rerollsMax;
 
         public Resource CurrentConfig { get; set; }
+        public IReadOnlyList<UpgradeTag> UpgradeTags { get; }
         public int AdditionalRerolls;
 
         private InventoryManager Inventory => _inventory ??= this.GetPlayer().InventoryManager;
@@ -98,7 +99,7 @@ namespace SurvivorsGame
         public void OnUpgrade()
         {
             AdditionalRerolls = 0;
-            UpgradeManager.Instance.ApplyUpgrades(this, UpgradeType.Shop);
+            UpgradeManager.Instance.ApplyUpgrades(this, UpgradeTag.Shop);
         }
 
         public void AddButton()

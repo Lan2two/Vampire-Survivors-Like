@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileDetectionRangeStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Long Sight";
             ItemDescription = "Increases range of detection for this weapon";
         }

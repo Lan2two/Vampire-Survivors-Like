@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileShootPointStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Extra Barrels";
             ItemDescription = "Fires from additional angles";
         }

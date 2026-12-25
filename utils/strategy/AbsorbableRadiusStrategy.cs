@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public AbsorbableRadiusStrategy()
         {
-            UpgradeType = UpgradeType.Absorbable;
+            Tag = UpgradeTag.Absorbable;
             ItemName = "Magnet";
             ItemDescription = "Increases range of pickup";
         }

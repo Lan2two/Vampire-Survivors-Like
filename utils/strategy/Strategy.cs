@@ -2,9 +2,10 @@ namespace SurvivorsGame
 {
     using Godot;
 
-    public enum UpgradeType
+    public enum UpgradeTag
     {
         Combo,
+        Projectile,
         Gun,
         Knives,
         Melee,
@@ -33,7 +34,7 @@ namespace SurvivorsGame
         }
 
         [Export] public bool OneShot { get; set; } = false;
-        [Export] public virtual UpgradeType UpgradeType { get; set; }
+        [Export] public virtual UpgradeTag Tag { get; set; }
 
         public Strategy CreateInstance()
         {

@@ -1,11 +1,9 @@
 namespace SurvivorsGame
 {
     using System;
-    using System.Linq;
     using System.Collections.Generic;
     using Godot;
     using Godot.Collections;
-
 
     [GlobalClass]
     public partial class AttackLauncher : Area2D, IWeapon, IWeaponConfigurable, IUpgradable, IPoolPrewarmer
@@ -15,6 +13,8 @@ namespace SurvivorsGame
         public Timer Timer { get; private set; }
         public CircleShape2D DetectionRange { get; private set; }
         public UpgradeManager UpgradeManager;
+
+        public IReadOnlyList<UpgradeTag> UpgradeTags => _upgradeTags;
 
         public Resource CurrentConfig
         {
@@ -30,7 +30,7 @@ namespace SurvivorsGame
 
         private static readonly FirePattern DefaultFirePattern = new BurstSpreadPattern();
 
-        private UpgradeType _subscribedType = UpgradeType.None;
+        private Array<UpgradeTag> _upgradeTags = new Array<UpgradeTag>();
         private bool _shooting = true;
         private int _activeAttacks;
 
@@ -77,6 +77,7 @@ namespace SurvivorsGame
 
         public override void _ExitTree()
         {
+            UnsubscribeUpgrades();
             if (IsInstanceValid(Timer))
             {
                 Timer.Timeout -= OnTimeout;
@@ -211,7 +212,7 @@ namespace SurvivorsGame
                     _sprite2D.Visible = true;
                 }
             }
-            _ctx.BulletPool?.Return(attack);
+            _attackPool?.Return(attack);
         }
 
         private void ApplyStartingConfig(ProjectileData source)
@@ -242,16 +243,16 @@ namespace SurvivorsGame
 
         private void SyncUpgradeSubscription()
         {
-            UpgradeType targetType = AttackLauncherData?.UpgradeType ?? UpgradeType.None;
+            Array<UpgradeTag> targetTypes = AttackLauncherData?.Tags ?? new Array<UpgradeTag>();
 
-            if (_subscribedType != targetType)
+            UnsubscribeUpgrades();
+            _upgradeTags = targetTypes;
+            foreach (UpgradeTag type in _upgradeTags)
             {
-                UnsubscribeUpgrades();
-                _subscribedType = targetType;
-                UpgradeEvents.Subscribe(_subscribedType, OnUpgrade);
+                UpgradeEvents.Subscribe(type, OnUpgrade);
             }
 
-            if (_subscribedType != UpgradeType.None)
+            if (_upgradeTags.Count > 0)
             {
                 OnUpgrade();
             }
@@ -259,27 +260,20 @@ namespace SurvivorsGame
 
         private void UnsubscribeUpgrades()
         {
-            if (_subscribedType == UpgradeType.None) return;
-
-            UpgradeEvents.Unsubscribe(_subscribedType, OnUpgrade);
-            _subscribedType = UpgradeType.None;
+            foreach (UpgradeTag type in _upgradeTags)
+            {
+                UpgradeEvents.Unsubscribe(type, OnUpgrade);
+            }
+            _upgradeTags = new Array<UpgradeTag>();
         }
 
         private void OnUpgrade()
-        {
-            if (_subscribedType != UpgradeType.None)
-            {
-                ApplyStrategy(_subscribedType);
-            }
-        }
-
-        public void ApplyStrategy(UpgradeType upgradeType)
         {
             if (_baseConfig == null) return;
 
             _ctx.ActiveConfig = _baseConfig.Clone();
             UpgradeManager ??= this.GetPlayer()?.UpgradeManager;
-            UpgradeManager?.ApplyUpgrades(this, upgradeType);
+            UpgradeManager?.ApplyUpgrades(this);
 
             if (_ctx.ActiveConfig != null)
             {

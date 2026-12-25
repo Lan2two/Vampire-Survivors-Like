@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public PlayerHealthStrategy()
         {
-            UpgradeType = UpgradeType.Player;
+            Tag = UpgradeTag.Player;
             ItemName = "Big Boi";
             ItemDescription = "More Hp";
         }

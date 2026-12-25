@@ -15,6 +15,7 @@ namespace SurvivorsGame
 
         private AbsorbableData _baseConfig;
         public Resource CurrentConfig { get; set; }
+        public IReadOnlyList<UpgradeTag> UpgradeTags { get; }
 
         public bool SawPlayer;
         public float DetectionRangePercent;
@@ -128,7 +129,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            UpgradeManager.Instance.ApplyUpgrades(this, UpgradeType.Absorbable);
+            UpgradeManager.Instance.ApplyUpgrades(this, UpgradeTag.Absorbable);
 
             if (CurrentConfig is AbsorbableData activeConfig)
             {

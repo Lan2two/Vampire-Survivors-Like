@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileKnockbackStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Heavier bullets";
             ItemDescription = "Projectile deals more knockback";
         }

@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public MeleeDamageStrategy()
         {
-            UpgradeType = UpgradeType.Melee;
+            Tag = UpgradeTag.Melee;
             ItemName = "Biceps";
             ItemDescription = "Melee deals more damage";
         }

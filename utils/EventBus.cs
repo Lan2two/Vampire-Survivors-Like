@@ -73,30 +73,30 @@ namespace SurvivorsGame
                 return;
             }
 
-            UpgradeType type = strategy.UpgradeType;
+            UpgradeTag type = strategy.Tag;
             switch (type)
             {
-                case UpgradeType.Player:
+                case UpgradeTag.Player:
                     PlayerUpgrade?.Invoke();
                     Log("Player upgrades invoked");
                     break;
-                case UpgradeType.Melee:
+                case UpgradeTag.Melee:
                     MeleeUpgrade?.Invoke();
                     Log("Melee upgrades invoked");
                     break;
-                case UpgradeType.Gun:
+                case UpgradeTag.Gun:
                     GunUpgrade?.Invoke();
                     Log("Gun upgrades invoked");
                     break;
-                case UpgradeType.Knives:
+                case UpgradeTag.Knives:
                     KnivesUpgrade?.Invoke();
                     Log("Knives upgrades invoked");
                     break;
-                case UpgradeType.Absorbable:
+                case UpgradeTag.Absorbable:
                     AbsorbableUpgrade?.Invoke();
                     Log("Absorbable upgrades invoked");
                     break;
-                case UpgradeType.Shop:
+                case UpgradeTag.Shop:
                     ShopUpgrade?.Invoke();
                     Log("Shop upgrades invoked");
                     break;

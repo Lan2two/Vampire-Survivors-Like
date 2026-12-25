@@ -4,37 +4,37 @@ namespace SurvivorsGame
 
     public static class UpgradeEvents
     {
-        public static void Subscribe(UpgradeType type, Action callback)
+        public static void Subscribe(UpgradeTag type, Action callback)
         {
             switch (type)
             {
-                case UpgradeType.None:
+                case UpgradeTag.None:
                     break;
-                case UpgradeType.Gun:
+                case UpgradeTag.Gun:
                     EventBus.GunUpgrade += callback;
                     break;
-                case UpgradeType.Knives:
+                case UpgradeTag.Knives:
                     EventBus.KnivesUpgrade += callback;
                     break;
-                case UpgradeType.Melee:
+                case UpgradeTag.Melee:
                     EventBus.MeleeUpgrade += callback;
                     break;
             }
         }
 
-        public static void Unsubscribe(UpgradeType type, Action callback)
+        public static void Unsubscribe(UpgradeTag type, Action callback)
         {
             switch (type)
             {
-                case UpgradeType.None:
+                case UpgradeTag.None:
                     break;
-                case UpgradeType.Gun:
+                case UpgradeTag.Gun:
                     EventBus.GunUpgrade -= callback;
                     break;
-                case UpgradeType.Knives:
+                case UpgradeTag.Knives:
                     EventBus.KnivesUpgrade -= callback;
                     break;
-                case UpgradeType.Melee:
+                case UpgradeTag.Melee:
                     EventBus.MeleeUpgrade -= callback;
                     break;
             }

@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileBurstIntervalStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Burst Interval";
             ItemDescription = "Affects time between shots in bursts";
         }

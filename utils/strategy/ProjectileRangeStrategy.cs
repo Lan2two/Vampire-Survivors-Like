@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileRangeStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Sharpshooter";
             ItemDescription = "Projectile travels farther";
         }

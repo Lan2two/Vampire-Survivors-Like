@@ -11,7 +11,7 @@ namespace SurvivorsGame
 
         public PlayerSpeedStrategy()
         {
-            UpgradeType = UpgradeType.Player;
+            Tag = UpgradeTag.Player;
             ItemName = "Agility";
             ItemDescription = "More speed";
         }

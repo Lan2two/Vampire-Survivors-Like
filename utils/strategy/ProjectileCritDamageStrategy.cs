@@ -9,7 +9,7 @@ namespace SurvivorsGame
 
         public ProjectileCritDamageStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Crit Damage";
             ItemDescription = "Increase Projectile Crit Damage";
         }

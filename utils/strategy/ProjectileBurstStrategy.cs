@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public ProjectileBurstStrategy()
         {
-            UpgradeType = UpgradeType.Gun;
+            Tag = UpgradeTag.Gun;
             ItemName = "Burst shots";
             ItemDescription = "Projectile bursts";
         }

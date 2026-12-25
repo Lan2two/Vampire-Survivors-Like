@@ -9,7 +9,7 @@ namespace SurvivorsGame
 
         public MeleeCritDamageStrategy()
         {
-            UpgradeType = UpgradeType.Melee;
+            Tag = UpgradeTag.Melee;
             ItemName = "Melee Crit Damage";
             ItemDescription = "Increase Melee Crit Damage";
         }

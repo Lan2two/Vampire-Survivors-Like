@@ -10,7 +10,7 @@ namespace SurvivorsGame
 
         public CompositeStrategy()
         {
-            UpgradeType = UpgradeType.Combo;
+            Tag = UpgradeTag.Combo;
             ItemName = "Combo Upgrade";
             MaxStackSize = 1;
         }
