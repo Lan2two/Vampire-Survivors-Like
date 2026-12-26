@@ -1,5 +1,6 @@
 namespace SurvivorsGame
 {
+    using System.Collections.Generic;
     using Godot;
 
     [GlobalClass]
@@ -9,33 +10,52 @@ namespace SurvivorsGame
         {
             if (ctx.ActiveConfig == null || ctx.BulletPool == null) return;
 
+            IReadOnlyList<Marker2D> shootPoints = ctx.ShootPoints;
             int burstCount = Mathf.Max(1, (int)ctx.ActiveConfig.GetStat("Burst").CalculateFinal());
             float burstInterval = ctx.ActiveConfig.GetStat("BurstInterval").CalculateFinal();
+            float shootPointInterval = ctx.ActiveConfig.GetStat("ShootPointInterval").CalculateFinal();
             float halfSpread = ctx.ActiveConfig.GetStat("Spread").CalculateFinal() / 2f;
+
             int sign = 1;
             int generation = ctx.SpawnGeneration;
             SceneTree tree = ctx.Launcher.GetTree();
 
-            for (int i = 0; i < burstCount; i++)
+            for (int i = 0; i < shootPoints.Count; i++)
             {
-                foreach (Marker2D shootPoint in ctx.ShootPoints)
-                {
-                    float delay = burstInterval * i;
-                    int currentSign = sign;
-                    sign *= -1;
+                Marker2D point = shootPoints[i];
+                float shootPointDelay = shootPointInterval * i;
 
-                    if (delay <= 0f)
+                void BurstFire()
+                {
+                    if (!IsInstanceValid(ctx.Launcher) || !IsInstanceValid(point) || generation != ctx.SpawnGeneration) return;
+                    for (int j = 0; j < burstCount; j++)
                     {
-                        SpawnBullet(ctx, halfSpread, currentSign, shootPoint);
-                    }
-                    else
-                    {
-                        tree.CreateTimer(delay, false).Timeout += () =>
+                        float burstDelay = burstInterval * j;
+                        int currentSign = sign;
+                        sign *= -1;
+
+                        if (burstDelay <= 0f)
                         {
-                            if (!IsInstanceValid(ctx.Launcher) || generation != ctx.SpawnGeneration) return;
-                            SpawnBullet(ctx, halfSpread, currentSign, shootPoint);
-                        };
+                            SpawnBullet(ctx, halfSpread, currentSign, shootPoints[i]);
+                        }
+                        else
+                        {
+                            tree.CreateTimer(burstDelay, false).Timeout += () =>
+                            {
+                                if (!IsInstanceValid(ctx.Launcher) || !IsInstanceValid(point) || generation != ctx.SpawnGeneration) return;
+                                SpawnBullet(ctx, halfSpread, currentSign, shootPoints[i]);
+                            };
+                        }
                     }
+                }
+
+                if (shootPointDelay <= 0f)
+                {
+                    BurstFire();
+                }
+                else
+                {
+                    tree.CreateTimer(shootPointDelay, false).Timeout += BurstFire;
                 }
             }
         }
