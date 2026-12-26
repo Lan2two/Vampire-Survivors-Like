@@ -9,6 +9,10 @@ namespace SurvivorsGame
         [Export] public bool IsInteractable { get; set; } = true;
         [Signal] public delegate void InteractEventHandler();
 
+        public override void _Ready()
+        {
+            Monitoring = false;
+        }
         public InteractableComponent()
         {
             Monitoring = false;

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CompositeStrategy" format=3 uid="uid://cubvdegrsx7lp"]
+
+[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_y4yl6"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_61bq3"]
+[ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="3_gg5up"]
+[ext_resource type="Script" uid="uid://dhp8m7anvq1lh" path="res://utils/strategy/CompositeStrategy.cs" id="4_mk0v6"]
+
+[sub_resource type="Resource" id="Resource_sr2we"]
+script = ExtResource("3_gg5up")
+UpgradeCritRate = 100.0
+Tag = 1
+metadata/_custom_type_script = "uid://welqlf4pw7cn"
+
+[sub_resource type="Resource" id="Resource_6ijai"]
+script = ExtResource("3_gg5up")
+UpgradeCritRate = 100.0
+Tag = 4
+metadata/_custom_type_script = "uid://welqlf4pw7cn"
+
+[resource]
+script = ExtResource("4_mk0v6")
+Children = Array[ExtResource("1_y4yl6")]([SubResource("Resource_sr2we"), SubResource("Resource_6ijai")])
+ItemName = "Luck"
+ItemDescription = "100% Crits"
+metadata/_custom_type_script = "uid://dhp8m7anvq1lh"

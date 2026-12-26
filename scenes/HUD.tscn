@@ -22,7 +22,6 @@
 [ext_resource type="Resource" uid="uid://mnxbouc6padw" path="res://resources/CompositeUpgrades/LightRounds.tres" id="22_yy1yx"]
 [ext_resource type="Resource" uid="uid://47bdockur6jx" path="res://resources/CompositeUpgrades/Knives.tres" id="23_fuvlu"]
 [ext_resource type="Resource" uid="uid://bbee636i8roee" path="res://resources/CompositeUpgrades/HeavyRounds.tres" id="23_h5tib"]
-[ext_resource type="Script" uid="uid://dhp8m7anvq1lh" path="res://utils/strategy/CompositeStrategy.cs" id="23_qxvih"]
 [ext_resource type="Resource" uid="uid://be0heed8e2y54" path="res://resources/CompositeUpgrades/BouncyRounds.tres" id="24_ahuxd"]
 [ext_resource type="Script" uid="uid://wx2mmotn2vcr" path="res://resources/Statuses/Moratorium.cs" id="25_7tmnl"]
 [ext_resource type="Resource" uid="uid://druojo5qxunbl" path="res://resources/CompositeUpgrades/SniperRounds.tres" id="25_mmorv"]
@@ -35,6 +34,7 @@
 [ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="29_27n0u"]
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="29_fuvlu"]
 [ext_resource type="Resource" uid="uid://bvd2ur0wwgla7" path="res://resources/CompositeUpgrades/NimbleHands.tres" id="30_nvp4l"]
+[ext_resource type="Resource" uid="uid://cubvdegrsx7lp" path="res://resources/CompositeUpgrades/Luck.tres" id="32_mmorv"]
 [ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="33_7tmnl"]
 [ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="35_mmorv"]
 [ext_resource type="Script" uid="uid://b8i8o88nqd0gq" path="res://resources/Evolutions/EvolutionRecipe.cs" id="37_du5ok"]
@@ -158,12 +158,6 @@ Effect = SubResource("Resource_on3ir")
 ItemName = "Lightning Shot"
 ItemDescription = "Adds a shock effect to the gun"
 metadata/_custom_type_script = "uid://b6psgaaljecke"
-
-[sub_resource type="Resource" id="Resource_4xlrl"]
-script = ExtResource("23_qxvih")
-ItemName = "Luck"
-ItemDescription = "100% Crits"
-metadata/_custom_type_script = "uid://dhp8m7anvq1lh"
 
 [sub_resource type="Resource" id="Resource_3eva0"]
 script = ExtResource("27_h5tib")
@@ -489,7 +483,7 @@ script = ExtResource("4_shsct")
 CommonTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_qdglf"), SubResource("Resource_qxvih"), SubResource("Resource_ahuxd"), SubResource("Resource_7tmnl")])
 RareTable = Array[ExtResource("11_pn61u")]([ExtResource("22_yy1yx"), ExtResource("23_h5tib"), ExtResource("24_ahuxd"), ExtResource("23_fuvlu"), SubResource("Resource_du5ok"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_4q0sy"), ExtResource("30_nvp4l")])
 EpicTable = Array[ExtResource("11_pn61u")]([ExtResource("25_mmorv"), ExtResource("26_7tmnl"), ExtResource("27_du5ok"), SubResource("Resource_qhe36"), SubResource("Resource_chqyv")])
-LegendaryTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_4xlrl"), SubResource("Resource_3eva0")])
+LegendaryTable = Array[ExtResource("11_pn61u")]([ExtResource("32_mmorv"), SubResource("Resource_3eva0")])
 EvolutionRecipes = Array[ExtResource("37_du5ok")]([ExtResource("39_nvp4l")])
 XpBar = NodePath("../XpBar")
 Button = ExtResource("29_fuvlu")

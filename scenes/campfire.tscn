@@ -107,7 +107,6 @@ collision_mask = 0
 script = ExtResource("1_yfrnb")
 
 [node name="InteractableComponent" type="Area2D" parent="." unique_id=33965412]
-visible = false
 collision_layer = 8
 collision_mask = 0
 monitoring = false
@@ -126,10 +125,9 @@ autoplay = "default"
 frame_progress = 0.96473014
 
 [node name="PointLight2D" type="PointLight2D" parent="." unique_id=110549552]
-visible = false
 position = Vector2(-1.0000057, 1.9999962)
 scale = Vector2(5.732422, 6.0349936)
-color = Color(0.7254902, 0.30980393, 0.078431375, 1)
+color = Color(0.73, 0.177755, 0.08030001, 1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_yfrnb")
 

@@ -15,7 +15,6 @@ metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 script = ExtResource("4_oewko")
 UpgradeDamage = -12.0
 CalculationMode = 1
-UpgradeType = null
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 
 [resource]

@@ -35,5 +35,6 @@ metadata/_custom_type_script = "uid://dq1ie61t0r2iy"
 [resource]
 script = ExtResource("6_xp5tm")
 StartingConfig = SubResource("Resource_cpxnh")
+Tags = Array[int]([1, 3])
 Targeting = SubResource("Resource_7p3oe")
 FirePattern = SubResource("Resource_d5rnw")

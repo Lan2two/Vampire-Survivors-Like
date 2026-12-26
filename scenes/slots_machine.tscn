@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://u7l63fhw58w5"]
+
+[ext_resource type="Script" uid="uid://yqp04a743l0o" path="res://scripts/components/InteractableComponent.cs" id="1_gwrwc"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_5noyw"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m6xh0"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="Gradient_mcffj"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.22836539, 0.8004808)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5noyw"]
+gradient = SubResource("Gradient_mcffj")
+width = 10
+height = 8
+fill = 1
+fill_from = Vector2(0.5017361, 0.4982639)
+
+[node name="SlotsMachine" type="Node2D" unique_id=1684356224]
+
+[node name="InteractableComponent" type="Area2D" parent="." unique_id=436255355]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("1_gwrwc")
+metadata/_custom_type_script = "uid://yqp04a743l0o"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=12251555]
+shape = SubResource("CircleShape2D_m6xh0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1245056242]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("2_5noyw")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1494781411]
+position = Vector2(-1.0000057, 1.9999962)
+scale = Vector2(5.732422, 6.0349936)
+color = Color(0.73, 0.71248, 0.61320007, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_5noyw")
