@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileDamageStrategy : Strategy
     {
-        [Export] private float UpgradeDamage { get; set; } = 5f;
+        [Export] private float Damage { get; set; } = 5f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileDamageStrategy()
@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData damageable)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    damageable.DamagePercent += UpgradeDamage;
-                }
-                else
-                {
-                    damageable.DamageAdditive += UpgradeDamage;
-                }
+                data.DamagePercent += Damage;
+                return;
             }
+            data.DamageAdditive += Damage;
         }
     }
 }

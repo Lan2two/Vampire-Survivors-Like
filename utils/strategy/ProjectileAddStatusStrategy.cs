@@ -18,9 +18,9 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData damageable)
+            if (config is ProjectileData data)
             {
-                damageable.Statuses.Add(Effect);
+                data.Statuses.Add(Effect);
             }
         }
     }

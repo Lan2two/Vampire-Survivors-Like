@@ -35,6 +35,10 @@ namespace SurvivorsGame
         public float BurstIntervalAdditive;
         public float BurstIntervalPercent;
 
+        [Export] public float ShootPointIntervalBase { get; set; } = 0f;
+        public float ShootPointIntervalAdditive;
+        public float ShootPointIntervalPercent;
+
         [Export] public float SpreadBase { get; set; } = 0f;
         public float SpreadAdditive;
         public float SpreadPercent;
@@ -70,6 +74,7 @@ namespace SurvivorsGame
             "ProjectileCooldown" => new StatModifier(ProjectileCooldownBase, ProjectileCooldownAdditive, ProjectileCooldownPercent, CombatStatLimits.MinProjectileCooldown, float.MaxValue),
             "Burst" => new StatModifier(BurstBase, BurstAdditive, BurstPercent, 0, float.MaxValue),
             "BurstInterval" => new StatModifier(BurstIntervalBase, BurstIntervalAdditive, BurstIntervalPercent, 0, float.MaxValue),
+            "ShootPointInterval" => new StatModifier(ShootPointIntervalPercent, ShootPointIntervalAdditive, ShootPointIntervalPercent, 0, float.MaxValue),
             "Spread" => new StatModifier(SpreadBase, SpreadAdditive, SpreadPercent, CombatStatLimits.MinSpread, float.MaxValue),
             "AttackSpeed" => new StatModifier(AttackSpeedBase, AttackSpeedAdditive, AttackSpeedPercent, CombatStatLimits.MinMeleeSwingSpeed, CombatStatLimits.MaxMeleeSwingSpeed),
             "Bounce" => new StatModifier(BounceBase, BounceAdditive, BouncePercent, 0, float.MaxValue),

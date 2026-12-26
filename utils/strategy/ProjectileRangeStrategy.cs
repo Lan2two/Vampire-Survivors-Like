@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileRangeStrategy : Strategy
     {
-        [Export] private float UpgradeRange { get; set; } = 25f;
+        [Export] private float Range { get; set; } = 25f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileRangeStrategy()
@@ -18,17 +18,14 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData bulletData)
+            if (config is not ProjectileData bulletData) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    bulletData.MaxTravelDistancePercent += UpgradeRange;
-                }
-                else
-                {
-                    bulletData.MaxTravelDistanceAdditive += UpgradeRange;
-                }
+                bulletData.MaxTravelDistancePercent += Range;
+                return;
             }
+            bulletData.MaxTravelDistanceAdditive += Range;
+
         }
     }
 }

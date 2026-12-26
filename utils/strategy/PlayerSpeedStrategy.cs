@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class PlayerSpeedStrategy : Strategy
     {
-        [Export] private float UpgradeSpeed { get; set; } = 5f;
+        [Export] private float Speed { get; set; } = 5f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
 
@@ -19,17 +19,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is PlayerStatsData stats)
+            if (config is not PlayerStatsData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    stats.MoveSpeedPercent += UpgradeSpeed;
-                }
-                else
-                {
-                    stats.MoveSpeedAdditive += UpgradeSpeed;
-                }
+                data.MoveSpeedPercent += Speed;
+                return;
             }
+            data.MoveSpeedAdditive += Speed;
         }
     }
 }

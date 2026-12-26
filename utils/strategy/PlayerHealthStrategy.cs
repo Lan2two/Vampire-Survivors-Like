@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class PlayerHealthStrategy : Strategy
     {
-        [Export] private float UpgradeHealth { get; set; } = 10f;
+        [Export] private float Health { get; set; } = 10f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public PlayerHealthStrategy()
@@ -18,17 +18,15 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is PlayerStatsData stats)
+            if (config is not PlayerStatsData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    stats.MaxHealthPercent += UpgradeHealth;
-                }
-                else
-                {
-                    stats.MaxHealthAdditive += UpgradeHealth;
-                }
+                data.MaxHealthPercent += Health;
+                return;
             }
+            data.MaxHealthAdditive += Health;
+
+
         }
     }
 }

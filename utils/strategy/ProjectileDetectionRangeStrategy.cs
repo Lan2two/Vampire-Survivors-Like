@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileDetectionRangeStrategy : Strategy
     {
-        [Export] private float UpgradeDetectionRange { get; set; } = 5f;
+        [Export] private float DetectionRange { get; set; } = 5f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Percentage;
 
         public ProjectileDetectionRangeStrategy()
@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData data)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    data.DetectionRangePercent += UpgradeDetectionRange;
-                }
-                else
-                {
-                    data.DetectionRangeAdditive += UpgradeDetectionRange;
-                }
+                data.DetectionRangePercent += DetectionRange;
+                return;
             }
+            data.DetectionRangeAdditive += DetectionRange;
         }
     }
 }

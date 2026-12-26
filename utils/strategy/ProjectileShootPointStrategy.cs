@@ -17,8 +17,8 @@ namespace SurvivorsGame
 
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
-            if (upgradable.CurrentConfig is not ProjectileData data) return;
-
+            Resource config = upgradable.CurrentConfig;
+            if (config is not ProjectileData data) return;
             data.ExtraShootPoints.AddRange(ShootPoints);
         }
     }

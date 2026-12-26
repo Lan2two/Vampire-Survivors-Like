@@ -26,6 +26,5 @@ metadata/_custom_type_script = "uid://dq1ie61t0r2iy"
 [resource]
 script = ExtResource("6_k5lyb")
 StartingConfig = SubResource("Resource_haq8l")
-UpgradeType = 1
 Targeting = SubResource("Resource_j1gjg")
 FirePattern = SubResource("Resource_rudio")

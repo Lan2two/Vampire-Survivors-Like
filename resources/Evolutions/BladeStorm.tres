@@ -65,6 +65,7 @@ metadata/_custom_type_script = "uid://dso6a0mvhtl3o"
 script = ExtResource("11_sdx4k")
 AddSpread = 20.0
 CalculationMode = 1
+UpgradeType = null
 metadata/_custom_type_script = "uid://cxijbyd0qif3"
 
 [resource]

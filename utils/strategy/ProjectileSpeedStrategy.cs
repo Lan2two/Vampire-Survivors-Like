@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData bulletData)
+            if (config is not ProjectileData bulletData) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    bulletData.SpeedPercent += UpgradeSpeed;
-                }
-                else
-                {
-                    bulletData.SpeedAdditive += UpgradeSpeed;
-                }
+                bulletData.SpeedPercent += UpgradeSpeed;
+                return;
             }
+            bulletData.SpeedAdditive += UpgradeSpeed;
         }
     }
 }

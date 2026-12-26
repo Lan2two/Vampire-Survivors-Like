@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectilePierceStrategy : Strategy
     {
-        [Export] int UpgradePierce { get; set; } = 1;
+        [Export] int Pierce { get; set; } = 1;
 
         public ProjectilePierceStrategy()
         {
@@ -17,11 +17,8 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData bulletData)
-            {
-
-                bulletData.PierceCountAdditive += UpgradePierce;
-            }
+            if (config is not ProjectileData data) return;
+            data.PierceCountAdditive += Pierce;
         }
     }
 }

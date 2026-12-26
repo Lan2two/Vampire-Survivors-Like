@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileKnockbackStrategy : Strategy
     {
-        [Export] private float UpgradeKnockback { get; set; } = 10f;
+        [Export] private float Knockback { get; set; } = 10f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileKnockbackStrategy()
@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData bulletData)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    bulletData.KnockbackPercent += UpgradeKnockback;
-                }
-                else
-                {
-                    bulletData.KnockbackAdditive += UpgradeKnockback;
-                }
+                data.KnockbackPercent += Knockback;
+                return;
             }
+            data.KnockbackAdditive += Knockback;
         }
     }
 }

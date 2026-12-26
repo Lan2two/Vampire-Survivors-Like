@@ -5,7 +5,8 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileCritRateStrategy : Strategy
     {
-        [Export] float UpgradeCritRate { get; set; } = 5;
+        [Export] float CritRate { get; set; } = 5;
+        [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileCritRateStrategy()
         {
@@ -17,10 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData damageable)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Additive)
             {
-                damageable.CritRateAdditive += UpgradeCritRate;
+                data.CritRateAdditive += CritRate;
+                return;
             }
+            data.CritRatePercent += CritRate;
         }
     }
 }

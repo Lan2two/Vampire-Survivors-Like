@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileFireRateStrategy : Strategy
     {
-        [Export] private float UpgradeCooldown { get; set; } = 5f;
+        [Export] private float FireRate { get; set; } = 5f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Percentage;
 
         public ProjectileFireRateStrategy()
@@ -18,17 +18,14 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData bulletData)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    bulletData.ProjectileCooldownPercent -= UpgradeCooldown;
-                }
-                else
-                {
-                    bulletData.ProjectileCooldownAdditive -= UpgradeCooldown;
-                }
+                data.ProjectileCooldownPercent -= FireRate;
+                return;
             }
+            data.ProjectileCooldownAdditive -= FireRate;
+
         }
     }
 }

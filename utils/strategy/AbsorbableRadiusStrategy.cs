@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class AbsorbableRadiusStrategy : Strategy
     {
-        [Export] private float UpgradeRadius { get; set; } = 100f;
+        [Export] private float Radius { get; set; } = 100f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public AbsorbableRadiusStrategy()
@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is AbsorbableData data)
+            if (config is not AbsorbableData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    data.RadiusPercent += UpgradeRadius;
-                }
-                else
-                {
-                    data.RadiusAdditive += UpgradeRadius;
-                }
+                data.RadiusPercent += Radius;
+                return;
             }
+            data.RadiusAdditive += Radius;
         }
     }
 }

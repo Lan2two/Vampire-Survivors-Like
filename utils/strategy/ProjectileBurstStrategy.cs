@@ -18,17 +18,13 @@ namespace SurvivorsGame
         public override void ApplyUpgrade(IUpgradable upgradable)
         {
             Resource config = upgradable.CurrentConfig;
-            if (config is ProjectileData damageable)
+            if (config is not ProjectileData data) return;
+            if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                if (CalculationMode == UpgradeCalculationMode.Percentage)
-                {
-                    damageable.BurstPercent += BurstAmount;
-                }
-                else
-                {
-                    damageable.BurstAdditive += BurstAmount;
-                }
+                data.BurstPercent += BurstAmount;
+                return;
             }
+            data.BurstAdditive += BurstAmount;
         }
     }
 }

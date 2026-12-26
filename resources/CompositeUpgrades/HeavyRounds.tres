@@ -8,11 +8,13 @@
 
 [sub_resource type="Resource" id="Resource_vlu7s"]
 script = ExtResource("3_lpi8t")
+UpgradeType = null
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 
 [sub_resource type="Resource" id="Resource_igqi4"]
 script = ExtResource("4_5mnng")
 UpgradeKnockback = 25.0
+UpgradeType = null
 metadata/_custom_type_script = "uid://b62e4twpi050i"
 
 [resource]
