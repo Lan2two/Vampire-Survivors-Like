@@ -39,6 +39,35 @@ namespace SurvivorsGame
             {
                 yield return (attackScene, AttackLauncherData.InitialPoolCount);
             }
+
+            if (EnemyScene != null)
+            {
+                Node sample = EnemyScene.Instantiate();
+                foreach (IPoolPrewarmer prewarmer in FindPrewarmers(sample))
+                {
+                    foreach ((PackedScene scene, int count) req in prewarmer.GetPoolRequirements())
+                    {
+                        yield return req;
+                    }
+                }
+                sample.Free();
+            }
+        }
+
+        private static IEnumerable<IPoolPrewarmer> FindPrewarmers(Node root)
+        {
+            if (root is IPoolPrewarmer rootPrewarmer)
+            {
+                yield return rootPrewarmer;
+            }
+
+            foreach (Node child in root.GetChildren())
+            {
+                foreach (IPoolPrewarmer childPrewarmer in FindPrewarmers(child))
+                {
+                    yield return childPrewarmer;
+                }
+            }
         }
     }
 }

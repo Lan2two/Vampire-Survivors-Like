@@ -11,7 +11,7 @@ namespace SurvivorsGame
     {
         [Export] public StatusManager StatusManager { get; private set; }
         [Export] public HealthComponent HealthComponent { get; private set; }
-        [Export] public double IFrames { get; private set; } = 0.05;
+        [Export] public double IFrames { get; private set; } = 0;
 
         private double _iFramesTimer;
         private bool _invincible;

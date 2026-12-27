@@ -17,7 +17,10 @@
 [ext_resource type="Script" uid="uid://1mmaum2i8n02" path="res://scripts/GUI/HealthBar.cs" id="15_vjrnn"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="16_8fbvn"]
 [ext_resource type="Script" uid="uid://b62e4twpi050i" path="res://utils/strategy/ProjectileKnockbackStrategy.cs" id="17_mmorv"]
+[ext_resource type="Script" uid="uid://c511gf8c34x2u" path="res://utils/strategy/PlayerDefenseStrategy.cs" id="18_27n0u"]
 [ext_resource type="Script" uid="uid://c4gx0wccn0h4a" path="res://scripts/GUI/RollDisplay.cs" id="18_rq3sv"]
+[ext_resource type="Script" uid="uid://1h87b88g3qhp" path="res://utils/strategy/PlayerHealthStrategy.cs" id="19_nvp4l"]
+[ext_resource type="Script" uid="uid://bvmqx1qgbu7qg" path="res://utils/strategy/PlayerSpeedStrategy.cs" id="20_7p3oe"]
 [ext_resource type="Script" uid="uid://di31h4p0cxet7" path="res://scripts/GUI/GameTime.cs" id="21_t8u3o"]
 [ext_resource type="Resource" uid="uid://mnxbouc6padw" path="res://resources/CompositeUpgrades/LightRounds.tres" id="22_yy1yx"]
 [ext_resource type="Resource" uid="uid://47bdockur6jx" path="res://resources/CompositeUpgrades/Knives.tres" id="23_fuvlu"]
@@ -93,6 +96,18 @@ CalculationMode = 1
 ItemName = "Melee Knockback"
 ItemDescription = "Melee weapons have 10% more knockback"
 metadata/_custom_type_script = "uid://b62e4twpi050i"
+
+[sub_resource type="Resource" id="Resource_0lcnf"]
+script = ExtResource("18_27n0u")
+metadata/_custom_type_script = "uid://c511gf8c34x2u"
+
+[sub_resource type="Resource" id="Resource_wgaue"]
+script = ExtResource("19_nvp4l")
+metadata/_custom_type_script = "uid://1h87b88g3qhp"
+
+[sub_resource type="Resource" id="Resource_j363c"]
+script = ExtResource("20_7p3oe")
+metadata/_custom_type_script = "uid://bvmqx1qgbu7qg"
 
 [sub_resource type="Resource" id="Resource_7v7o0"]
 script = ExtResource("25_7tmnl")
@@ -480,7 +495,7 @@ grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("4_shsct")
-CommonTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_qdglf"), SubResource("Resource_qxvih"), SubResource("Resource_ahuxd"), SubResource("Resource_7tmnl")])
+CommonTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_qdglf"), SubResource("Resource_qxvih"), SubResource("Resource_ahuxd"), SubResource("Resource_7tmnl"), SubResource("Resource_0lcnf"), SubResource("Resource_wgaue"), SubResource("Resource_j363c")])
 RareTable = Array[ExtResource("11_pn61u")]([ExtResource("22_yy1yx"), ExtResource("23_h5tib"), ExtResource("24_ahuxd"), ExtResource("23_fuvlu"), SubResource("Resource_du5ok"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_4q0sy"), ExtResource("30_nvp4l")])
 EpicTable = Array[ExtResource("11_pn61u")]([ExtResource("25_mmorv"), ExtResource("26_7tmnl"), ExtResource("27_du5ok"), SubResource("Resource_qhe36"), SubResource("Resource_chqyv")])
 LegendaryTable = Array[ExtResource("11_pn61u")]([ExtResource("32_mmorv"), SubResource("Resource_3eva0")])

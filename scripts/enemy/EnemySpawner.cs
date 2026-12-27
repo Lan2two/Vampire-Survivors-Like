@@ -81,7 +81,7 @@ namespace SurvivorsGame
             Node currentScene = GetTree().CurrentScene;
             if (currentScene == null) return null;
 
-            if (_enemyPools.TryGetValue(scene, out ObjectPool<Enemy> cached) && cached.IsUsableFor(currentScene))
+            if (_enemyPools.TryGetValue(scene, out ObjectPool<Enemy> cached) && cached != null && cached.IsUsableFor(currentScene))
             {
                 return cached;
             }
@@ -89,7 +89,11 @@ namespace SurvivorsGame
             ObjectPool<Enemy> pool = (ObjectPool<Enemy>)(PoolManager.Instance != null
             ? PoolManager.Instance.GetPool(scene, currentScene)
             : new ObjectPool<Enemy>(scene, currentScene, 0));
-            _enemyPools[scene] = pool;
+
+            if (pool != null)
+            {
+                _enemyPools[scene] = pool;
+            }
             return pool;
         }
 

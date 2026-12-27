@@ -15,10 +15,10 @@ namespace SurvivorsGame
         [Export] private Array<Strategy> EpicTable { get; set; }
         [Export] private Array<Strategy> LegendaryTable { get; set; }
 
-        [Export] private float CommonWeight { get; set; }
-        [Export] private float RareWeight { get; set; }
-        [Export] private float EpicWeight { get; set; }
-        [Export] private float LegendaryWeight { get; set; }
+        [Export] private float CommonWeight { get; set; } = 30;
+        [Export] private float RareWeight { get; set; } = 40;
+        [Export] private float EpicWeight { get; set; } = 27;
+        [Export] private float LegendaryWeight { get; set; } = 3;
 
         [ExportGroup("Reel Settings")]
         [Export] private int PaddingAmount { get; set; } = 3;
@@ -225,7 +225,7 @@ namespace SurvivorsGame
         {
             Inventory?.AddItem(_reward.Strategy);
             _carouselMenuContainer.SmoothingSpeed = 10;
-            _carouselMenuContainer.OpacityStrength = 2;
+            _carouselMenuContainer.OpacityStrength = 1;
 
             await Task.Delay(500);
             if (!IsInstanceValid(this) || !IsInsideTree()) return;

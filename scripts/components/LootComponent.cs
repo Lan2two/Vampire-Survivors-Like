@@ -21,6 +21,7 @@ namespace SurvivorsGame
         private const int InitialXpPool = 300;
         private const int InitialHpPool = 30;
         private const int InitialCoinPool = 30;
+        private const int InitialLootPool = 3;
 
         private Node _currentScene;
 
@@ -167,6 +168,17 @@ namespace SurvivorsGame
             if (XpOrbScene != null) yield return (XpOrbScene, InitialXpPool);
             if (HpOrbScene != null) yield return (HpOrbScene, InitialHpPool);
             if (CoinScene != null) yield return (CoinScene, InitialCoinPool);
+
+            if (LootTable != null)
+            {
+                foreach (PackedScene scene in LootTable)
+                {
+                    if (scene != null)
+                    {
+                        yield return (scene, InitialLootPool);
+                    }
+                }
+            }
         }
 
     }

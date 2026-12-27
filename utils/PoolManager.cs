@@ -101,16 +101,15 @@ namespace SurvivorsGame
 
         private static Type GetPoolItemType(Type nodeType)
         {
-            Type poolItemType = null;
-            for (Type candidate = nodeType; candidate != null && typeof(Node).IsAssignableFrom(candidate); candidate = candidate.BaseType)
+            foreach (Type iface in nodeType.GetInterfaces())
             {
-                if (typeof(IPoolable<Type>).IsAssignableFrom(candidate))
+                if (iface.IsGenericType && iface.GetGenericTypeDefinition() == typeof(IPoolable<>))
                 {
-                    poolItemType = candidate;
+                    return iface.GetGenericArguments()[0];
                 }
             }
 
-            return poolItemType;
+            return null;
         }
 
         public void ClearAllPools()
