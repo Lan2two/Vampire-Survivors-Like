@@ -36,14 +36,14 @@ namespace SurvivorsGame
 
                         if (burstDelay <= 0f)
                         {
-                            SpawnBullet(ctx, halfSpread, currentSign, shootPoints[i]);
+                            SpawnBullet(ctx, halfSpread, currentSign, point);
                         }
                         else
                         {
                             tree.CreateTimer(burstDelay, false).Timeout += () =>
                             {
                                 if (!IsInstanceValid(ctx.Launcher) || !IsInstanceValid(point) || generation != ctx.SpawnGeneration) return;
-                                SpawnBullet(ctx, halfSpread, currentSign, shootPoints[i]);
+                                SpawnBullet(ctx, halfSpread, currentSign, point);
                             };
                         }
                     }
