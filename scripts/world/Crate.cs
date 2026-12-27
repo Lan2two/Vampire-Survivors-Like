@@ -1,11 +1,13 @@
 namespace SurvivorsGame
 {
+    using System;
+
     using System.Collections.Generic;
     using System.Threading.Tasks;
     using Godot;
     using Godot.Collections;
 
-    public partial class Crate : Node2D
+    public partial class Crate : Node2D, IPoolable<Crate>
     {
         [ExportGroup("Drop Tabel")]
         [Export] private Array<Strategy> CommonTable { get; set; }
@@ -34,6 +36,8 @@ namespace SurvivorsGame
         private Tween _reelTween;
         private UpgradeChoice _reward;
         private bool _pausedByCrate;
+
+        public Action<Crate> ReturnToPool { get; set; }
 
         private int FinalIndex => ScrollAmount + PaddingAmount;
         private InventoryManager Inventory => this.GetPlayer().InventoryManager;
@@ -76,7 +80,8 @@ namespace SurvivorsGame
             )
             {
                 IncludeEvolutions = false,
-                AllowDuplicates = true
+                AllowDuplicates = true,
+                IsEligible = PruneStrategies
             };
 
             _canvasLayer.ProcessMode = ProcessModeEnum.Always;
@@ -104,13 +109,60 @@ namespace SurvivorsGame
             }
         }
 
+        public void OnSpawn()
+        {
+            Reset();
+            _interactableComponent?.SetDeferred(Area2D.PropertyName.Monitorable, true);
+            if (_interactableComponent != null)
+            {
+                _interactableComponent.IsInteractable = true;
+            }
+
+            Show();
+            ProcessMode = ProcessModeEnum.Inherit;
+        }
+
+        public void OnDespawn()
+        {
+            Reset();
+            _interactableComponent?.SetDeferred(Area2D.PropertyName.Monitorable, false);
+            if (_interactableComponent != null)
+            {
+                _interactableComponent.IsInteractable = false;
+            }
+
+            Hide();
+            SetDeferred(Node.PropertyName.ProcessMode, (int)ProcessModeEnum.Disabled);
+        }
+
+        private void Reset()
+        {
+            _reelTween?.Kill();
+            _reelTween = null;
+
+            if (_pausedByCrate && IsInsideTree())
+            {
+                GetTree().Paused = false;
+            }
+            _pausedByCrate = false;
+            _reward = null;
+
+            if (_canvasLayer != null)
+            {
+                _canvasLayer.Visible = false;
+                _canvasLayer.ProcessMode = ProcessModeEnum.Disabled;
+            }
+            if (_carouselMenuContainer != null)
+            {
+                _carouselMenuContainer.SelectedIndex = PaddingAmount;
+            }
+        }
 
         private void SetupReel()
         {
             for (int i = 0; i < ScrollAmount + (PaddingAmount * 2); i++)
             {
                 CustomButton instance = Scene.Instantiate<CustomButton>();
-
                 instance.Material = instance.Material?.Duplicate() as Material;
                 _carouselOffset.AddChild(instance);
                 _buttons.Add(instance);
@@ -134,12 +186,13 @@ namespace SurvivorsGame
             if (_reward == null)
             {
                 GD.Print("Crate: no upgrade available, crate empty");
-                QueueFree();
+                Release();
                 return;
             }
 
             FillReel(choices);
 
+            _canvasLayer.ProcessMode = ProcessModeEnum.Always;
             _canvasLayer.Visible = true;
             _carouselMenuContainer.SelectedIndex = PaddingAmount;
 
@@ -184,20 +237,22 @@ namespace SurvivorsGame
             tween.SetPauseMode(Tween.TweenPauseMode.Process);
             tween.TweenProperty(_buttons[FinalIndex], Control.PropertyName.Scale.ToString(), new Vector2(1.5f, 1.5f), 0.085f);
 
-            GetTree().CreateTimer(ResultDuration, true).Timeout += Close;
+            GetTree().CreateTimer(ResultDuration, true).Timeout += Release;
         }
 
-        private void Close()
+        private void Release()
         {
             if (!IsInstanceValid(this) || !IsInsideTree()) return;
 
-            _canvasLayer.Visible = false;
-            if (_pausedByCrate)
+            if (ReturnToPool != null)
             {
-                GetTree().Paused = false;
-                _pausedByCrate = false;
+                ReturnToPool.Invoke(this);
             }
-            QueueFree();
+            else
+            {
+                Reset();
+                QueueFree();
+            }
         }
     }
 }

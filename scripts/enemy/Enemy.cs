@@ -4,7 +4,7 @@ namespace SurvivorsGame
     using System;
     using System.Collections.Generic;
 
-    public partial class Enemy : Area2D, IPoolable, IHasHurtbox
+    public partial class Enemy : Area2D, IPoolable<Enemy>, IHasHurtbox
     {
         [Export] private float DespawnRadius { get; set; } = 420f;
         public float HurtboxRadius = 6;

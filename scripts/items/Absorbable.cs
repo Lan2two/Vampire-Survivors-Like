@@ -5,7 +5,7 @@ namespace SurvivorsGame
     using System.Collections.Generic;
 
     [GlobalClass]
-    public partial class Absorbable : Area2D, IUpgradable, IPoolable
+    public partial class Absorbable : Area2D, IUpgradable, IPoolable<Absorbable>
     {
         [Export] private float MergeRadius { get; set; } = 25f;
         [Export] private float CollectRadius { get; set; } = 12f;

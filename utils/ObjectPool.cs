@@ -10,10 +10,11 @@ namespace SurvivorsGame
         int Available { get; }
         bool IsUsableFor(Node parent);
         Task PrewarmAsync(int targetCount, PrewarmBudget budget);
+        Node GetNode();
         void Clear();
     }
 
-    public class ObjectPool<T> : IPool where T : Node, IPoolable
+    public class ObjectPool<T> : IPool where T : Node, IPoolable<T>
     {
         private readonly Queue<T> _pool = new();
         private readonly HashSet<T> _pooledSet = new();
@@ -76,10 +77,12 @@ namespace SurvivorsGame
             }
 
             T instance = _scene.Instantiate<T>();
+            instance.ReturnToPool = Return;
             _parent.AddChild(instance);
             return instance;
         }
 
+        public Node GetNode() => Get();
 
         public T Get()
         {

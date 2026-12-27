@@ -3,7 +3,7 @@ namespace SurvivorsGame
     using System;
     using Godot;
 
-    public partial class Projectile : Weapon, IPoolable
+    public partial class Projectile : Weapon, IPoolable<Projectile>
     {
         [Export] float RedirectRadius { get; set; } = 48;
         public ProjectileData Config;

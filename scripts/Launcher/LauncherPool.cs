@@ -34,8 +34,8 @@ namespace SurvivorsGame
                 SceneTree tree = _owner.GetTree();
                 Node poolParent = tree.CurrentScene ?? tree.Root;
                 Release();
-                Pool = PoolManager.Instance?.GetPool<Projectile>(attackScene, poolParent)
-                    ?? new ObjectPool<Projectile>(attackScene, poolParent, 0);
+                Pool = (ObjectPool<Projectile>)(PoolManager.Instance?.GetPool(attackScene, poolParent)
+                    ?? new ObjectPool<Projectile>(attackScene, poolParent, 0));
                 _parent = null;
                 _ownsPool = false;
             }

@@ -24,23 +24,31 @@ namespace SurvivorsGame
             }
         }
 
-        public ObjectPool<T> GetPool<T>(PackedScene scene, Node parent, int initialSize = 0, int expandSize = 16) where T : Node, IPoolable
+        public IPool GetPool(PackedScene scene, Node parent, int initialSize = 0, int expandSize = 16)
         {
             if (scene == null || !IsInstanceValid(parent))
             {
                 return null;
             }
 
-            if (_pools.TryGetValue(scene, out IPool existing))
+            if (_pools.TryGetValue(scene, out IPool existing) && existing.IsUsableFor(parent))
             {
-                if (existing is ObjectPool<T> typed && typed.IsUsableFor(parent))
-                {
-                    return typed;
-                }
-                GD.PushWarning($"PoolManager: '{scene.ResourcePath}' already has a pool with an incompatible type or parent; replacing that pool");
+                return existing;
             }
 
-            ObjectPool<T> pool = new ObjectPool<T>(scene, parent, initialSize, expandSize);
+            Node sample = scene.Instantiate();
+            Type nodeType = sample.GetType();
+            Type poolItemType = GetPoolItemType(nodeType);
+            sample.Free();
+
+            if (poolItemType == null)
+            {
+                GD.PrintErr($"PoolManager: scene '{scene.ResourcePath}' root ({nodeType.Name}) does not implement IPoolable");
+                return null;
+            }
+
+            Type poolType = typeof(ObjectPool<>).MakeGenericType(poolItemType);
+            IPool pool = (IPool)Activator.CreateInstance(poolType, scene, parent, initialSize, expandSize);
             _pools[scene] = pool;
             return pool;
         }
@@ -96,7 +104,7 @@ namespace SurvivorsGame
             Type poolItemType = null;
             for (Type candidate = nodeType; candidate != null && typeof(Node).IsAssignableFrom(candidate); candidate = candidate.BaseType)
             {
-                if (typeof(IPoolable).IsAssignableFrom(candidate))
+                if (typeof(IPoolable<Type>).IsAssignableFrom(candidate))
                 {
                     poolItemType = candidate;
                 }

@@ -54,7 +54,7 @@ namespace SurvivorsGame
             }
         }
 
-        private ObjectPool<Absorbable> GetOrCreatePool(PackedScene scene)
+        private ObjectPool<T> GetOrCreatePool<T>(PackedScene scene) where T : Node, IPoolable<T>
         {
             if (!IsInstanceValid(_currentScene))
             {
@@ -65,7 +65,7 @@ namespace SurvivorsGame
                 return null;
             }
 
-            return PoolManager.Instance.GetPool<Absorbable>(scene, _currentScene);
+            return (ObjectPool<T>)PoolManager.Instance.GetPool(scene, _currentScene);
         }
 
         private void OnDeath()
@@ -73,7 +73,7 @@ namespace SurvivorsGame
             DropAbsorbable(XpOrbScene, XpDropRate, Enemy.XpAmount);
             DropAbsorbable(HpOrbScene, HealthDropRate);
             DropAbsorbable(CoinScene, CoinDroprate, Enemy.CoinAmount);
-            DropItem(LootDropRate);
+            RollItem(LootDropRate);
         }
 
         public void DropAbsorbable(PackedScene packedScene, float chance, float amount = 0)
@@ -90,7 +90,7 @@ namespace SurvivorsGame
                 return;
             }
 
-            ObjectPool<Absorbable> pool = GetOrCreatePool(packedScene);
+            ObjectPool<Absorbable> pool = GetOrCreatePool<Absorbable>(packedScene);
             if (pool == null)
             {
                 GD.PrintErr("LootComponent cannot drop loot because there is no current scene.");
@@ -110,7 +110,7 @@ namespace SurvivorsGame
             instance.OnSpawn();
         }
 
-        public void DropItem(float chance)
+        public void RollItem(float chance)
         {
             if (LootTable.Count == 0)
             {
@@ -124,17 +124,13 @@ namespace SurvivorsGame
             }
 
             int randItemIndex = GD.RandRange(0, LootTable.Count - 1);
-            DropScene(LootTable[randItemIndex]);
+            PackedScene rolledItem = LootTable[randItemIndex];
+            DropScene(rolledItem);
         }
 
-        private Node2D DropScene(PackedScene scene)
+        private void DropScene(PackedScene scene)
         {
-            Node2D sceneInstance = scene.Instantiate<Node2D>();
-            if (sceneInstance == null)
-            {
-                GD.PrintErr("LootComponent failed to instantiate Scene.");
-                return null;
-            }
+            if (scene == null) return;
 
             if (!IsInstanceValid(_currentScene))
             {
@@ -142,14 +138,28 @@ namespace SurvivorsGame
             }
             if (_currentScene == null)
             {
-                sceneInstance.Free();
                 GD.PrintErr("LootComponent cannot drop loot because there is no current scene.");
-                return null;
+                return;
             }
 
-            sceneInstance.GlobalPosition = Enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
-            _currentScene.CallDeferred(Node.MethodName.AddChild, sceneInstance);
-            return sceneInstance;
+            IPool pool = PoolManager.Instance.GetPool(scene, _currentScene);
+            if (pool == null)
+            {
+                GD.PrintErr("LootComponent failed to get a pool");
+                return;
+            }
+
+            if (pool.GetNode() is not Node2D instance)
+            {
+                GD.PrintErr("LootComponent failed to get a Node2D from the pool");
+                return;
+            }
+
+            instance.GlobalPosition = Enemy.GlobalPosition + new Vector2(GD.RandRange(-5, 5), GD.RandRange(-5, 5));
+            if (instance is IPoolable poolable)
+            {
+                poolable.OnSpawn();
+            }
         }
 
         public IEnumerable<(PackedScene scene, int count)> GetPoolRequirements()

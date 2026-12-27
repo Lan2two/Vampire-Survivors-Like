@@ -86,9 +86,9 @@ namespace SurvivorsGame
                 return cached;
             }
 
-            ObjectPool<Enemy> pool = PoolManager.Instance != null
-            ? PoolManager.Instance.GetPool<Enemy>(scene, currentScene)
-            : new ObjectPool<Enemy>(scene, currentScene, 0);
+            ObjectPool<Enemy> pool = (ObjectPool<Enemy>)(PoolManager.Instance != null
+            ? PoolManager.Instance.GetPool(scene, currentScene)
+            : new ObjectPool<Enemy>(scene, currentScene, 0));
             _enemyPools[scene] = pool;
             return pool;
         }
