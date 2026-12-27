@@ -1,0 +1,203 @@
+namespace SurvivorsGame
+{
+    using System.Collections.Generic;
+    using System.Threading.Tasks;
+    using Godot;
+    using Godot.Collections;
+
+    public partial class Crate : Node2D
+    {
+        [ExportGroup("Drop Tabel")]
+        [Export] private Array<Strategy> CommonTable { get; set; }
+        [Export] private Array<Strategy> RareTable { get; set; }
+        [Export] private Array<Strategy> EpicTable { get; set; }
+        [Export] private Array<Strategy> LegendaryTable { get; set; }
+
+        [Export] private float CommonWeight { get; set; }
+        [Export] private float RareWeight { get; set; }
+        [Export] private float EpicWeight { get; set; }
+        [Export] private float LegendaryWeight { get; set; }
+
+        [ExportGroup("Reel Settings")]
+        [Export] private int PaddingAmount { get; set; } = 3;
+        [Export] private int ScrollAmount { get; set; } = 30;
+        [Export] private PackedScene Scene { get; set; }
+        [Export] private float ReelDuration { get; set; } = 3.5f;
+        [Export] private float ResultDuration { get; set; } = 1.5f;
+
+        private readonly List<CustomButton> _buttons = new();
+        private UpgradeRoller _roller;
+        private CanvasLayer _canvasLayer;
+        private InteractableComponent _interactableComponent;
+        private CarouselMenuContainer _carouselMenuContainer;
+        private Control _carouselOffset;
+        private Tween _reelTween;
+        private UpgradeChoice _reward;
+        private bool _pausedByCrate;
+
+        private int FinalIndex => ScrollAmount + PaddingAmount;
+        private InventoryManager Inventory => this.GetPlayer().InventoryManager;
+
+        public override void _Ready()
+        {
+            _interactableComponent = GetNodeOrNull<InteractableComponent>("InteractableComponent");
+            _canvasLayer = GetNodeOrNull<CanvasLayer>("CanvasLayer");
+            _carouselMenuContainer = _canvasLayer?.GetNodeOrNull<CarouselMenuContainer>("CarouselMenuContainer");
+            _carouselOffset = _carouselMenuContainer?.GetNodeOrNull<Control>("Offset");
+
+            if (_interactableComponent == null)
+            {
+                GD.PrintErr("InteractableComponent not found in Crate");
+                return;
+            }
+
+            if (_canvasLayer == null)
+            {
+                GD.PrintErr("CanvasLayer not found in Crate");
+                return;
+            }
+
+            if (_carouselMenuContainer == null)
+            {
+                GD.PrintErr("CarouselMenuContainer not found in Crate");
+                return;
+            }
+
+            if (Scene == null)
+            {
+                GD.PrintErr("Scene is not set int Crate");
+                return;
+            }
+
+            _roller = new UpgradeRoller(
+                CommonTable, RareTable, EpicTable, LegendaryTable,
+                CommonWeight, RareWeight, EpicWeight, LegendaryWeight,
+                null
+            )
+            {
+                IncludeEvolutions = false,
+                AllowDuplicates = true
+            };
+
+            _canvasLayer.ProcessMode = ProcessModeEnum.Always;
+            _canvasLayer.Visible = false;
+            SetupReel();
+
+            string keyName = this.GetActionKeyName("interact");
+            _interactableComponent.InteractName = $"Open [{keyName}]";
+
+            _interactableComponent.Interact += OnInteract;
+        }
+
+        public override void _ExitTree()
+        {
+            if (_interactableComponent != null)
+            {
+                _interactableComponent.Interact -= OnInteract;
+            }
+
+            _reelTween?.Kill();
+
+            if (_pausedByCrate && IsInsideTree())
+            {
+                GetTree().Paused = false;
+            }
+        }
+
+
+        private void SetupReel()
+        {
+            for (int i = 0; i < ScrollAmount + (PaddingAmount * 2); i++)
+            {
+                CustomButton instance = Scene.Instantiate<CustomButton>();
+
+                instance.Material = instance.Material?.Duplicate() as Material;
+                _carouselOffset.AddChild(instance);
+                _buttons.Add(instance);
+            }
+            _carouselMenuContainer.SelectedIndex = PaddingAmount;
+        }
+
+        private bool PruneStrategies(Strategy strategy)
+        {
+            return Inventory == null || EvolutionRecipe.CountOwned(Inventory, strategy) < strategy.MaxStackSize;
+        }
+
+        private void OnInteract()
+        {
+            if (_roller == null || Inventory == null || GetTree().Paused) return;
+            _interactableComponent.IsInteractable = false;
+
+            List<UpgradeChoice> choices = _roller.Roll(_buttons.Count, Inventory);
+            _reward = FinalIndex < choices.Count ? choices[FinalIndex] : null;
+
+            if (_reward == null)
+            {
+                GD.Print("Crate: no upgrade available, crate empty");
+                QueueFree();
+                return;
+            }
+
+            FillReel(choices);
+
+            _canvasLayer.Visible = true;
+            _carouselMenuContainer.SelectedIndex = PaddingAmount;
+
+            GetTree().Paused = true;
+            _pausedByCrate = true;
+
+            _reelTween = CreateTween();
+            _reelTween.SetPauseMode(Tween.TweenPauseMode.Process);
+            _reelTween.TweenProperty(_carouselMenuContainer, "SelectedIndex", FinalIndex, ReelDuration)
+                .SetTrans(Tween.TransitionType.Cubic)
+                .SetEase(Tween.EaseType.Out);
+            _reelTween.Finished += OnReelFinishedAsync;
+        }
+
+        private void FillReel(List<UpgradeChoice> choices)
+        {
+            for (int i = 0; i < _buttons.Count; i++)
+            {
+                UpgradeChoice choice = choices[i] ?? _reward;
+                Strategy strategy = choice.Strategy;
+                CustomButton btn = _buttons[i];
+
+                btn.SetShader(Colors.Black, choice.Rarity.Color(), 0.1f, true);
+                btn.Icon = strategy.ItemIcon;
+                btn.Text = $"{strategy.ItemName}\n{strategy.GetDescription()}";
+            }
+        }
+
+        private async void OnReelFinishedAsync()
+        {
+            Inventory?.AddItem(_reward.Strategy);
+            _carouselMenuContainer.SmoothingSpeed = 10;
+            _carouselMenuContainer.OpacityStrength = 2;
+
+            await Task.Delay(500);
+            if (!IsInstanceValid(this) || !IsInsideTree()) return;
+
+            _carouselMenuContainer.ProcessMode = ProcessModeEnum.Disabled;
+            _buttons[FinalIndex].PivotOffsetRatio = new Vector2(0.5f, 0.5f);
+
+            Tween tween = CreateTween();
+            tween.SetPauseMode(Tween.TweenPauseMode.Process);
+            tween.TweenProperty(_buttons[FinalIndex], Control.PropertyName.Scale.ToString(), new Vector2(1.5f, 1.5f), 0.085f);
+
+            GetTree().CreateTimer(ResultDuration, true).Timeout += Close;
+        }
+
+        private void Close()
+        {
+            if (!IsInstanceValid(this) || !IsInsideTree()) return;
+
+            _canvasLayer.Visible = false;
+            if (_pausedByCrate)
+            {
+                GetTree().Paused = false;
+                _pausedByCrate = false;
+            }
+            QueueFree();
+        }
+    }
+}

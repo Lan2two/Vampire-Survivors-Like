@@ -7,13 +7,11 @@
 
 [sub_resource type="Resource" id="Resource_sr2we"]
 script = ExtResource("3_gg5up")
-UpgradeCritRate = 100.0
 Tag = 1
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_6ijai"]
 script = ExtResource("3_gg5up")
-UpgradeCritRate = 100.0
 Tag = 4
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 

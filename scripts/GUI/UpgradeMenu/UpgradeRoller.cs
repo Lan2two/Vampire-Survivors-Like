@@ -1,6 +1,7 @@
 namespace SurvivorsGame
 {
     using System;
+    using System.Collections;
     using System.Collections.Generic;
     using Godot;
     using Godot.Collections;
@@ -13,6 +14,10 @@ namespace SurvivorsGame
         private readonly Array<Strategy> _common, _rare, _epic, _legendary;
         private readonly float _commonWeight, _rareWeight, _epicWeight, _legendaryWeight;
         private readonly Array<EvolutionRecipe> _recipes;
+
+        public bool IncludeEvolutions { get; set; } = true;
+        public bool AllowDuplicates { get; set; } = false;
+        public Func<Strategy, bool> IsEligible { get; set; }
 
         public UpgradeRoller(
             Array<Strategy> common, Array<Strategy> rare, Array<Strategy> epic, Array<Strategy> legendary,
@@ -39,7 +44,7 @@ namespace SurvivorsGame
             HashSet<Strategy> picked = new();
 
             List<EvolutionRecipe> ready = new();
-            if (_recipes != null)
+            if (IncludeEvolutions && _recipes != null)
             {
                 foreach (EvolutionRecipe recipe in _recipes)
                 {
@@ -74,32 +79,61 @@ namespace SurvivorsGame
             for (int attempt = 0; attempt < MaxAttempts; attempt++)
             {
                 Rarity rarity = RollRarity((float)GD.RandRange(0f, totalWeight));
-                Array<Strategy> table = TableFor(rarity);
-
-                if (table == null || table.Count == 0)
+                Strategy candidate = PickFrom(TableFor(rarity), picked);
+                if (candidate != null)
                 {
-                    rarity = Rarity.Common;
-                    table = _common;
-                }
-                if (table == null || table.Count == 0) break;
-
-                Strategy candidate = table[GD.RandRange(0, table.Count - 1)];
-                if (picked.Add(candidate))
-                {
+                    picked.Add(candidate);
                     return new UpgradeChoice(candidate, rarity);
                 }
             }
 
             foreach (Rarity rarity in FallbackOrder)
             {
-                Array<Strategy> table = TableFor(rarity);
-                if (table != null && table.Count > 0)
+                Strategy candidate = PickFrom(TableFor(rarity), picked);
+                if (candidate != null)
                 {
-                    return new UpgradeChoice(table[GD.RandRange(0, table.Count - 1)], rarity);
+                    picked.Add(candidate);
+                    return new UpgradeChoice(candidate, rarity);
+                }
+            }
+
+            foreach (Rarity rarity in FallbackOrder)
+            {
+                Strategy candidate = PickFrom(TableFor(rarity), null);
+                if (candidate != null)
+                {
+                    return new UpgradeChoice(candidate, rarity);
                 }
             }
 
             return null;
+        }
+
+        private Strategy PickFrom(Array<Strategy> table, HashSet<Strategy> picked)
+        {
+            if (table == null) return null;
+
+            int candidates = 0;
+            foreach (Strategy strategy in table)
+            {
+                if (IsCandidate(strategy, picked)) candidates++;
+            }
+            if (candidates == 0) return null;
+
+            int pick = GD.RandRange(0, candidates - 1);
+            foreach (Strategy strategy in table)
+            {
+                if (IsCandidate(strategy, picked) && pick-- == 0) return strategy;
+            }
+
+            return null;
+        }
+
+        private bool IsCandidate(Strategy strategy, HashSet<Strategy> picked)
+        {
+            if (strategy == null) return false;
+            if (!AllowDuplicates && picked != null && picked.Contains(strategy)) return false;
+            return IsEligible == null || IsEligible(strategy);
         }
 
         private Rarity RollRarity(float roll)

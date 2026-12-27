@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://bi226kkohh0fe" path="res://scripts/components/VelocityComponent.cs" id="11_w8i8w"]
 [ext_resource type="Script" uid="uid://cewm15wxhuelr" path="res://scripts/components/HitFlashComponent.cs" id="13_wtq4b"]
 [ext_resource type="Script" uid="uid://be1ra4a5fewk7" path="res://scripts/components/AttackComponent.cs" id="15_g0wcc"]
+[ext_resource type="PackedScene" uid="uid://u7l63fhw58w5" path="res://scenes/Crate.tscn" id="15_rogs8"]
 [ext_resource type="Script" uid="uid://dnk7siajx4ooa" path="res://scripts/components/KnockbackComponent.cs" id="16_s1ycm"]
 [ext_resource type="Script" uid="uid://c4u65le22r3fl" path="res://scripts/components/LootComponent.cs" id="16_shcg2"]
 [ext_resource type="PackedScene" uid="uid://cu1txkretppd7" path="res://scenes/xp_orb.tscn" id="17_ile5s"]
@@ -174,6 +175,7 @@ metadata/_custom_type_script = "uid://cdw8gc8lrtxck"
 
 [node name="LootComponent" type="Node" parent="." unique_id=1869586982 node_paths=PackedStringArray("Enemy", "DeathState")]
 script = ExtResource("16_shcg2")
+LootTable = Array[PackedScene]([ExtResource("15_rogs8")])
 Enemy = NodePath("..")
 DeathState = NodePath("../StateMachine/Death")
 XpOrbScene = ExtResource("17_ile5s")

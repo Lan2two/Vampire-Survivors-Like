@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://u7l63fhw58w5"]
+
+[ext_resource type="Script" uid="uid://ckinxuwid4ka0" path="res://scripts/world/Crate.cs" id="1_vfgfk"]
+[ext_resource type="Script" uid="uid://yqp04a743l0o" path="res://scripts/components/InteractableComponent.cs" id="2_s1hur"]
+[ext_resource type="Script" uid="uid://bvmqx1qgbu7qg" path="res://utils/strategy/PlayerSpeedStrategy.cs" id="3_3dvhg"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="3_du6xk"]
+[ext_resource type="Script" uid="uid://dm0ibj6ewsvk1" path="res://scripts/GUI/CarouselMenuContainer.cs" id="4_3dvhg"]
+[ext_resource type="Script" uid="uid://1h87b88g3qhp" path="res://utils/strategy/PlayerHealthStrategy.cs" id="4_q7dns"]
+[ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="5_q7dns"]
+
+[sub_resource type="Resource" id="Resource_vfgfk"]
+script = ExtResource("3_3dvhg")
+metadata/_custom_type_script = "uid://bvmqx1qgbu7qg"
+
+[sub_resource type="Resource" id="Resource_s1hur"]
+script = ExtResource("4_q7dns")
+metadata/_custom_type_script = "uid://1h87b88g3qhp"
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_m6xh0"]
+radius = 16.0
+
+[sub_resource type="Gradient" id="Gradient_mcffj"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.22836539, 0.8004808)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5noyw"]
+gradient = SubResource("Gradient_mcffj")
+width = 10
+height = 8
+fill = 1
+fill_from = Vector2(0.5017361, 0.4982639)
+
+[node name="Crate" type="Node2D" unique_id=1684356224]
+script = ExtResource("1_vfgfk")
+CommonTable = Array[Object]([SubResource("Resource_vfgfk"), SubResource("Resource_s1hur")])
+Scene = ExtResource("5_q7dns")
+
+[node name="InteractableComponent" type="Area2D" parent="." unique_id=436255355]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("2_s1hur")
+metadata/_custom_type_script = "uid://yqp04a743l0o"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractableComponent" unique_id=12251555]
+shape = SubResource("CircleShape2D_m6xh0")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1245056242]
+scale = Vector2(0.18, 0.18)
+texture = ExtResource("3_du6xk")
+
+[node name="PointLight2D" type="PointLight2D" parent="." unique_id=1494781411]
+position = Vector2(-1.0000057, 1.9999962)
+scale = Vector2(5.732422, 6.0349936)
+color = Color(0.73, 0.71248, 0.61320007, 1)
+energy = 0.6
+texture = SubResource("GradientTexture2D_5noyw")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=982831431]
+
+[node name="CarouselMenuContainer" type="Node2D" parent="CanvasLayer" unique_id=2010004994 node_paths=PackedStringArray("PositionOffsetNode")]
+position = Vector2(638, 368)
+script = ExtResource("4_3dvhg")
+IsHorizontal = true
+OpacityStrength = 0.1
+ScaleStrength = 0.1
+ScaleMin = 1.0
+SmoothingSpeed = 3.0
+FollowButtonFocus = false
+FollowMouseHover = false
+UseMouseWheel = false
+FocusOnHover = false
+PositionOffsetNode = NodePath("Offset")
+metadata/_custom_type_script = "uid://dm0ibj6ewsvk1"
+
+[node name="Offset" type="Control" parent="CanvasLayer/CarouselMenuContainer" unique_id=1745323674]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -114.00001
+offset_right = -74.00001
+offset_bottom = 40.0

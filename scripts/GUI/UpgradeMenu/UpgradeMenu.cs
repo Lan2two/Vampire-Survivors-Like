@@ -197,7 +197,7 @@ namespace SurvivorsGame
             }
 
             btn.Visible = true;
-            btn.SetShader(Colors.Black, choice.Rarity.BorderColor(), 0.1f, true);
+            btn.SetShader(Colors.Black, choice.Rarity.Color(), 0.1f, true);
 
             Strategy strategy = choice.Strategy;
             btn.Icon = strategy.ItemIcon;

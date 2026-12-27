@@ -25,7 +25,7 @@ namespace SurvivorsGame
 
     public static class RarityExtensions
     {
-        public static Color BorderColor(this Rarity rarity) => rarity switch
+        public static Color Color(this Rarity rarity) => rarity switch
         {
             Rarity.Legendary => Colors.Goldenrod,
             Rarity.Epic => Colors.WebPurple,

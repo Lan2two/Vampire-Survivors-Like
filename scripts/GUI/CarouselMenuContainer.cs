@@ -15,10 +15,10 @@ namespace SurvivorsGame
         [Export] public bool WraparoundEnabled { get; private set; } = false;
         [Export] public float Radius { get; private set; } = 300.0f;
         [Export] public float WraparoundWidth { get; private set; } = 100.0f;
-        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float OpacityStrength { get; private set; } = 1.0f;
-        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float ScaleStrength { get; private set; } = 1.0f;
-        [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float ScaleMin { get; private set; } = 0.5f;
-        [Export] public float SmoothingSpeed { get; private set; } = 10.0f;
+        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float OpacityStrength { get; set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float ScaleStrength { get; set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float ScaleMin { get; set; } = 0.5f;
+        [Export] public float SmoothingSpeed { get; set; } = 10.0f;
 
         [Export]
         public int SelectedIndex
