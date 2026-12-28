@@ -42,6 +42,13 @@ namespace SurvivorsGame
         private int FinalIndex => ScrollAmount + PaddingAmount;
         private InventoryManager Inventory => this.GetPlayer().InventoryManager;
 
+        private float _initialOpacityStrength;
+        private float _initialSelectedScale;
+        private float _initialUnselectedScale;
+        private float _initialScaleStrength;
+        private float _initialScaleMin;
+        private float _initialSmoothingSpeed;
+
         public override void _Ready()
         {
             _interactableComponent = GetNodeOrNull<InteractableComponent>("InteractableComponent");
@@ -83,6 +90,13 @@ namespace SurvivorsGame
                 AllowDuplicates = true,
                 IsEligible = PruneStrategies
             };
+
+            _initialOpacityStrength = _carouselMenuContainer.OpacityStrength;
+            _initialSelectedScale = _carouselMenuContainer.SelectedScale;
+            _initialUnselectedScale = _carouselMenuContainer.UnselectedScale;
+            _initialScaleStrength = _carouselMenuContainer.ScaleStrength;
+            _initialScaleMin = _carouselMenuContainer.ScaleMin;
+            _initialSmoothingSpeed = _carouselMenuContainer.SmoothingSpeed;
 
             _canvasLayer.ProcessMode = ProcessModeEnum.Always;
             _canvasLayer.Visible = false;
@@ -155,7 +169,18 @@ namespace SurvivorsGame
             if (_carouselMenuContainer != null)
             {
                 _carouselMenuContainer.SelectedIndex = PaddingAmount;
+                ResetReelScale();
             }
+        }
+
+        public void ResetReelScale()
+        {
+            _carouselMenuContainer.OpacityStrength = _initialOpacityStrength;
+            _carouselMenuContainer.SelectedScale = _initialSelectedScale;
+            _carouselMenuContainer.UnselectedScale = _initialUnselectedScale;
+            _carouselMenuContainer.ScaleStrength = _initialScaleStrength;
+            _carouselMenuContainer.ScaleMin = _initialScaleMin;
+            _carouselMenuContainer.SmoothingSpeed = _initialSmoothingSpeed;
         }
 
         private void SetupReel()
@@ -204,7 +229,7 @@ namespace SurvivorsGame
             _reelTween.TweenProperty(_carouselMenuContainer, "SelectedIndex", FinalIndex, ReelDuration)
                 .SetTrans(Tween.TransitionType.Cubic)
                 .SetEase(Tween.EaseType.Out);
-            _reelTween.Finished += OnReelFinishedAsync;
+            _reelTween.Finished += OnReelFinished;
         }
 
         private void FillReel(List<UpgradeChoice> choices)
@@ -221,21 +246,13 @@ namespace SurvivorsGame
             }
         }
 
-        private async void OnReelFinishedAsync()
+        private void OnReelFinished()
         {
             Inventory?.AddItem(_reward.Strategy);
+            _buttons[FinalIndex].PivotOffsetRatio = new Vector2(0.5f, 0.5f);
             _carouselMenuContainer.SmoothingSpeed = 10;
             _carouselMenuContainer.OpacityStrength = 1;
-
-            await Task.Delay(500);
-            if (!IsInstanceValid(this) || !IsInsideTree()) return;
-
-            _carouselMenuContainer.ProcessMode = ProcessModeEnum.Disabled;
-            _buttons[FinalIndex].PivotOffsetRatio = new Vector2(0.5f, 0.5f);
-
-            Tween tween = CreateTween();
-            tween.SetPauseMode(Tween.TweenPauseMode.Process);
-            tween.TweenProperty(_buttons[FinalIndex], Control.PropertyName.Scale.ToString(), new Vector2(1.5f, 1.5f), 0.085f);
+            _carouselMenuContainer.SelectedScale = 1.5f;
 
             GetTree().CreateTimer(ResultDuration, true).Timeout += Release;
         }

@@ -60,7 +60,7 @@ namespace SurvivorsGame
             if (!Engine.IsEditorHint())
             {
                 _lastMousePos = GetViewport().GetMousePosition();
-                if (StartFocused || !GodotObject.IsInstanceValid(CurrentFocused))
+                if (StartFocused || !IsInstanceValid(CurrentFocused))
                 {
                     SetFocused();
                 }
