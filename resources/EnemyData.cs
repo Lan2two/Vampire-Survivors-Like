@@ -2,6 +2,7 @@ namespace SurvivorsGame
 {
     using System.Collections.Generic;
     using Godot;
+    using Godot.Collections;
 
     [GlobalClass]
     public partial class EnemyData : Resource, IPoolPrewarmer
@@ -14,7 +15,7 @@ namespace SurvivorsGame
         [Export] public float XpAmount { get; set; } = 2f;
         [Export] public float Scale { get; set; } = 1f;
         [Export] public Color Modulate { get; set; } = Colors.White;
-
+        [Export] public Array<PackedScene> ItemDrops { get; set; } = new();
         private PackedScene _enemyScene;
         [Export]
         public PackedScene EnemyScene

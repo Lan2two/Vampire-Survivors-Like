@@ -1,6 +1,7 @@
 namespace SurvivorsGame
 {
     using Godot;
+    using Godot.Collections;
     using System;
     using System.Collections.Generic;
 
@@ -20,6 +21,7 @@ namespace SurvivorsGame
         public KnockbackComponent KnockbackComponent;
         public StatusManager StatusManager;
         public HurtboxComponent HurtboxComponent;
+        public LootComponent LootComponent;
         public HurtboxComponent Hurtbox => HurtboxComponent;
         public AttackLauncher AttackLauncher;
 
@@ -69,6 +71,7 @@ namespace SurvivorsGame
             StatusManager = GetNodeOrNull<StatusManager>("StatusManager");
             HurtboxComponent = GetNodeOrNull<HurtboxComponent>("HurtboxComponent");
             AttackLauncher = GetNodeOrNull<AttackLauncher>("AttackLauncher");
+            LootComponent = GetNodeOrNull<LootComponent>("LootComponent");
 
             if (Collisionbox?.Shape is CircleShape2D circle)
             {
@@ -224,7 +227,7 @@ namespace SurvivorsGame
         }
 
         public void SetStats(float hp = 15f, float defense = 0, float maxSpeed = 25f, float coinAmount = 2f,
-        float xpAmount = 2f, float scale = 1f, Color color = default, bool hasLauncher = false)
+        float xpAmount = 2f, float scale = 1f, Array<PackedScene> itemDrops = null, Color color = default, bool hasLauncher = false)
         {
             if (HealthComponent == null || VelocityComponent == null || AnimatedSprite == null) return;
 
@@ -236,6 +239,7 @@ namespace SurvivorsGame
             AnimatedSprite.Modulate = color == default ? Colors.White : color;
             CoinAmount = coinAmount;
             XpAmount = xpAmount;
+            LootComponent.LootTable.AddRange(itemDrops);
 
             CurrentRadius = HurtboxRadius * safeScale;
 

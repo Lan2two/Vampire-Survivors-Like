@@ -186,6 +186,7 @@ namespace SurvivorsGame
                     targetData.CoinAmount,
                     targetData.XpAmount,
                     targetData.Scale,
+                    targetData.ItemDrops,
                     targetData.Modulate,
                     hasLauncher: targetData.AttackLauncherData != null
                     );

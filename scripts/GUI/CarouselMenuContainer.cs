@@ -16,6 +16,8 @@ namespace SurvivorsGame
         [Export] public float Radius { get; private set; } = 300.0f;
         [Export] public float WraparoundWidth { get; private set; } = 100.0f;
         [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float OpacityStrength { get; set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.1,3.0,0.05")] public float SelectedScale { get; set; } = 1.0f;
+        [Export(PropertyHint.Range, "0.1,3.0,0.05")] public float UnselectedScale { get; set; } = 0.8f;
         [Export(PropertyHint.Range, "0.1,5.0,0.1")] public float ScaleStrength { get; set; } = 1.0f;
         [Export(PropertyHint.Range, "0.0,1.0,0.05")] public float ScaleMin { get; set; } = 0.5f;
         [Export] public float SmoothingSpeed { get; set; } = 10.0f;
@@ -73,9 +75,6 @@ namespace SurvivorsGame
             }
         }
 
-        /// <summary>
-        /// Call this from your UI controller (or via button/tab signals) to focus this specific carousel.
-        /// </summary>
         public void SetFocused()
         {
             if (ReferenceEquals(CurrentFocused, this)) return;
@@ -144,12 +143,12 @@ namespace SurvivorsGame
         {
             if (!IsFocused || PositionOffsetNode == null) return;
 
-            var children = PositionOffsetNode.GetChildren();
-            if (SelectedIndex < 0 || SelectedIndex >= children.Count) return;
+            int count = PositionOffsetNode.GetChildCount();
+            if (SelectedIndex < 0 || SelectedIndex >= count) return;
 
-            for (int i = 0; i < children.Count; i++)
+            for (int i = 0; i < count; i++)
             {
-                if (children[i] is Control ctrl)
+                if (PositionOffsetNode.GetChild(i) is Control ctrl)
                 {
                     if (i == SelectedIndex)
                     {
@@ -168,160 +167,113 @@ namespace SurvivorsGame
         public override void _Process(double delta)
         {
             if (PositionOffsetNode == null) return;
-            var children = PositionOffsetNode.GetChildren();
-            if (children.Count == 0) return;
 
-            SelectedIndex = Mathf.Clamp(SelectedIndex, 0, children.Count - 1);
+            int count = PositionOffsetNode.GetChildCount();
+            if (count == 0) return;
+
+            SelectedIndex = Mathf.Clamp(SelectedIndex, 0, count - 1);
             float dt = (float)delta;
 
             if (!Engine.IsEditorHint())
             {
-                // Reliable mouse movement check that works even when UI controls consume input events
-                Vector2 currentMousePos = GetViewport().GetMousePosition();
-                if (currentMousePos.DistanceTo(_lastMousePos) > 5.0f)
-                {
-                    _ignoreMouseHover = false;
-                    _lastMousePos = currentMousePos;
-                }
-
-                // 1. Check if a child inside this carousel gained focus (e.g., via keyboard/gamepad)
-                if (FollowButtonFocus)
-                {
-                    for (int i = 0; i < children.Count; i++)
-                    {
-                        if (children[i] is Control control && control.HasFocus())
-                        {
-                            if (!IsFocused) SetFocused();
-                            if (SelectedIndex != i)
-                            {
-                                SelectedIndex = i;
-                                _ignoreMouseHover = true;
-                            }
-                            break;
-                        }
-                    }
-                }
-
-                // 2. Check mouse hover
-                if (FollowMouseHover && !_ignoreMouseHover)
-                {
-                    for (int i = 0; i < children.Count; i++)
-                    {
-                        if (children[i] is Control control && control.GetGlobalRect().HasPoint(control.GetGlobalMousePosition()))
-                        {
-                            if (!IsFocused && FocusOnHover)
-                            {
-                                SetFocused();
-                            }
-
-                            if (IsFocused && SelectedIndex != i)
-                            {
-                                SelectedIndex = i;
-                                UpdateFocusAndStyles();
-                            }
-                            break;
-                        }
-                    }
-                }
+                FollowInput(count);
             }
-
 
             if (WraparoundEnabled)
             {
-                float maxIndexRange = Mathf.Max(1.0f, children.Count / 2.0f);
-                for (int i = 0; i < children.Count; i++)
-                {
-                    if (children[i] is not Control child) continue;
-                    float indexDiff = (i - SelectedIndex) / maxIndexRange;
-                    float clampedDiff = Mathf.Clamp(indexDiff, -1.0f, 1.0f);
-                    float angle = clampedDiff * Mathf.Pi;
-                    Vector2 targetPos;
-                    if (IsHorizontal)
-                    {
-                        float posX = Mathf.Sin(angle) * Radius;
-                        float posY = -Mathf.Cos(angle) * WraparoundWidth;
-                        targetPos = new Vector2(posX, posY) - (child.Size / 2.0f);
-                    }
-                    else
-                    {
-                        float posX = -Mathf.Cos(angle) * WraparoundWidth;
-                        float posY = Mathf.Sin(angle) * Radius;
-                        targetPos = new Vector2(posX, posY) - (child.Size / 2.0f);
-                    }
-                    child.Position = child.Position.Lerp(targetPos, SmoothingSpeed * dt);
-                    ApplyVisuals(child, i, dt);
-                }
-                PositionOffsetNode.Position = PositionOffsetNode.Position.Lerp(Vector2.Zero, SmoothingSpeed * dt);
+                LayoutWraparound(count, dt);
             }
             else
             {
-                float currentOffset = 0.0f;
-                for (int i = 0; i < children.Count; i++)
-                {
-                    if (children[i] is not Control child) continue;
-                    Vector2 targetPos;
-                    if (IsHorizontal)
-                    {
-                        targetPos = new Vector2(currentOffset, -child.Size.Y / 2.0f);
-                        currentOffset += child.Size.X + Spacing;
-                    }
-                    else
-                    {
-                        targetPos = new Vector2(-child.Size.X / 2.0f, currentOffset);
-                        currentOffset += child.Size.Y + Spacing;
-                    }
-                    child.Position = targetPos;
-                    ApplyVisuals(child, i, dt);
-                }
-                if (children[SelectedIndex] is Control selectedChild)
-                {
-                    Vector2 targetOffsetPos;
-                    if (IsHorizontal)
-                    {
-                        float finalTargetOffsetX = -(selectedChild.Position.X + (selectedChild.Size.X / 2.0f));
-                        targetOffsetPos = new Vector2(finalTargetOffsetX, 0.0f);
-                    }
-                    else
-                    {
-                        float finalTargetOffsetY = -(selectedChild.Position.Y + (selectedChild.Size.Y / 2.0f));
-                        targetOffsetPos = new Vector2(0.0f, finalTargetOffsetY);
-                    }
-                    PositionOffsetNode.Position = PositionOffsetNode.Position.Lerp(targetOffsetPos, SmoothingSpeed * dt);
-                }
+                LayoutLinear(count, dt);
             }
+
             if (Engine.IsEditorHint())
             {
                 QueueRedraw();
             }
         }
-        private void ApplyVisuals(Control child, int index, float dt)
+
+        private void FollowInput(int count)
         {
-            float distance = Mathf.Abs(index - SelectedIndex);
-            // Scale effect
-            float targetScaleVal = Mathf.Clamp(1.0f - (distance * 0.2f * ScaleStrength), ScaleMin, 1.0f);
-            Vector2 targetScale = new Vector2(targetScaleVal, targetScaleVal);
-            child.Scale = child.Scale.Lerp(targetScale, SmoothingSpeed * dt);
-            float targetAlpha = Mathf.Clamp(1.0f - (distance * 0.3f * OpacityStrength), 0.0f, 1.0f);
-            Color modulate = child.Modulate;
-            modulate.A = Mathf.Lerp(modulate.A, targetAlpha, SmoothingSpeed * dt);
-            child.Modulate = modulate;
-            // Z-Index and Focus/Mouse Mode management
-            if (index == SelectedIndex)
+            Vector2 currentMousePos = GetViewport().GetMousePosition();
+            if (currentMousePos.DistanceTo(_lastMousePos) > 5.0f)
             {
-                child.ZIndex = 1;
-                child.MouseFilter = Control.MouseFilterEnum.Stop;
-                if (child.FocusMode == Control.FocusModeEnum.None)
+                _ignoreMouseHover = false;
+                _lastMousePos = currentMousePos;
+            }
+
+            if (FollowButtonFocus)
+            {
+                for (int i = 0; i < count; i++)
                 {
-                    child.FocusMode = Control.FocusModeEnum.All;
+                    if (PositionOffsetNode.GetChild(i) is Control control && control.HasFocus())
+                    {
+                        if (!IsFocused) SetFocused();
+                        if (SelectedIndex != i)
+                        {
+                            SelectedIndex = i;
+                            _ignoreMouseHover = true;
+                        }
+                        break;
+                    }
                 }
             }
-            else
+
+            if (FollowMouseHover && !_ignoreMouseHover)
             {
-                child.ZIndex = -Mathf.RoundToInt(distance);
-                child.MouseFilter = Control.MouseFilterEnum.Ignore;
-                child.FocusMode = Control.FocusModeEnum.None;
+                for (int i = 0; i < count; i++)
+                {
+                    if (PositionOffsetNode.GetChild(i) is Control control && control.GetGlobalRect().HasPoint(control.GetGlobalMousePosition()))
+                    {
+                        if (!IsFocused && FocusOnHover)
+                        {
+                            SetFocused();
+                        }
+
+                        if (IsFocused && SelectedIndex != i)
+                        {
+                            SelectedIndex = i;
+                            UpdateFocusAndStyles();
+                        }
+                        break;
+                    }
+                }
             }
         }
+
+        private void LayoutWraparound(int count, float dt)
+        {
+            for (int i = 0; i < count; i++)
+            {
+                if (PositionOffsetNode.GetChild(i) is not Control child) continue;
+
+                Vector2 target = CarouselLayout.WraparoundTarget(i, SelectedIndex, count, IsHorizontal, Radius, WraparoundWidth, child.Size);
+                child.Position = child.Position.Lerp(target, SmoothingSpeed * dt);
+                CarouselLayout.ApplyVisuals(child, i, SelectedIndex, SelectedScale, UnselectedScale, ScaleStrength, ScaleMin, OpacityStrength, SmoothingSpeed, dt);
+            }
+
+            PositionOffsetNode.Position = PositionOffsetNode.Position.Lerp(Vector2.Zero, SmoothingSpeed * dt);
+        }
+
+        private void LayoutLinear(int count, float dt)
+        {
+            float offset = 0.0f;
+            for (int i = 0; i < count; i++)
+            {
+                if (PositionOffsetNode.GetChild(i) is not Control child) continue;
+
+                child.Position = CarouselLayout.LinearTarget(IsHorizontal, Spacing, child.Size, ref offset);
+                CarouselLayout.ApplyVisuals(child, i, SelectedIndex, SelectedScale, UnselectedScale, ScaleStrength, ScaleMin, OpacityStrength, SmoothingSpeed, dt);
+            }
+
+            if (PositionOffsetNode.GetChild(SelectedIndex) is Control selectedChild)
+            {
+                Vector2 target = CarouselLayout.CenteringOffset(IsHorizontal, selectedChild);
+                PositionOffsetNode.Position = PositionOffsetNode.Position.Lerp(target, SmoothingSpeed * dt);
+            }
+        }
+
         public void MoveUp()
         {
             if (PositionOffsetNode == null) return;

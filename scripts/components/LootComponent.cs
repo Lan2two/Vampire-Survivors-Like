@@ -7,7 +7,7 @@ namespace SurvivorsGame
 
     public partial class LootComponent : Node, IPoolPrewarmer
     {
-        [Export] private Array<PackedScene> LootTable { get; set; } = new();
+        [Export] public Array<PackedScene> LootTable { get; set; } = new();
         [Export] private float XpDropRate { get; set; } = 100;
         [Export] private float HealthDropRate { get; set; } = .1f;
         [Export] private float CoinDroprate { get; set; } = 1f;
