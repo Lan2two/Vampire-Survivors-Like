@@ -11,35 +11,12 @@
 [ext_resource type="PackedScene" uid="uid://byx3jd4wok6sx" path="res://scenes/UpgradeRect.tscn" id="5_fuvlu"]
 [ext_resource type="Script" uid="uid://bagnvtmnb34fr" path="res://scripts/GUI/StatsDisplay.cs" id="6_rvumk"]
 [ext_resource type="StyleBox" uid="uid://clqpef5ed4om" path="res://resources/new_style_box_flat.tres" id="7_fuvlu"]
-[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="11_pn61u"]
-[ext_resource type="Script" uid="uid://chck2eeaeerer" path="res://utils/strategy/ProjectileAttackSpeedStrategy.cs" id="14_qxvih"]
-[ext_resource type="Script" uid="uid://bsi06qlqgp2au" path="res://utils/strategy/ProjectileCritDamageStrategy.cs" id="15_h5tib"]
+[ext_resource type="Resource" uid="uid://dw8qn037hs0om" path="res://resources/Tables/UpgradeTable.tres" id="12_t8u3o"]
 [ext_resource type="Script" uid="uid://1mmaum2i8n02" path="res://scripts/GUI/HealthBar.cs" id="15_vjrnn"]
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="16_8fbvn"]
-[ext_resource type="Script" uid="uid://b62e4twpi050i" path="res://utils/strategy/ProjectileKnockbackStrategy.cs" id="17_mmorv"]
-[ext_resource type="Script" uid="uid://c511gf8c34x2u" path="res://utils/strategy/PlayerDefenseStrategy.cs" id="18_27n0u"]
 [ext_resource type="Script" uid="uid://c4gx0wccn0h4a" path="res://scripts/GUI/RollDisplay.cs" id="18_rq3sv"]
-[ext_resource type="Script" uid="uid://1h87b88g3qhp" path="res://utils/strategy/PlayerHealthStrategy.cs" id="19_nvp4l"]
-[ext_resource type="Script" uid="uid://bvmqx1qgbu7qg" path="res://utils/strategy/PlayerSpeedStrategy.cs" id="20_7p3oe"]
 [ext_resource type="Script" uid="uid://di31h4p0cxet7" path="res://scripts/GUI/GameTime.cs" id="21_t8u3o"]
-[ext_resource type="Resource" uid="uid://mnxbouc6padw" path="res://resources/CompositeUpgrades/LightRounds.tres" id="22_yy1yx"]
-[ext_resource type="Resource" uid="uid://47bdockur6jx" path="res://resources/CompositeUpgrades/Knives.tres" id="23_fuvlu"]
-[ext_resource type="Resource" uid="uid://bbee636i8roee" path="res://resources/CompositeUpgrades/HeavyRounds.tres" id="23_h5tib"]
-[ext_resource type="Resource" uid="uid://be0heed8e2y54" path="res://resources/CompositeUpgrades/BouncyRounds.tres" id="24_ahuxd"]
-[ext_resource type="Script" uid="uid://wx2mmotn2vcr" path="res://resources/Statuses/Moratorium.cs" id="25_7tmnl"]
-[ext_resource type="Resource" uid="uid://druojo5qxunbl" path="res://resources/CompositeUpgrades/SniperRounds.tres" id="25_mmorv"]
-[ext_resource type="Resource" uid="uid://b6uud03qfm4ro" path="res://resources/CompositeUpgrades/MachineGun.tres" id="26_7tmnl"]
-[ext_resource type="Script" uid="uid://4rlryks4rd2l" path="res://utils/strategy/InflictStatusStrategy.cs" id="26_qxvih"]
-[ext_resource type="Script" uid="uid://pnm0lgg85gka" path="res://utils/strategy/ShopUpgradesStrategy.cs" id="26_yy1yx"]
-[ext_resource type="Resource" uid="uid://d0r0j8cmvk6rq" path="res://resources/CompositeUpgrades/FMJ.tres" id="27_du5ok"]
-[ext_resource type="Script" uid="uid://dd4asm4opckmw" path="res://utils/strategy/SlashStrategy.cs" id="27_h5tib"]
-[ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Frozen.cs" id="28_7tmnl"]
-[ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="29_27n0u"]
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="29_fuvlu"]
-[ext_resource type="Resource" uid="uid://bvd2ur0wwgla7" path="res://resources/CompositeUpgrades/NimbleHands.tres" id="30_nvp4l"]
-[ext_resource type="Resource" uid="uid://cubvdegrsx7lp" path="res://resources/CompositeUpgrades/Luck.tres" id="32_mmorv"]
-[ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="33_7tmnl"]
-[ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="35_mmorv"]
 [ext_resource type="Script" uid="uid://b8i8o88nqd0gq" path="res://resources/Evolutions/EvolutionRecipe.cs" id="37_du5ok"]
 [ext_resource type="Script" uid="uid://cmfbr08yiy67l" path="res://scripts/GUI/EnemyCounter.cs" id="38_qxvih"]
 [ext_resource type="Resource" uid="uid://bqhdchowkykg6" path="res://resources/Evolutions/BladeStormRecipe.tres" id="39_nvp4l"]
@@ -66,118 +43,6 @@ shadow_offset = Vector2(3, 3)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_womn8"]
 bg_color = Color(0, 0.71092594, 0.46788698, 1)
-
-[sub_resource type="Resource" id="Resource_qdglf"]
-script = ExtResource("14_qxvih")
-AttackSpeed = 5.0
-CalculationMode = 1
-Tag = 4
-ItemName = "Faster Attacks"
-ItemDescription = "Melee weapons attack 5% faster"
-metadata/_custom_type_script = "uid://chck2eeaeerer"
-
-[sub_resource type="Resource" id="Resource_qxvih"]
-script = ExtResource("15_h5tib")
-Tag = 4
-ItemName = "Melee Crit Damage"
-ItemDescription = "Melee weapons do more crit damage"
-metadata/_custom_type_script = "uid://bsi06qlqgp2au"
-
-[sub_resource type="Resource" id="Resource_ahuxd"]
-script = ExtResource("35_mmorv")
-Tag = 4
-ItemName = "Melee Crit Rate"
-ItemDescription = "Melee weapons have increased crit rate"
-metadata/_custom_type_script = "uid://welqlf4pw7cn"
-
-[sub_resource type="Resource" id="Resource_7tmnl"]
-script = ExtResource("17_mmorv")
-CalculationMode = 1
-ItemName = "Melee Knockback"
-ItemDescription = "Melee weapons have 10% more knockback"
-metadata/_custom_type_script = "uid://b62e4twpi050i"
-
-[sub_resource type="Resource" id="Resource_0lcnf"]
-script = ExtResource("18_27n0u")
-metadata/_custom_type_script = "uid://c511gf8c34x2u"
-
-[sub_resource type="Resource" id="Resource_wgaue"]
-script = ExtResource("19_nvp4l")
-metadata/_custom_type_script = "uid://1h87b88g3qhp"
-
-[sub_resource type="Resource" id="Resource_j363c"]
-script = ExtResource("20_7p3oe")
-metadata/_custom_type_script = "uid://bvmqx1qgbu7qg"
-
-[sub_resource type="Resource" id="Resource_7v7o0"]
-script = ExtResource("25_7tmnl")
-metadata/_custom_type_script = "uid://wx2mmotn2vcr"
-
-[sub_resource type="Resource" id="Resource_du5ok"]
-script = ExtResource("26_qxvih")
-Status = SubResource("Resource_7v7o0")
-ItemName = "Moratorium"
-ItemDescription = "Applies Moratorium to all enemies on screen"
-metadata/_custom_type_script = "uid://4rlryks4rd2l"
-
-[sub_resource type="Resource" id="Resource_nvp4l"]
-script = ExtResource("26_yy1yx")
-metadata/_custom_type_script = "uid://pnm0lgg85gka"
-
-[sub_resource type="Resource" id="Resource_7p3oe"]
-script = ExtResource("28_7tmnl")
-metadata/_custom_type_script = "uid://dt3is5b3yowgv"
-
-[sub_resource type="Resource" id="Resource_d5rnw"]
-script = ExtResource("26_qxvih")
-Status = SubResource("Resource_7p3oe")
-ItemName = "Freeze"
-ItemDescription = "Applies the frozen status to all enemies on screen"
-metadata/_custom_type_script = "uid://4rlryks4rd2l"
-
-[sub_resource type="Resource" id="Resource_tho67"]
-script = ExtResource("29_27n0u")
-metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
-
-[sub_resource type="Resource" id="Resource_4q0sy"]
-script = ExtResource("26_qxvih")
-Status = SubResource("Resource_tho67")
-ItemName = "Lightning"
-ItemDescription = "Applies the shocked status to all enemies on screen"
-metadata/_custom_type_script = "uid://4rlryks4rd2l"
-
-[sub_resource type="Resource" id="Resource_bneo8"]
-script = ExtResource("28_7tmnl")
-Damage = 0.0
-SpeedMultiplier = 0.9
-AccelMultiplier = 0.9
-metadata/_custom_type_script = "uid://dt3is5b3yowgv"
-
-[sub_resource type="Resource" id="Resource_qhe36"]
-script = ExtResource("33_7tmnl")
-Effect = SubResource("Resource_bneo8")
-ItemName = "Freezing Shot"
-ItemDescription = "Adds a freeze effect to the gun"
-metadata/_custom_type_script = "uid://b6psgaaljecke"
-
-[sub_resource type="Resource" id="Resource_on3ir"]
-script = ExtResource("29_27n0u")
-InitialDamage = 2.0
-TickDamage = 1.0
-AccelMultiplier = 0.8
-metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
-
-[sub_resource type="Resource" id="Resource_chqyv"]
-script = ExtResource("33_7tmnl")
-Effect = SubResource("Resource_on3ir")
-ItemName = "Lightning Shot"
-ItemDescription = "Adds a shock effect to the gun"
-metadata/_custom_type_script = "uid://b6psgaaljecke"
-
-[sub_resource type="Resource" id="Resource_3eva0"]
-script = ExtResource("27_h5tib")
-MaxStackSize = 10
-metadata/_custom_type_script = "uid://dd4asm4opckmw"
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h5tib"]
 bg_color = Color(1, 1, 1, 1)
@@ -495,10 +360,7 @@ grow_vertical = 2
 scale = Vector2(0.5, 0.5)
 pivot_offset_ratio = Vector2(0.5, 0.5)
 script = ExtResource("4_shsct")
-CommonTable = Array[ExtResource("11_pn61u")]([SubResource("Resource_qdglf"), SubResource("Resource_qxvih"), SubResource("Resource_ahuxd"), SubResource("Resource_7tmnl"), SubResource("Resource_0lcnf"), SubResource("Resource_wgaue"), SubResource("Resource_j363c")])
-RareTable = Array[ExtResource("11_pn61u")]([ExtResource("22_yy1yx"), ExtResource("23_h5tib"), ExtResource("24_ahuxd"), ExtResource("23_fuvlu"), SubResource("Resource_du5ok"), SubResource("Resource_nvp4l"), SubResource("Resource_d5rnw"), SubResource("Resource_4q0sy"), ExtResource("30_nvp4l")])
-EpicTable = Array[ExtResource("11_pn61u")]([ExtResource("25_mmorv"), ExtResource("26_7tmnl"), ExtResource("27_du5ok"), SubResource("Resource_qhe36"), SubResource("Resource_chqyv")])
-LegendaryTable = Array[ExtResource("11_pn61u")]([ExtResource("32_mmorv"), SubResource("Resource_3eva0")])
+Table = ExtResource("12_t8u3o")
 EvolutionRecipes = Array[ExtResource("37_du5ok")]([ExtResource("39_nvp4l")])
 XpBar = NodePath("../XpBar")
 Button = ExtResource("29_fuvlu")

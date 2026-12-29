@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="UpgradeTable" format=3 uid="uid://dw8qn037hs0om"]
+
+[ext_resource type="Script" uid="uid://b3kvltg1cnv" path="res://utils/strategy/Strategy.cs" id="1_hmjet"]
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="2_pqttc"]
+[ext_resource type="Script" uid="uid://chck2eeaeerer" path="res://utils/strategy/ProjectileAttackSpeedStrategy.cs" id="3_mj4u4"]
+[ext_resource type="Script" uid="uid://bsi06qlqgp2au" path="res://utils/strategy/ProjectileCritDamageStrategy.cs" id="4_6dewu"]
+[ext_resource type="Script" uid="uid://welqlf4pw7cn" path="res://utils/strategy/ProjectileCritRateStrategy.cs" id="5_j6xps"]
+[ext_resource type="Script" uid="uid://cy8djt3fj5e0h" path="res://utils/strategy/ProjectileDamageStrategy.cs" id="6_2t1p0"]
+[ext_resource type="Script" uid="uid://b62e4twpi050i" path="res://utils/strategy/ProjectileKnockbackStrategy.cs" id="7_4pi26"]
+[ext_resource type="Script" uid="uid://c511gf8c34x2u" path="res://utils/strategy/PlayerDefenseStrategy.cs" id="8_hhako"]
+[ext_resource type="Script" uid="uid://1h87b88g3qhp" path="res://utils/strategy/PlayerHealthStrategy.cs" id="9_3f7f0"]
+[ext_resource type="Resource" uid="uid://b6uud03qfm4ro" path="res://resources/CompositeUpgrades/MachineGun.tres" id="10_qqrmi"]
+[ext_resource type="Script" uid="uid://c70yypb3s4ww3" path="res://resources/UpgradeTable.cs" id="10_yi1pl"]
+[ext_resource type="Resource" uid="uid://druojo5qxunbl" path="res://resources/CompositeUpgrades/SniperRounds.tres" id="11_ul0kr"]
+[ext_resource type="Resource" uid="uid://47bdockur6jx" path="res://resources/CompositeUpgrades/Knives.tres" id="12_hhrg5"]
+[ext_resource type="Script" uid="uid://dt3is5b3yowgv" path="res://resources/Statuses/Frozen.cs" id="12_ul0kr"]
+[ext_resource type="Script" uid="uid://pnm0lgg85gka" path="res://utils/strategy/ShopUpgradesStrategy.cs" id="13_gdaft"]
+[ext_resource type="Script" uid="uid://b6psgaaljecke" path="res://utils/strategy/ProjectileAddStatusStrategy.cs" id="13_hhrg5"]
+[ext_resource type="Resource" uid="uid://mnxbouc6padw" path="res://resources/CompositeUpgrades/LightRounds.tres" id="14_0qxsb"]
+[ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="14_hhrg5"]
+[ext_resource type="Resource" uid="uid://bbee636i8roee" path="res://resources/CompositeUpgrades/HeavyRounds.tres" id="15_7jxxm"]
+[ext_resource type="Resource" uid="uid://bvd2ur0wwgla7" path="res://resources/CompositeUpgrades/NimbleHands.tres" id="15_fqnqy"]
+[ext_resource type="Script" uid="uid://dd4asm4opckmw" path="res://utils/strategy/SlashStrategy.cs" id="16_2hlkp"]
+[ext_resource type="Resource" uid="uid://bxhy33mr1n3g" path="res://resources/Statuses/Freeze.tres" id="16_fqnqy"]
+[ext_resource type="Resource" uid="uid://wbn0aaxfr055" path="res://resources/Statuses/Moratorium.tres" id="17_2hlkp"]
+[ext_resource type="Resource" uid="uid://cubvdegrsx7lp" path="res://resources/CompositeUpgrades/Luck.tres" id="17_aqfa5"]
+[ext_resource type="Resource" uid="uid://by6s15lguojdn" path="res://resources/Statuses/Lightning.tres" id="18_aqfa5"]
+[ext_resource type="Resource" uid="uid://be0heed8e2y54" path="res://resources/CompositeUpgrades/BouncyRounds.tres" id="25_n3g4v"]
+
+[sub_resource type="Resource" id="Resource_qdglf"]
+script = ExtResource("3_mj4u4")
+metadata/_custom_type_script = "uid://chck2eeaeerer"
+
+[sub_resource type="Resource" id="Resource_g48tn"]
+script = ExtResource("4_6dewu")
+metadata/_custom_type_script = "uid://bsi06qlqgp2au"
+
+[sub_resource type="Resource" id="Resource_mf8n1"]
+script = ExtResource("5_j6xps")
+metadata/_custom_type_script = "uid://welqlf4pw7cn"
+
+[sub_resource type="Resource" id="Resource_v61i2"]
+script = ExtResource("6_2t1p0")
+metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
+
+[sub_resource type="Resource" id="Resource_s86m3"]
+script = ExtResource("7_4pi26")
+metadata/_custom_type_script = "uid://b62e4twpi050i"
+
+[sub_resource type="Resource" id="Resource_3sr3c"]
+script = ExtResource("8_hhako")
+metadata/_custom_type_script = "uid://c511gf8c34x2u"
+
+[sub_resource type="Resource" id="Resource_jymu4"]
+script = ExtResource("9_3f7f0")
+metadata/_custom_type_script = "uid://1h87b88g3qhp"
+
+[sub_resource type="Resource" id="Resource_onk6v"]
+script = ExtResource("12_ul0kr")
+Damage = 0.0
+SpeedMultiplier = 0.9
+AccelMultiplier = 0.9
+metadata/_custom_type_script = "uid://dt3is5b3yowgv"
+
+[sub_resource type="Resource" id="Resource_nv0ux"]
+script = ExtResource("13_hhrg5")
+Effect = SubResource("Resource_onk6v")
+Tag = 1
+ItemName = "Freezing Shots"
+ItemDescription = "Projectiles inflict the frozen status effect"
+metadata/_custom_type_script = "uid://b6psgaaljecke"
+
+[sub_resource type="Resource" id="Resource_hhrg5"]
+script = ExtResource("14_hhrg5")
+InitialDamage = 2.0
+TickDamage = 1.0
+TickInterval = 2.0
+AccelMultiplier = 0.8
+TickInterval = 2.0
+metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
+
+[sub_resource type="Resource" id="Resource_el8bi"]
+script = ExtResource("13_hhrg5")
+Effect = SubResource("Resource_hhrg5")
+Tag = 1
+ItemName = "Lightning Shots"
+ItemDescription = "Prpjectiles inflict the shocked status effect"
+metadata/_custom_type_script = "uid://b6psgaaljecke"
+
+[sub_resource type="Resource" id="Resource_i1m3d"]
+script = ExtResource("16_2hlkp")
+metadata/_custom_type_script = "uid://dd4asm4opckmw"
+
+[sub_resource type="Resource" id="Resource_qqrmi"]
+script = ExtResource("13_gdaft")
+metadata/_custom_type_script = "uid://pnm0lgg85gka"
+
+[resource]
+script = ExtResource("10_yi1pl")
+Common = Array[ExtResource("1_hmjet")]([SubResource("Resource_qdglf"), SubResource("Resource_g48tn"), SubResource("Resource_mf8n1"), SubResource("Resource_v61i2"), SubResource("Resource_s86m3"), SubResource("Resource_3sr3c"), SubResource("Resource_jymu4")])
+Rare = Array[ExtResource("1_hmjet")]([ExtResource("12_hhrg5"), SubResource("Resource_qqrmi"), ExtResource("14_0qxsb"), ExtResource("15_7jxxm"), ExtResource("16_fqnqy"), ExtResource("17_2hlkp"), ExtResource("18_aqfa5"), ExtResource("25_n3g4v")])
+Epic = Array[ExtResource("1_hmjet")]([ExtResource("10_qqrmi"), ExtResource("11_ul0kr"), SubResource("Resource_nv0ux"), SubResource("Resource_el8bi"), ExtResource("15_fqnqy")])
+Legendary = Array[ExtResource("1_hmjet")]([SubResource("Resource_i1m3d"), ExtResource("17_aqfa5")])
+metadata/_custom_type_script = "uid://c70yypb3s4ww3"

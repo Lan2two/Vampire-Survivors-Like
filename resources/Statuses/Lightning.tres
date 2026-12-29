@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="InflictStatusStrategy" format=3 uid="uid://by6s15lguojdn"]
+
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_qlnqj"]
+[ext_resource type="Script" uid="uid://bibkhqvfjrvoq" path="res://resources/Statuses/Shocked.cs" id="2_h3ih3"]
+[ext_resource type="Script" uid="uid://4rlryks4rd2l" path="res://utils/strategy/InflictStatusStrategy.cs" id="3_ovn6w"]
+
+[sub_resource type="Resource" id="Resource_4yven"]
+script = ExtResource("2_h3ih3")
+metadata/_custom_type_script = "uid://bibkhqvfjrvoq"
+
+[resource]
+script = ExtResource("3_ovn6w")
+Status = SubResource("Resource_4yven")
+ItemName = "Lightning"
+ItemDescription = "Inflicts the shocked status on all enemies"
+metadata/_custom_type_script = "uid://4rlryks4rd2l"

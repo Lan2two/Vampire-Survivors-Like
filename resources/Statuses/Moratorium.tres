@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="InflictStatusStrategy" format=3 uid="uid://wbn0aaxfr055"]
+
+[ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="1_nv0ux"]
+[ext_resource type="Script" uid="uid://wx2mmotn2vcr" path="res://resources/Statuses/Moratorium.cs" id="2_el8bi"]
+[ext_resource type="Script" uid="uid://4rlryks4rd2l" path="res://utils/strategy/InflictStatusStrategy.cs" id="3_gcyvc"]
+
+[sub_resource type="Resource" id="Resource_7hgps"]
+script = ExtResource("2_el8bi")
+metadata/_custom_type_script = "uid://wx2mmotn2vcr"
+
+[resource]
+script = ExtResource("3_gcyvc")
+Status = SubResource("Resource_7hgps")
+metadata/_custom_type_script = "uid://4rlryks4rd2l"
