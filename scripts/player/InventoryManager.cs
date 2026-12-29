@@ -12,6 +12,7 @@ namespace SurvivorsGame
         [Export] public int MaxSlots { get; private set; } = 8;
 
         public Array<Strategy> Upgrades = new();
+        public int CountOwned(Strategy upgrade) => EvolutionRecipe.CountOwned(this, upgrade);
 
         public Node WeaponInstance;
         public WeaponBase CurrentWeapon;

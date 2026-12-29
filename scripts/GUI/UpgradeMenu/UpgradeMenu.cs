@@ -8,18 +8,12 @@ namespace SurvivorsGame
     {
         private const int MaxUpgradeButtons = 5;
 
-        [ExportGroup("Loot Table")]
-        [Export] private Array<Strategy> CommonTable { get; set; } = new();
-        [Export] private Array<Strategy> RareTable { get; set; } = new();
-        [Export] private Array<Strategy> EpicTable { get; set; } = new();
-        [Export] private Array<Strategy> LegendaryTable { get; set; } = new();
+        [ExportGroup("Upgrades")]
+        [Export] private UpgradeTable Table { get; set; }
 
-        [Export] private float CommonWeight { get; set; } = 75;
-        [Export] private float RareWeight { get; set; } = 15;
-        [Export] private float EpicWeight { get; set; } = 5;
-        [Export] private float LegendaryWeight { get; set; } = 0.5f;
-
-        [ExportGroup("Evolutions")]
+        [ExportGroup("Rolling")]
+        [Export] private bool IncludeEvolutions { get; set; } = true;
+        [Export] private bool AllowDuplicateRolls { get; set; } = false;
         [Export] private Array<EvolutionRecipe> EvolutionRecipes { get; set; } = new();
 
         [ExportGroup("Settings")]
@@ -45,7 +39,7 @@ namespace SurvivorsGame
         private int _rerollsMax;
 
         public Resource CurrentConfig { get; set; }
-        public IReadOnlyList<UpgradeTag> UpgradeTags { get; }
+        public IReadOnlyList<UpgradeTag> UpgradeTags { get; } = new[] { UpgradeTag.Shop };
         public int AdditionalRerolls;
 
         private InventoryManager Inventory => _inventory ??= this.GetPlayer().InventoryManager;
@@ -62,10 +56,11 @@ namespace SurvivorsGame
                 return;
             }
 
-            _roller = new UpgradeRoller(
-                CommonTable, RareTable, EpicTable, LegendaryTable,
-                CommonWeight, RareWeight, EpicWeight, LegendaryWeight,
-                EvolutionRecipes);
+            _roller = new UpgradeRoller(Table, EvolutionRecipes)
+            {
+                IncludeEvolutions = IncludeEvolutions,
+                AllowDuplicates = AllowDuplicateRolls
+            };
 
             _rerollButton.Pressed += RerollButton;
             _skipButton.Pressed += SkipButton;
@@ -206,23 +201,22 @@ namespace SurvivorsGame
                 : $"{strategy.ItemName}\n{strategy.GetDescription()}\n{strategy.Count}/{strategy.MaxStackSize}";
         }
 
+        private int OwnedCount(Strategy strategy)
+        {
+            return Inventory?.CountOwned(strategy) ?? 0;
+        }
+
         private void AddUpgrade(UpgradeChoice choice)
         {
-            Strategy chosenUpgrade = choice.Strategy;
+            Strategy chosen = choice.Strategy;
 
             if (choice.IsEvolution)
             {
-                Inventory?.AddItem(chosenUpgrade);
+                Inventory?.AddItem(chosen);
                 return;
             }
 
-            chosenUpgrade.Count++;
-            Inventory?.AddItem(chosenUpgrade);
-
-            if (chosenUpgrade.Count >= chosenUpgrade.MaxStackSize)
-            {
-                _roller.RemoveFromTable(choice);
-            }
+            Inventory?.AddItem(chosen);
         }
 
         private void SetReroll()

@@ -11,35 +11,24 @@ namespace SurvivorsGame
         private const int MaxAttempts = 10;
         private static readonly Rarity[] FallbackOrder = { Rarity.Common, Rarity.Rare, Rarity.Epic, Rarity.Legendary };
 
-        private readonly Array<Strategy> _common, _rare, _epic, _legendary;
-        private readonly float _commonWeight, _rareWeight, _epicWeight, _legendaryWeight;
+        private readonly UpgradeTable _table;
         private readonly Array<EvolutionRecipe> _recipes;
+        private InventoryManager _inventory;
 
         public bool IncludeEvolutions { get; set; } = true;
         public bool AllowDuplicates { get; set; } = false;
         public Func<Strategy, bool> IsEligible { get; set; }
 
-        public UpgradeRoller(
-            Array<Strategy> common, Array<Strategy> rare, Array<Strategy> epic, Array<Strategy> legendary,
-            float commonWeight, float rareWeight, float epicWeight, float legendaryWeight,
-            Array<EvolutionRecipe> recipes
-        )
+        public UpgradeRoller(UpgradeTable table, Array<EvolutionRecipe> recipes)
         {
-            _common = common;
-            _rare = rare;
-            _epic = epic;
-            _legendary = legendary;
-
-            _commonWeight = commonWeight;
-            _rareWeight = rareWeight;
-            _epicWeight = epicWeight;
-            _legendaryWeight = legendaryWeight;
-
+            _table = table;
             _recipes = recipes;
         }
 
         public List<UpgradeChoice> Roll(int slots, InventoryManager inventory)
         {
+            _inventory = inventory;
+
             List<UpgradeChoice> choices = new(slots);
             HashSet<Strategy> picked = new();
 
@@ -64,22 +53,18 @@ namespace SurvivorsGame
                 choices.Add(RollRegular(picked));
             }
 
+            _inventory = null;
             return choices;
-        }
-
-        public void RemoveFromTable(UpgradeChoice choice)
-        {
-            TableFor(choice.Rarity).Remove(choice.Strategy);
         }
 
         private UpgradeChoice RollRegular(HashSet<Strategy> picked)
         {
-            float totalWeight = _commonWeight + _rareWeight + _epicWeight + _legendaryWeight;
+            if (_table == null) return null;
 
             for (int attempt = 0; attempt < MaxAttempts; attempt++)
             {
-                Rarity rarity = RollRarity((float)GD.RandRange(0f, totalWeight));
-                Strategy candidate = PickFrom(TableFor(rarity), picked);
+                Rarity rarity = _table.RarityForRoll((float)GD.RandRange(0f, _table.TotalWeight));
+                Strategy candidate = PickFrom(_table.ForRarity(rarity), picked);
                 if (candidate != null)
                 {
                     picked.Add(candidate);
@@ -89,7 +74,7 @@ namespace SurvivorsGame
 
             foreach (Rarity rarity in FallbackOrder)
             {
-                Strategy candidate = PickFrom(TableFor(rarity), picked);
+                Strategy candidate = PickFrom(_table.ForRarity(rarity), picked);
                 if (candidate != null)
                 {
                     picked.Add(candidate);
@@ -99,7 +84,7 @@ namespace SurvivorsGame
 
             foreach (Rarity rarity in FallbackOrder)
             {
-                Strategy candidate = PickFrom(TableFor(rarity), null);
+                Strategy candidate = PickFrom(_table.ForRarity(rarity), null);
                 if (candidate != null)
                 {
                     return new UpgradeChoice(candidate, rarity);
@@ -133,23 +118,8 @@ namespace SurvivorsGame
         {
             if (strategy == null) return false;
             if (!AllowDuplicates && picked != null && picked.Contains(strategy)) return false;
+            if (_inventory != null && _inventory.CountOwned(strategy) >= strategy.MaxStackSize) return false;
             return IsEligible == null || IsEligible(strategy);
         }
-
-        private Rarity RollRarity(float roll)
-        {
-            if (roll <= _legendaryWeight) return Rarity.Legendary;
-            if (roll <= _legendaryWeight + _epicWeight) return Rarity.Epic;
-            if (roll <= _legendaryWeight + _epicWeight + _rareWeight) return Rarity.Rare;
-            return Rarity.Common;
-        }
-
-        private Array<Strategy> TableFor(Rarity rarity) => rarity switch
-        {
-            Rarity.Rare => _rare,
-            Rarity.Epic => _epic,
-            Rarity.Legendary => _legendary,
-            _ => _common
-        };
     }
 }

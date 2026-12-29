@@ -9,16 +9,8 @@ namespace SurvivorsGame
 
     public partial class Crate : Node2D, IPoolable<Crate>
     {
-        [ExportGroup("Drop Tabel")]
-        [Export] private Array<Strategy> CommonTable { get; set; }
-        [Export] private Array<Strategy> RareTable { get; set; }
-        [Export] private Array<Strategy> EpicTable { get; set; }
-        [Export] private Array<Strategy> LegendaryTable { get; set; }
-
-        [Export] private float CommonWeight { get; set; } = 30;
-        [Export] private float RareWeight { get; set; } = 40;
-        [Export] private float EpicWeight { get; set; } = 27;
-        [Export] private float LegendaryWeight { get; set; } = 3;
+        [ExportGroup("Drop Table")]
+        [Export] private UpgradeTable Table { get; set; }
 
         [ExportGroup("Reel Settings")]
         [Export] private int PaddingAmount { get; set; } = 3;
@@ -33,6 +25,7 @@ namespace SurvivorsGame
         private InteractableComponent _interactableComponent;
         private CarouselMenuContainer _carouselMenuContainer;
         private Control _carouselOffset;
+        private InventoryManager _inventory;
         private Tween _reelTween;
         private UpgradeChoice _reward;
         private bool _pausedByCrate;
@@ -40,7 +33,7 @@ namespace SurvivorsGame
         public Action<Crate> ReturnToPool { get; set; }
 
         private int FinalIndex => ScrollAmount + PaddingAmount;
-        private InventoryManager Inventory => this.GetPlayer().InventoryManager;
+        private InventoryManager Inventory => _inventory ?? this.GetPlayer().InventoryManager;
 
         private float _initialOpacityStrength;
         private float _initialSelectedScale;
@@ -80,15 +73,10 @@ namespace SurvivorsGame
                 return;
             }
 
-            _roller = new UpgradeRoller(
-                CommonTable, RareTable, EpicTable, LegendaryTable,
-                CommonWeight, RareWeight, EpicWeight, LegendaryWeight,
-                null
-            )
+            _roller = new UpgradeRoller(Table, null)
             {
                 IncludeEvolutions = false,
-                AllowDuplicates = true,
-                IsEligible = PruneStrategies
+                AllowDuplicates = true
             };
 
             _initialOpacityStrength = _carouselMenuContainer.OpacityStrength;
@@ -193,11 +181,6 @@ namespace SurvivorsGame
                 _buttons.Add(instance);
             }
             _carouselMenuContainer.SelectedIndex = PaddingAmount;
-        }
-
-        private bool PruneStrategies(Strategy strategy)
-        {
-            return Inventory == null || EvolutionRecipe.CountOwned(Inventory, strategy) < strategy.MaxStackSize;
         }
 
         private void OnInteract()
