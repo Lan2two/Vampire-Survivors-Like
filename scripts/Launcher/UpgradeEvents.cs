@@ -10,6 +10,9 @@ namespace SurvivorsGame
             {
                 case UpgradeTag.None:
                     break;
+                case UpgradeTag.Projectile:
+                    EventBus.ProjectileUpgrade += callback;
+                    break;
                 case UpgradeTag.Gun:
                     EventBus.GunUpgrade += callback;
                     break;
@@ -27,6 +30,9 @@ namespace SurvivorsGame
             switch (type)
             {
                 case UpgradeTag.None:
+                    break;
+                case UpgradeTag.Projectile:
+                    EventBus.ProjectileUpgrade -= callback;
                     break;
                 case UpgradeTag.Gun:
                     EventBus.GunUpgrade -= callback;

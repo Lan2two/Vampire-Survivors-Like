@@ -10,6 +10,7 @@ namespace SurvivorsGame
         public static event Action<StatusEffect> InflictStatusEvent;
         public static event Action WorldSlashEvent;
         public static event Action<float> ShakeCameraEvent;
+        public static event Action ProjectileUpgrade;
         public static event Action PlayerUpgrade;
         public static event Action MeleeUpgrade;
         public static event Action GunUpgrade;
@@ -83,6 +84,10 @@ namespace SurvivorsGame
                 case UpgradeTag.Melee:
                     MeleeUpgrade?.Invoke();
                     Log("Melee upgrades invoked");
+                    break;
+                case UpgradeTag.Projectile:
+                    ProjectileUpgrade?.Invoke();
+                    Log("Projectile upgrades invoked");
                     break;
                 case UpgradeTag.Gun:
                     GunUpgrade?.Invoke();

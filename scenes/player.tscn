@@ -345,6 +345,7 @@ collision_layer = 4
 collision_mask = 2
 script = ExtResource("2_i4ail")
 BaseConfig = SubResource("Resource_ocgqw")
+Tags = Array[int]([5])
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1701228797]
 position = Vector2(0, -4)

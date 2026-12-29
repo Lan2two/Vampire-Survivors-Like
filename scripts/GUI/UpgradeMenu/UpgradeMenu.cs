@@ -183,7 +183,7 @@ namespace SurvivorsGame
             }
         }
 
-        private static void ShowChoice(CustomButton btn, UpgradeChoice choice)
+        private void ShowChoice(CustomButton btn, UpgradeChoice choice)
         {
             if (choice == null)
             {
@@ -198,7 +198,7 @@ namespace SurvivorsGame
             btn.Icon = strategy.ItemIcon;
             btn.Text = choice.IsEvolution
                 ? $"{strategy.ItemName}\n{strategy.GetDescription()}"
-                : $"{strategy.ItemName}\n{strategy.GetDescription()}\n{strategy.Count}/{strategy.MaxStackSize}";
+                : $"{strategy.ItemName}\n{strategy.GetDescription()}\n{OwnedCount(strategy)}/{strategy.MaxStackSize}";
         }
 
         private int OwnedCount(Strategy strategy)

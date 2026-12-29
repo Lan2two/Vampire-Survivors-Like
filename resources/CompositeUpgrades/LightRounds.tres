@@ -8,10 +8,12 @@
 
 [sub_resource type="Resource" id="Resource_1b0wd"]
 script = ExtResource("3_nscgy")
+FireRate = 0.15
 metadata/_custom_type_script = "uid://oqh36h4jc3jy"
 
 [sub_resource type="Resource" id="Resource_iynn3"]
 script = ExtResource("4_oewko")
+Damage = -12.0
 CalculationMode = 1
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 

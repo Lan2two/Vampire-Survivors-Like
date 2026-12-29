@@ -29,22 +29,37 @@
 
 [sub_resource type="Resource" id="Resource_qdglf"]
 script = ExtResource("3_mj4u4")
+Tag = 4
+ItemName = "Melee Attack Speed"
+ItemDescription = "Increases Melee Attack Speed"
 metadata/_custom_type_script = "uid://chck2eeaeerer"
 
 [sub_resource type="Resource" id="Resource_g48tn"]
 script = ExtResource("4_6dewu")
+Tag = 4
+ItemName = "Melee Crit Damage"
+ItemDescription = "Increases Melee Crit Damage"
 metadata/_custom_type_script = "uid://bsi06qlqgp2au"
 
 [sub_resource type="Resource" id="Resource_mf8n1"]
 script = ExtResource("5_j6xps")
+Tag = 4
+ItemName = "Melee Crit Rate"
+ItemDescription = "Increases crit rate for melee weapons"
 metadata/_custom_type_script = "uid://welqlf4pw7cn"
 
 [sub_resource type="Resource" id="Resource_v61i2"]
 script = ExtResource("6_2t1p0")
+Tag = 4
+ItemName = "Melee Damage"
+ItemDescription = "Increases damage dealt by melee weapons"
 metadata/_custom_type_script = "uid://cy8djt3fj5e0h"
 
 [sub_resource type="Resource" id="Resource_s86m3"]
 script = ExtResource("7_4pi26")
+Tag = 4
+ItemName = "Melee Knockback"
+ItemDescription = "Increases the knockback dealt by melee weapons"
 metadata/_custom_type_script = "uid://b62e4twpi050i"
 
 [sub_resource type="Resource" id="Resource_3sr3c"]

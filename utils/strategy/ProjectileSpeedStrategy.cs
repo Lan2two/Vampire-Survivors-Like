@@ -5,7 +5,7 @@ namespace SurvivorsGame
     [GlobalClass]
     public partial class ProjectileSpeedStrategy : Strategy
     {
-        [Export] private float UpgradeSpeed { get; set; } = 25f;
+        [Export] private float Speed { get; set; } = 25f;
         [Export] public UpgradeCalculationMode CalculationMode { get; private set; } = UpgradeCalculationMode.Additive;
 
         public ProjectileSpeedStrategy()
@@ -21,10 +21,10 @@ namespace SurvivorsGame
             if (config is not ProjectileData bulletData) return;
             if (CalculationMode == UpgradeCalculationMode.Percentage)
             {
-                bulletData.SpeedPercent += UpgradeSpeed;
+                bulletData.SpeedPercent += Speed;
                 return;
             }
-            bulletData.SpeedAdditive += UpgradeSpeed;
+            bulletData.SpeedAdditive += Speed;
         }
     }
 }
