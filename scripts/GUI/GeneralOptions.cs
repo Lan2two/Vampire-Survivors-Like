@@ -24,6 +24,7 @@ namespace SurvivorsGame
             AddToggle("Damage Numbers", v => v.DamageNumbers, (v, on) => v.DamageNumbers = on, "Show damage numbers upon damage dealt or taken.");
             AddToggle("Fullscreen", v => v.FullScreen, (v, on) => v.FullScreen = on);
             AddToggle("VSync", v => v.VSync, (v, on) => v.VSync = on, "Syncs framerate to your monitor. Turn off to uncap framerate.");
+            AddToggle("Debug", v => v.Debug, (v, on) => v.Debug = on, "Toggles debugging tools");
         }
 
         public override void _ExitTree()

@@ -73,6 +73,7 @@ namespace SurvivorsGame
         public bool DamageNumbers { get; set; } = true;
         public bool? Fullscreen { get; set; }
         public bool? VSync { get; set; }
+        public bool Debug { get; set; } = false;
     }
 
     public class SavedInput

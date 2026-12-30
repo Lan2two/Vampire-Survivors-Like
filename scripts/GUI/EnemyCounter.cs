@@ -6,6 +6,7 @@ namespace SurvivorsGame
     {
         public override void _Ready()
         {
+            if (!GameSettings.Debug) QueueFree();
             UpdateLabel();
             Enemy.AliveUpdate += UpdateLabel;
         }
