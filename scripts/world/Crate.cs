@@ -18,6 +18,7 @@ namespace SurvivorsGame
         [Export] private PackedScene Scene { get; set; }
         [Export] private float ReelDuration { get; set; } = 3.5f;
         [Export] private float ResultDuration { get; set; } = 1.5f;
+        [Export] private float ResultScale { get; set; } = 1.5f;
 
         private readonly List<CustomButton> _buttons = new();
         private UpgradeRoller _roller;
@@ -235,7 +236,7 @@ namespace SurvivorsGame
             _buttons[FinalIndex].PivotOffsetRatio = new Vector2(0.5f, 0.5f);
             _carouselMenuContainer.SmoothingSpeed = 10;
             _carouselMenuContainer.OpacityStrength = 1;
-            _carouselMenuContainer.SelectedScale = 1.5f;
+            _carouselMenuContainer.SelectedScale = ResultScale;
 
             GetTree().CreateTimer(ResultDuration, true).Timeout += Release;
         }

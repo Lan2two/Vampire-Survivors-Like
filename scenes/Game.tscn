@@ -309,6 +309,7 @@ script = ExtResource("5_ocgqw")
 EnemyTable = Array[ExtResource("6_y5y3l")]([SubResource("Resource_vjgi4"), SubResource("Resource_a8wo8"), SubResource("Resource_bneo8"), SubResource("Resource_45i86"), SubResource("Resource_busqy"), SubResource("Resource_jbgew"), SubResource("Resource_i4ail")])
 PatternTime = 60.0
 MaxEnemies = 500
+InitialPoolSizePerScene = 100
 
 [node name="PointLight2D" type="PointLight2D" parent="Player" unique_id=1815498478]
 position = Vector2(-1.0000057, 1.9999962)
@@ -331,6 +332,7 @@ TimeGradient = Dictionary[String, Gradient]({
 })
 ActiveGradient = "Night"
 CycleTimeSeconds = 300.0
+StartingTime = 20.0
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=110302331]
 process_mode = 3

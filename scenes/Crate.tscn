@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://c38y1taacw6s1" path="res://scenes/upgradeButton.tscn" id="5_q7dns"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_m6xh0"]
-radius = 16.0
 
 [sub_resource type="Gradient" id="Gradient_mcffj"]
 interpolation_color_space = 2

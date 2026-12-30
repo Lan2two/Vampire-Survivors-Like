@@ -128,7 +128,7 @@ frame_progress = 0.96473014
 visible = false
 position = Vector2(-1.0000057, 1.9999962)
 scale = Vector2(5.732422, 6.0349936)
-color = Color(0.73, 0.177755, 0.08030001, 1)
+color = Color(0.78, 0.34034002, 0.08580001, 1)
 energy = 1.5
 texture = SubResource("GradientTexture2D_yfrnb")
 
