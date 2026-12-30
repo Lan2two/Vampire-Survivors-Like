@@ -3,6 +3,7 @@ namespace SurvivorsGame
     using Godot;
     using System;
     using System.Collections.Generic;
+    using System.Numerics;
 
     public partial class GeneralOptions : Control
     {
@@ -74,6 +75,27 @@ namespace SurvivorsGame
             toggle.Toggled += handler;
             _toggles.Add((toggle, read, handler));
             _list.AddChild(toggle);
+        }
+
+        private void AddSlider(string text, string tooltip = "")
+        {
+            HBoxContainer hBox = new()
+            {
+                TooltipText = tooltip,
+            };
+            HSlider slider = new()
+            {
+                SizeFlagsHorizontal = SizeFlags.ShrinkEnd | SizeFlags.Expand,
+                CustomMinimumSize = new Godot.Vector2(200, 0)
+            };
+            Label label = new()
+            {
+                Text = $"  {text}",
+                SizeFlagsHorizontal = SizeFlags.ExpandFill
+            };
+            hBox.AddChild(label);
+            hBox.AddChild(slider);
+            _list.AddChild(hBox);
         }
 
         private void RefreshToggles()
