@@ -1,8 +1,6 @@
 namespace SurvivorsGame
 {
     using System;
-    using System.Diagnostics;
-
     using Godot;
 
     public partial class EventBus
@@ -22,8 +20,11 @@ namespace SurvivorsGame
         public static event Action LootDropped;
         public static event Action LevelUp;
 
-        [Conditional("DEBUG")]
-        private static void Log(string message) => GD.Print(message);
+        private static void Log(string message)
+        {
+            if (!GameSettings.Debug) return;
+            GD.Print(message);
+        }
 
         public static void InvokeInflictStatus(StatusEffect status)
         {

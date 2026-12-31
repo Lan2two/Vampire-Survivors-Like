@@ -3,7 +3,6 @@ namespace SurvivorsGame
     using Godot;
     using System;
     using System.Collections.Generic;
-    using System.Numerics;
 
     public partial class GeneralOptions : Control
     {
@@ -13,6 +12,7 @@ namespace SurvivorsGame
         private SettingsValues _pending;
 
         private readonly List<(CheckButton button, Func<SettingsValues, bool> read, BaseButton.ToggledEventHandler handler)> _toggles = new();
+        private readonly List<(HSlider slider, Label valueLabel, Func<SettingsValues, float> read, Func<float, string> format, Godot.Range.ValueChangedEventHandler handler)> _sliders = new();
 
         public override void _Ready()
         {
@@ -26,6 +26,7 @@ namespace SurvivorsGame
             AddToggle("Fullscreen", v => v.FullScreen, (v, on) => v.FullScreen = on);
             AddToggle("VSync", v => v.VSync, (v, on) => v.VSync = on, "Syncs framerate to your monitor. Turn off to uncap framerate.");
             AddToggle("Debug", v => v.Debug, (v, on) => v.Debug = on, "Toggles debugging tools");
+            AddSlider("Camera Zoom", v => v.Zoom, (v, value) => v.Zoom = value, v => $"{v:0.#}%", "Controls how far the camera is to the player");
         }
 
         public override void _ExitTree()
@@ -38,6 +39,15 @@ namespace SurvivorsGame
                 }
             }
             _toggles.Clear();
+
+            foreach ((HSlider slider, _, _, _, Godot.Range.ValueChangedEventHandler handler) in _sliders)
+            {
+                if (IsInstanceValid(slider))
+                {
+                    slider.ValueChanged -= handler;
+                }
+            }
+            _sliders.Clear();
         }
 
         public bool Save()
@@ -48,13 +58,13 @@ namespace SurvivorsGame
         public void Revert()
         {
             _pending = GameSettings.Current?.Clone() ?? GameSettings.Defaults();
-            RefreshToggles();
+            RefreshControls();
         }
 
         public void ResetToDefaults()
         {
             _pending = GameSettings.Defaults();
-            RefreshToggles();
+            RefreshControls();
         }
 
         private void AddToggle(string text, Func<SettingsValues, bool> read, Action<SettingsValues, bool> write, string tooltip = "")
@@ -77,32 +87,74 @@ namespace SurvivorsGame
             _list.AddChild(toggle);
         }
 
-        private void AddSlider(string text, string tooltip = "")
+        private void AddSlider(string text, Func<SettingsValues, float> read, Action<SettingsValues, float> write, Func<float, string> format = null, string tooltip = "")
         {
+            format ??= val => $"{val:0.##}";
+            float initalValue = read(_pending);
+
             HBoxContainer hBox = new()
             {
                 TooltipText = tooltip,
             };
-            HSlider slider = new()
-            {
-                SizeFlagsHorizontal = SizeFlags.ShrinkEnd | SizeFlags.Expand,
-                CustomMinimumSize = new Godot.Vector2(200, 0)
-            };
             Label label = new()
             {
                 Text = $"  {text}",
-                SizeFlagsHorizontal = SizeFlags.ExpandFill
+                SizeFlagsHorizontal = SizeFlags.ExpandFill,
+                VerticalAlignment = VerticalAlignment.Center
             };
+            HSlider slider = new()
+            {
+                SizeFlagsHorizontal = SizeFlags.ShrinkEnd | SizeFlags.Expand,
+                Value = initalValue,
+                CustomMinimumSize = new Vector2(200, 0),
+
+            };
+            Label valueLabel = new()
+            {
+                Text = format(initalValue),
+                CustomMinimumSize = new Vector2(48, 0),
+                HorizontalAlignment = HorizontalAlignment.Right,
+                VerticalAlignment = VerticalAlignment.Center
+            };
+
+            Godot.Range.ValueChangedEventHandler handler = rawValue =>
+            {
+                float val = (float)rawValue;
+                write(_pending, val);
+                valueLabel.Text = format(val);
+                Modified?.Invoke();
+            };
+
+            slider.ValueChanged += handler;
+            _sliders.Add((slider, valueLabel, read, format, handler));
+
             hBox.AddChild(label);
             hBox.AddChild(slider);
+            hBox.AddChild(valueLabel);
             _list.AddChild(hBox);
         }
 
-        private void RefreshToggles()
+        private void RefreshControls()
         {
             foreach ((CheckButton button, Func<SettingsValues, bool> read, _) in _toggles)
             {
-                button.SetPressedNoSignal(read(_pending));
+                if (IsInstanceValid(button))
+                {
+                    button.SetPressedNoSignal(read(_pending));
+                }
+            }
+
+            foreach ((HSlider slider, Label valueLabel, Func<SettingsValues, float> read, Func<float, string> format, _) in _sliders)
+            {
+                float val = read(_pending);
+                if (IsInstanceValid(slider))
+                {
+                    slider.SetValueNoSignal(val);
+                }
+                if (IsInstanceValid(valueLabel))
+                {
+                    valueLabel.Text = format(val);
+                }
             }
         }
     }

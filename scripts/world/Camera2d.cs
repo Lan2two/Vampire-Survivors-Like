@@ -16,6 +16,7 @@ namespace SurvivorsGame
         private float _traumaPower = 2f;
         private float _noiseY = 0f;
         private readonly FastNoiseLite _noise = new();
+        private Vector2 _startingZoom;
 
         public override void _EnterTree()
         {
@@ -31,6 +32,7 @@ namespace SurvivorsGame
 
         public override void _Ready()
         {
+            _startingZoom = Zoom;
             ProcessMode = ProcessModeEnum.Always;
 
             _noise.Seed = (int)GD.Randi();
@@ -40,6 +42,7 @@ namespace SurvivorsGame
             {
                 IgnoreRotation = false;
             }
+            UpdateZoom();
         }
 
         public void AddTrauma(float amount)
@@ -48,6 +51,11 @@ namespace SurvivorsGame
 
             float target = Mathf.Min(_trauma + amount * ShakeScale, MaxTrauma);
             _trauma = Mathf.Max(_trauma, target);
+        }
+
+        private void UpdateZoom()
+        {
+            Zoom = _startingZoom * (1 + (30 * (GameSettings.Zoom / 100) / 100));
         }
 
         private void OnWorldSlash() => AddTrauma(WorldSlashTrauma);

@@ -11,6 +11,7 @@ namespace SurvivorsGame
         public bool FullScreen { get; set; }
         public bool VSync { get; set; } = true;
         public bool Debug { get; set; } = false;
+        public float Zoom { get; set; } = 50;
 
         public SettingsValues Clone() => (SettingsValues)MemberwiseClone();
     }
@@ -38,6 +39,7 @@ namespace SurvivorsGame
         public static bool Fullscreen => Current.FullScreen;
         public static bool VSync => Current.VSync;
         public static bool Debug => Current.Debug;
+        public static float Zoom => Current.Zoom;
 
         public static SettingsValues Defaults() => new SettingsValues { FullScreen = false, VSync = true };
 
@@ -64,7 +66,8 @@ namespace SurvivorsGame
                 DamageNumbers = data.DamageNumbers,
                 FullScreen = data.Fullscreen ?? IsFullscreenNow(),
                 VSync = data.VSync ?? (DisplayServer.WindowGetVsyncMode() != DisplayServer.VSyncMode.Disabled),
-                Debug = data.Debug
+                Debug = data.Debug,
+                Zoom = data.Zoom
             };
 
             ApplyDisplay();
@@ -86,7 +89,8 @@ namespace SurvivorsGame
                 DamageNumbers = Current.DamageNumbers,
                 Fullscreen = Current.FullScreen,
                 VSync = Current.VSync,
-                Debug = Current.Debug
+                Debug = Current.Debug,
+                Zoom = Current.Zoom
             });
 
             Changed?.Invoke();

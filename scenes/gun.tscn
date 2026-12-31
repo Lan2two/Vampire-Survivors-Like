@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b6pyjum1wc0qp" path="res://icon.svg" id="4_bmp1f"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_eb11s"]
-radius = 140.0
+radius = 120.0
 
 [node name="Gun" type="Area2D" unique_id=1673118753]
 collision_layer = 0

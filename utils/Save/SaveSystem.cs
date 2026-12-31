@@ -74,6 +74,7 @@ namespace SurvivorsGame
         public bool? Fullscreen { get; set; }
         public bool? VSync { get; set; }
         public bool Debug { get; set; } = false;
+        public float Zoom { get; set; } = 50;
     }
 
     public class SavedInput

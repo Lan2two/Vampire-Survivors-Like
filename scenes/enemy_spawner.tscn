@@ -4,7 +4,7 @@
 
 [sub_resource type="Curve2D" id="Curve2D_devoi"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 386.1, -274.56, 0, 0, 0, 0, 386.1, 227.76, 0, 0, 0, 0, -386.1, 227.76, 0, 0, 0, 0, -386.1, -274.56, 0, 0, 0, 0, 386.1, -274.56)
+"points": PackedVector2Array(0, 0, 0, 0, 500, -274.56, 0, 0, 0, 0, 500, 227.76, 0, 0, 0, 0, -500, 227.76, 0, 0, 0, 0, -500, -274.56, 0, 0, 0, 0, 500, -274.56)
 }
 point_count = 5
 
@@ -14,5 +14,5 @@ curve = SubResource("Curve2D_devoi")
 script = ExtResource("1_ks1gq")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=1133899998]
-position = Vector2(386.1, -274.56)
+position = Vector2(500, -274.56)
 rotation = 1.5707964
