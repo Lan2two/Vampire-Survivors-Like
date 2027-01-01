@@ -5,6 +5,7 @@ namespace SurvivorsGame
     using System.Diagnostics;
     using System.IO;
     using System.Threading.Tasks;
+    using System.Collections.Generic;
 
     public partial class WebMusicPlayer : Node
     {
@@ -78,18 +79,32 @@ namespace SurvivorsGame
             AudioStream stream = (body.Length > 4 && body[0] == 0x4F && body[1] == 0x67 && body[2] == 0x67 && body[3] == 0x53)
                 ? AudioStreamOggVorbis.LoadFromBuffer(body)
                 : new AudioStreamMP3 { Data = body };
+            PlayStream(stream, "Web Track");
         }
 
         private async Task DownloadWithYtDlpAsync(string url)
         {
+            if (url.Contains('"') || url.Contains(' '))
+            {
+                StatusChanged?.Invoke("Invalid URL format");
+                return;
+            }
+
             string baseDir = OS.HasFeature("editor")
                 ? ProjectSettings.GlobalizePath("res://bin")
                 : OS.GetExecutablePath().GetBaseDir().PathJoin("bin");
 
             string ytDlpPath = Path.Combine(baseDir, "yt-dlp.exe");
+            string denoPath = Path.Combine(baseDir, "deno.exe");
+
             if (!File.Exists(ytDlpPath))
             {
-                StatusChanged?.Invoke($"Missing bin/yt-dlp.exe");
+                StatusChanged?.Invoke("Missing bin/yt-dlp.exe");
+                return;
+            }
+            if (!File.Exists(denoPath))
+            {
+                StatusChanged?.Invoke("Missing bin/deno.exe");
                 return;
             }
 
@@ -98,35 +113,58 @@ namespace SurvivorsGame
 
             if (File.Exists(finalMp3)) File.Delete(finalMp3);
 
-            await Task.Run(async () =>
+            List<string> args = new List<string>
             {
-                ProcessStartInfo psi = new ProcessStartInfo
-                {
-                    FileName = ytDlpPath,
-                    Arguments = string.Join(" ", new[]
-                    {
-                        "-x",
-                        "--audio-format mp3",
-                        "--audio-quality 128k",
-                        "--no-playlist",
-                        "--no-warnings",
-                        $"--ffmpeg-locatiion \"{baseDir}\"",
-                        $"-o \"{outTemplate}\"",
-                        $"\"{url}\""
-                    }),
-                    CreateNoWindow = true,
-                    UseShellExecute = false,
-                    RedirectStandardError = true
-                };
-                using Process proc = Process.Start(psi);
-                string errors = await proc.StandardError.ReadToEndAsync();
-                await proc.WaitForExitAsync();
+                "-x",
+                "--audio-format mp3",
+                "--audio-quality 128k",
+                "--no-playlist",
+                "--max-filesize 25M",
+                "--rm-cache-dir",
+                "--no-warnings",
+                "--no-simulate",
+                "--encoding utf-8",
+                "--print \"%(title)s\"",
+                $"--js-runtimes \"deno:{denoPath}\"",
+                $"--ffmpeg-location \"{baseDir}\"",
+                $"-o \"{outTemplate}\"",
+                $"\"{url}\""
+            };
 
-                if (proc.ExitCode != 0)
-                {
-                    GD.PrintErr($"yt-dlp failed (code {proc.ExitCode}): {errors}");
-                }
-            });
+            ProcessStartInfo psi = new ProcessStartInfo
+            {
+                FileName = ytDlpPath,
+                Arguments = string.Join(" ", args),
+                CreateNoWindow = true,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                StandardOutputEncoding = System.Text.Encoding.UTF8
+            };
+
+            psi.EnvironmentVariables["PYTHONUTF8"] = "1";
+            psi.EnvironmentVariables["PYTHONIOENCODING"] = "utf-8";
+
+            using Process proc = Process.Start(psi);
+            if (proc == null)
+            {
+                StatusChanged?.Invoke("Failed to launch yt-dlp.");
+                return;
+            }
+
+            Task<string> stdOutTask = proc.StandardOutput.ReadToEndAsync();
+            Task<string> stdErrTask = proc.StandardError.ReadToEndAsync();
+            await proc.WaitForExitAsync();
+
+            string output = (await stdOutTask).Trim();
+            string errors = await stdErrTask;
+
+            if (proc.ExitCode != 0)
+            {
+                GD.PrintErr($"yt-dlp failed (code {proc.ExitCode}): {errors}");
+                StatusChanged?.Invoke("Download failed. Check URL.");
+                return;
+            }
 
             if (!File.Exists(finalMp3))
             {
@@ -134,12 +172,13 @@ namespace SurvivorsGame
                 return;
             }
 
+            string trackTitle = string.IsNullOrWhiteSpace(output)
+                ? "Streamed Track"
+                : $"\n{output.Split('\n')[0].Trim()}";
+
             byte[] bytes = await File.ReadAllBytesAsync(finalMp3);
-            AudioStreamMP3 mp3Stream = new AudioStreamMP3
-            {
-                Data = bytes
-            };
-            PlayStream(mp3Stream, "Streamed Track");
+            AudioStreamMP3 mp3Stream = new AudioStreamMP3 { Data = bytes };
+            PlayStream(mp3Stream, trackTitle);
         }
 
         private void PlayStream(AudioStream stream, string title)
@@ -164,7 +203,7 @@ namespace SurvivorsGame
 
         public void SetVolume(float volume)
         {
-            _player.VolumeDb = Mathf.LinearToDb(Mathf.Clamp(volume, 0.001f, 1.0f));
+            _player.VolumeDb = Mathf.LinearToDb(Mathf.Clamp(volume, 0.00001f, 1.0f));
         }
     }
 }

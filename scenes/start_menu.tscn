@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://b28q8smk74ucl" path="res://scripts/GUI/StatsContainer.cs" id="7_nxjfj"]
 [ext_resource type="Script" uid="uid://cv0v58q3c602y" path="res://scripts/GUI/ShopContainer.cs" id="8_apowk"]
 [ext_resource type="StyleBox" uid="uid://dj2n76ooq0fsw" path="res://resources/On_Hover.tres" id="8_fbjtm"]
+[ext_resource type="Script" uid="uid://cyqungrd717sg" path="res://scripts/audio/MusicTab.cs" id="8_hntex"]
 [ext_resource type="StyleBox" uid="uid://clqpef5ed4om" path="res://resources/new_style_box_flat.tres" id="9_e58y3"]
 [ext_resource type="PackedScene" uid="uid://o0j2gkjejn5w" path="res://scenes/Shop.tscn" id="9_egh8s"]
 [ext_resource type="Texture2D" uid="uid://owj6ckfathoo" path="res://assets/sprites/coin.png" id="10_apowk"]
@@ -931,7 +932,7 @@ offset_bottom = 112.5
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.0715585
-scale = Vector2(0.6000025, 0.6000025)
+scale = Vector2(0.6, 0.6)
 pivot_offset = Vector2(300, 56.25006)
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -963,7 +964,7 @@ offset_bottom = 325.0
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.06981317
-scale = Vector2(0.8000025, 0.8000025)
+scale = Vector2(0.8, 0.8)
 pivot_offset = Vector2(300, 56.25)
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -1028,7 +1029,7 @@ offset_bottom = 750.00024
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.0715585
-scale = Vector2(0.8000025, 0.8000025)
+scale = Vector2(0.8, 0.8)
 pivot_offset = Vector2(300, 56.25006)
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -1064,7 +1065,7 @@ offset_bottom = 962.5001
 grow_horizontal = 2
 grow_vertical = 2
 rotation = -0.06632251
-scale = Vector2(0.6000025, 0.6000025)
+scale = Vector2(0.6, 0.6)
 pivot_offset = Vector2(300, 56.25)
 size_flags_vertical = 3
 offset_transform_enabled = true
@@ -1091,7 +1092,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 2000.0
-offset_right = 1999.9995
+offset_right = 2000.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
@@ -1234,6 +1235,60 @@ ActionName = "interact"
 [node name="RebindKey6" parent="OptionsContainer/Panel/TabContainer/Keybinds/ScrollContainer/RebindContainer" unique_id=1163863864 instance=ExtResource("6_trkcg")]
 layout_mode = 2
 ActionName = "drop_weapon"
+
+[node name="MusicPlayer" type="Control" parent="OptionsContainer/Panel/TabContainer" unique_id=2114366439]
+visible = false
+layout_mode = 2
+metadata/_tab_index = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="OptionsContainer/Panel/TabContainer/MusicPlayer" unique_id=1854756917]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -124.0
+offset_right = 150.0
+offset_bottom = 124.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+script = ExtResource("8_hntex")
+
+[node name="UrlInput" type="LineEdit" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=865463831]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Url"
+
+[node name="LoadButton" type="Button" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=1744311926]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Load"
+
+[node name="PlayPauseButton" type="Button" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=2021924870]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Play"
+
+[node name="ScrubSlider" type="HSlider" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=2062503997]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="VolumeSlider" type="HSlider" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=1233386330]
+unique_name_in_owner = true
+layout_mode = 2
+max_value = 1.0
+step = 0.01
+value = 0.5
+
+[node name="StatusLabel" type="Label" parent="OptionsContainer/Panel/TabContainer/MusicPlayer/VBoxContainer" unique_id=1961764153]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Status"
+autowrap_mode = 3
 
 [node name="Label" type="Label" parent="OptionsContainer/Panel" unique_id=1219577441]
 layout_mode = 1

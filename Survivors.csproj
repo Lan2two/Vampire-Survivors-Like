@@ -5,6 +5,10 @@
     <OutputType>Library</OutputType>
     <IllinkLinkerDescriptorFile>linker.xml</IllinkLinkerDescriptorFile>
   </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="addons/copy_bin/**/*.cs" />
+  </ItemGroup>
   
   <ItemGroup>
     <TrimmerRootAssembly Include="System.Private.CoreLib" />

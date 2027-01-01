@@ -17,7 +17,6 @@ namespace SurvivorsGame
         public override void _Ready()
         {
             _music = WebMusicPlayer.Instance;
-
             _urlInput = GetNodeOrNull<LineEdit>("%UrlInput");
             _loadButton = GetNodeOrNull<Button>("%LoadButton");
             _playPauseButton = GetNodeOrNull<Button>("%PlayPauseButton");
@@ -27,6 +26,11 @@ namespace SurvivorsGame
 
             bool err = false;
 
+            if (_music == null)
+            {
+                GD.PrintErr("WebMusicPlayer not found in MusicTab");
+                err = true;
+            }
             if (_urlInput == null)
             {
                 GD.PrintErr("UrlInput LineEdit not found in MusicTab");
@@ -64,6 +68,8 @@ namespace SurvivorsGame
                 return;
             }
 
+            _music.SetVolume((float)_volumeSlider.Value);
+
             _loadButton.Pressed += () => _music.LoadTrackAsync(_urlInput.Text);
             _playPauseButton.Pressed += OnPlayPausedPressed;
             _volumeSlider.ValueChanged += val => _music.SetVolume((float)val);
@@ -86,12 +92,16 @@ namespace SurvivorsGame
 
         public override void _Process(double delta)
         {
-            if (_isScrubbing && !_music.IsPlaying) return;
-            _scrubSlider.Value = _music.PlaybackPosition;
+            if (_music == null || _scrubSlider == null) return;
+            if (!_isScrubbing && _music.IsPlaying)
+            {
+                _scrubSlider.Value = _music.PlaybackPosition;
+            }
         }
 
         private void OnPlayPausedPressed()
         {
+            if (_music == null || _playPauseButton == null) return;
             _music.TogglePause();
             _playPauseButton.Text = _music.IsPlaying ? "Pause" : "Play";
         }
